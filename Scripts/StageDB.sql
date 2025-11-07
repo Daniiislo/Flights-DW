@@ -1,0 +1,23 @@
+--=========================================================
+--CREATE STAGE DATABASE
+--=========================================================
+USE MASTER;
+GO
+
+CREATE DATABASE FLIGHT_STAGE;
+GO
+
+USE FLIGHT_STAGE;
+GO
+
+-----------------------------------------------------------
+--Create table for FLIGHT_AIRLINES source
+-----------------------------------------------------------
+CREATE TABLE Airlines_Stage (
+    IATA_Code NVARCHAR(10) PRIMARY KEY,
+    Airline NVARCHAR(255) NOT NULL
+);
+GO
+
+USE MASTER;
+GO
