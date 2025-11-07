@@ -14,7 +14,8 @@ GO
 --Create table for FLIGHT_AIRLINES source
 -----------------------------------------------------------
 CREATE TABLE Airlines_Stage (
-    IATA_Code NVARCHAR(10) PRIMARY KEY,
+    ID INT IDENTITY(1, 1) PRIMARY KEY,
+    IATA_Code NVARCHAR(10),
     Airline NVARCHAR(255) NOT NULL
 );
 GO

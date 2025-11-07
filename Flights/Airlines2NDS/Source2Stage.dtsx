@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="5"
-  DTS:VersionGUID="{E6A6AE67-36AD-481E-A5F0-60F4691141F5}">
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{57F13435-00EA-43C9-A2A1-92BCB8978CD7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="Airlines_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/7/2025 4:02:59 PM</DTS:VariableValue>
+        DTS:DataType="7">11/7/2025 7:30:52 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -343,6 +343,10 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       dataType="wstr"
                       length="255"
                       name="Airline" />
+                    <externalMetadataColumn
+                      refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].ExternalColumns[ID]"
+                      dataType="i4"
+                      name="ID" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -495,9 +499,21 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
+          Size="198,42"
+          Id="Package\Get LSET from Metadata"
+          TopLeft="709,249" />
+        <NodeLayout
+          Size="268,42"
+          Id="Package\Import Airlines_Source to Airlines_Stage"
+          TopLeft="674,353" />
+        <NodeLayout
           Size="176,42"
           Id="Package\Set CET to Metadata"
           TopLeft="718,65" />
+        <NodeLayout
+          Size="192,42"
+          Id="Package\Set LSET to Metadata"
+          TopLeft="709,441" />
         <NodeLayout
           Size="217,42"
           Id="Package\Truncate table Airlines_Stage"
@@ -524,10 +540,6 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="198,42"
-          Id="Package\Get LSET from Metadata"
-          TopLeft="709,249" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="807.75,199">
@@ -550,10 +562,6 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="268,42"
-          Id="Package\Import Airlines_Source to Airlines_Stage"
-          TopLeft="674,353" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="808,291">
@@ -576,10 +584,6 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="192,42"
-          Id="Package\Set LSET to Metadata"
-          TopLeft="709,441" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
           TopLeft="806.5,395">
@@ -611,13 +615,13 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="151,42"
-          Id="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source"
-          TopLeft="774,80" />
-        <NodeLayout
           Size="145,42"
           Id="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage"
           TopLeft="775,188" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source"
+          TopLeft="774,80" />
         <EdgeLayout
           Id="Package\Import Airlines_Source to Airlines_Stage.Paths[OLE DB Source Output]"
           TopLeft="848.5,122">
