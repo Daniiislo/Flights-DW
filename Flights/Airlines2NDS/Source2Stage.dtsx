@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="7"
-  DTS:VersionGUID="{57F13435-00EA-43C9-A2A1-92BCB8978CD7}">
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{E5B7CBA1-3604-4E2B-B9C9-9945D2D0D9B3}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -37,7 +37,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=.;Initial Catalog=FLIGHT_METADATA;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{AA378187-59DD-41E9-8492-4C029A0E4176}LocalHost.FLIGHT_METADATA;Auto Translate=False;" />
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_METADATA;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package1-{AA378187-59DD-41E9-8492-4C029A0E4176}LocalHost.FLIGHT_METADATA;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -49,7 +49,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=.;Initial Catalog=FLIGHT_STAGE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{92B28E1E-F94D-4588-A129-8604B965642F}LocalHost.FLIGHT_STAGE;Auto Translate=False;" />
+          DTS:ConnectionString="Data Source=.;Initial Catalog=FLIGHT_STAGE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package1-{92B28E1E-F94D-4588-A129-8604B965642F}LocalHost.FLIGHT_STAGE;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="Airlines_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/7/2025 7:30:52 PM</DTS:VariableValue>
+        DTS:DataType="7">11/8/2025 4:34:35 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -515,7 +515,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
           Id="Package\Set LSET to Metadata"
           TopLeft="709,441" />
         <NodeLayout
-          Size="217,42"
+          Size="217.333333333334,42"
           Id="Package\Truncate table Airlines_Stage"
           TopLeft="699,157" />
         <EdgeLayout
@@ -615,11 +615,11 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="145,42"
+          Size="145.333333333334,42"
           Id="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage"
           TopLeft="775,188" />
         <NodeLayout
-          Size="151,42"
+          Size="150.666666666667,42"
           Id="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source"
           TopLeft="774,80" />
         <EdgeLayout

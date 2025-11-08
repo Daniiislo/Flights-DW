@@ -1,0 +1,1835 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/8/2025 4:51:39 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-7517V61"
+  DTS:CreatorName="DESKTOP-7517V61\LENOVO"
+  DTS:DTSID="{5C62133E-2A0C-45FC-8B54-EA1C0EBFEB71}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{13CF75C2-C0DC-4C47-A2FB-137E5C513702}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.FLIGHT_METADATA]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5AB09EC4-5B65-43E2-A5E8-889F55D855B3}"
+      DTS:ObjectName="localhost.FLIGHT_METADATA">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_METADATA;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{5AB09EC4-5B65-43E2-A5E8-889F55D855B3}localhost.FLIGHT_METADATA;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1A8F09C5-8250-4BB3-ACF6-68B693B0FB9E}"
+      DTS:ObjectName="localhost.FLIGHT_SOURCE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_SOURCE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{1A8F09C5-8250-4BB3-ACF6-68B693B0FB9E}localhost.FLIGHT_SOURCE;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.FLIGHT_STAGE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B2C09F61-700F-4C55-AE59-6AE749865EFA}"
+      DTS:ObjectName="localhost.FLIGHT_STAGE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_STAGE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{B2C09F61-700F-4C55-AE59-6AE749865EFA}localhost.FLIGHT_STAGE;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E2E11CF8-DC72-4A99-9D24-D0D6C25DC6DF}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CET_Flights">
+      <DTS:VariableValue
+        DTS:DataType="7">11/8/2025 5:32:07 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ECE1B981-5C28-4412-9C0A-0340D4D366FB}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LSET_Flights">
+      <DTS:VariableValue
+        DTS:DataType="7">11/8/2025 4:55:11 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get LSET from Metadata"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2620D80F-8A50-42CC-9FA4-69188D824903}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get LSET from Metadata"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5AB09EC4-5B65-43E2-A5E8-889F55D855B3}"
+          SQLTask:SqlStatementSource="SELECT LSET&#xA;FROM DataFlow&#xA;WHERE SRC_NAME = 'flights';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="LSET"
+            SQLTask:DtsVariableName="User::LSET_Flights" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Import Flights_Source to Flights_Stage"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{B50D832E-B350-45B3-84CD-79D69C814DBF}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Import Flights_Source to Flights_Stage"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Import Flights_Source to Flights_Stage\Flights Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Flights Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT *
+FROM Flights_Source
+WHERE (created_at BETWEEN ? AND ?)
+OR (modified_at BETWEEN ? AND ?)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parameter0:Input",{ECE1B981-5C28-4412-9C0A-0340D4D366FB};"Parameter1:Input",{E2E11CF8-DC72-4A99-9D24-D0D6C25DC6DF};"Parameter2:Input",{ECE1B981-5C28-4412-9C0A-0340D4D366FB};"Parameter3:Input",{E2E11CF8-DC72-4A99-9D24-D0D6C25DC6DF};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ID]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ID]"
+                      name="ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[YEAR]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[YEAR]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[YEAR]"
+                      name="YEAR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[MONTH]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[MONTH]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[MONTH]"
+                      name="MONTH"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DAY]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DAY]"
+                      name="DAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DAY_OF_WEEK]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DAY_OF_WEEK]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DAY_OF_WEEK]"
+                      name="DAY_OF_WEEK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIRLINE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[AIRLINE]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIRLINE]"
+                      name="AIRLINE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[FLIGHT_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[FLIGHT_NUMBER]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[FLIGHT_NUMBER]"
+                      name="FLIGHT_NUMBER"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[TAIL_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[TAIL_NUMBER]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[TAIL_NUMBER]"
+                      name="TAIL_NUMBER"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ORIGIN_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ORIGIN_AIRPORT]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ORIGIN_AIRPORT]"
+                      name="ORIGIN_AIRPORT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DESTINATION_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DESTINATION_AIRPORT]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DESTINATION_AIRPORT]"
+                      name="DESTINATION_AIRPORT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[SCHEDULED_DEPARTURE]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]"
+                      name="SCHEDULED_DEPARTURE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DEPARTURE_TIME]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]"
+                      name="DEPARTURE_TIME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DEPARTURE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DEPARTURE_DELAY]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DEPARTURE_DELAY]"
+                      name="DEPARTURE_DELAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[TAXI_OUT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[TAXI_OUT]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[TAXI_OUT]"
+                      name="TAXI_OUT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[WHEELS_OFF]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]"
+                      name="WHEELS_OFF"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SCHEDULED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[SCHEDULED_TIME]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SCHEDULED_TIME]"
+                      name="SCHEDULED_TIME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ELAPSED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ELAPSED_TIME]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ELAPSED_TIME]"
+                      name="ELAPSED_TIME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIR_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[AIR_TIME]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIR_TIME]"
+                      name="AIR_TIME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DISTANCE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DISTANCE]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DISTANCE]"
+                      name="DISTANCE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[WHEELS_ON]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[WHEELS_ON]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[WHEELS_ON]"
+                      name="WHEELS_ON"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[TAXI_IN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[TAXI_IN]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[TAXI_IN]"
+                      name="TAXI_IN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[SCHEDULED_ARRIVAL]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]"
+                      name="SCHEDULED_ARRIVAL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ARRIVAL_TIME]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]"
+                      name="ARRIVAL_TIME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ARRIVAL_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ARRIVAL_DELAY]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ARRIVAL_DELAY]"
+                      name="ARRIVAL_DELAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DIVERTED]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DIVERTED]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DIVERTED]"
+                      name="DIVERTED"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[CANCELLED]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[CANCELLED]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[CANCELLED]"
+                      name="CANCELLED"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[CANCELLATION_REASON]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]"
+                      name="CANCELLATION_REASON"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIR_SYSTEM_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[AIR_SYSTEM_DELAY]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIR_SYSTEM_DELAY]"
+                      name="AIR_SYSTEM_DELAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SECURITY_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[SECURITY_DELAY]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SECURITY_DELAY]"
+                      name="SECURITY_DELAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIRLINE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[AIRLINE_DELAY]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIRLINE_DELAY]"
+                      name="AIRLINE_DELAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[LATE_AIRCRAFT_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[LATE_AIRCRAFT_DELAY]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[LATE_AIRCRAFT_DELAY]"
+                      name="LATE_AIRCRAFT_DELAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[WEATHER_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[WEATHER_DELAY]"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[WEATHER_DELAY]"
+                      name="WEATHER_DELAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[modified_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[modified_at]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[modified_at]"
+                      name="modified_at"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ID]"
+                      dataType="i4"
+                      name="ID" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[YEAR]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[MONTH]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="MONTH" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DAY_OF_WEEK]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DAY_OF_WEEK" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[AIRLINE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AIRLINE" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[FLIGHT_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="FLIGHT_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[TAIL_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="TAIL_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ORIGIN_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ORIGIN_AIRPORT" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DESTINATION_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DESTINATION_AIRPORT" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[SCHEDULED_DEPARTURE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="SCHEDULED_DEPARTURE" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DEPARTURE_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DEPARTURE_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DEPARTURE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DEPARTURE_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[TAXI_OUT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="TAXI_OUT" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[WHEELS_OFF]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="WHEELS_OFF" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[SCHEDULED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="SCHEDULED_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ELAPSED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ELAPSED_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[AIR_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AIR_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DISTANCE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DISTANCE" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[WHEELS_ON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="WHEELS_ON" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[TAXI_IN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="TAXI_IN" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[SCHEDULED_ARRIVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="SCHEDULED_ARRIVAL" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ARRIVAL_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ARRIVAL_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[ARRIVAL_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ARRIVAL_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[DIVERTED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DIVERTED" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[CANCELLED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="CANCELLED" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[CANCELLATION_REASON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="CANCELLATION_REASON" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[AIR_SYSTEM_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AIR_SYSTEM_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[SECURITY_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="SECURITY_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[AIRLINE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AIRLINE_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[LATE_AIRCRAFT_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="LATE_AIRCRAFT_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[WEATHER_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="WEATHER_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].ExternalColumns[modified_at]"
+                      dataType="dbTimeStamp"
+                      name="modified_at" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ID]"
+                      dataType="i4"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ID]"
+                      name="ID" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[YEAR]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[YEAR]"
+                      name="YEAR" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[MONTH]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[MONTH]"
+                      name="MONTH" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DAY]"
+                      name="DAY" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DAY_OF_WEEK]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DAY_OF_WEEK]"
+                      name="DAY_OF_WEEK" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[AIRLINE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[AIRLINE]"
+                      name="AIRLINE" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[FLIGHT_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[FLIGHT_NUMBER]"
+                      name="FLIGHT_NUMBER" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[TAIL_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[TAIL_NUMBER]"
+                      name="TAIL_NUMBER" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ORIGIN_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ORIGIN_AIRPORT]"
+                      name="ORIGIN_AIRPORT" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DESTINATION_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DESTINATION_AIRPORT]"
+                      name="DESTINATION_AIRPORT" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_DEPARTURE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_DEPARTURE]"
+                      name="SCHEDULED_DEPARTURE" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DEPARTURE_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DEPARTURE_TIME]"
+                      name="DEPARTURE_TIME" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DEPARTURE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DEPARTURE_DELAY]"
+                      name="DEPARTURE_DELAY" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[TAXI_OUT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[TAXI_OUT]"
+                      name="TAXI_OUT" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[WHEELS_OFF]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[WHEELS_OFF]"
+                      name="WHEELS_OFF" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_TIME]"
+                      name="SCHEDULED_TIME" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ELAPSED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ELAPSED_TIME]"
+                      name="ELAPSED_TIME" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[AIR_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[AIR_TIME]"
+                      name="AIR_TIME" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DISTANCE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DISTANCE]"
+                      name="DISTANCE" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[WHEELS_ON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[WHEELS_ON]"
+                      name="WHEELS_ON" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[TAXI_IN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[TAXI_IN]"
+                      name="TAXI_IN" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_ARRIVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_ARRIVAL]"
+                      name="SCHEDULED_ARRIVAL" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ARRIVAL_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ARRIVAL_TIME]"
+                      name="ARRIVAL_TIME" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ARRIVAL_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ARRIVAL_DELAY]"
+                      name="ARRIVAL_DELAY" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DIVERTED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[DIVERTED]"
+                      name="DIVERTED" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[CANCELLED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[CANCELLED]"
+                      name="CANCELLED" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[CANCELLATION_REASON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[CANCELLATION_REASON]"
+                      name="CANCELLATION_REASON" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[AIR_SYSTEM_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[AIR_SYSTEM_DELAY]"
+                      name="AIR_SYSTEM_DELAY" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[SECURITY_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[SECURITY_DELAY]"
+                      name="SECURITY_DELAY" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[AIRLINE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[AIRLINE_DELAY]"
+                      name="AIRLINE_DELAY" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[LATE_AIRCRAFT_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[LATE_AIRCRAFT_DELAY]"
+                      name="LATE_AIRCRAFT_DELAY" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[WEATHER_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[WEATHER_DELAY]"
+                      name="WEATHER_DELAY" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[modified_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[modified_at]"
+                      name="modified_at" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Import Flights_Source to Flights_Stage\Flights Stage"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Flights Stage"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Flights_Stage]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_STAGE]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_STAGE]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[YEAR]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="YEAR"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[YEAR]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[YEAR]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[MONTH]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="MONTH"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[MONTH]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[MONTH]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[DAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DAY"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DAY]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DAY]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[DAY_OF_WEEK]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DAY_OF_WEEK"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DAY_OF_WEEK]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DAY_OF_WEEK]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[AIRLINE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AIRLINE"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[AIRLINE]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIRLINE]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[FLIGHT_NUMBER]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="FLIGHT_NUMBER"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[FLIGHT_NUMBER]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[FLIGHT_NUMBER]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[TAIL_NUMBER]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="TAIL_NUMBER"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[TAIL_NUMBER]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[TAIL_NUMBER]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[ORIGIN_AIRPORT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="ORIGIN_AIRPORT"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[ORIGIN_AIRPORT]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ORIGIN_AIRPORT]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[DESTINATION_AIRPORT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DESTINATION_AIRPORT"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DESTINATION_AIRPORT]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DESTINATION_AIRPORT]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[SCHEDULED_DEPARTURE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="SCHEDULED_DEPARTURE"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[SCHEDULED_DEPARTURE]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[DEPARTURE_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DEPARTURE_TIME"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DEPARTURE_TIME]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[DEPARTURE_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DEPARTURE_DELAY"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DEPARTURE_DELAY]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DEPARTURE_DELAY]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[TAXI_OUT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="TAXI_OUT"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[TAXI_OUT]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[TAXI_OUT]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[WHEELS_OFF]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="WHEELS_OFF"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[WHEELS_OFF]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[SCHEDULED_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="SCHEDULED_TIME"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[SCHEDULED_TIME]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SCHEDULED_TIME]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[ELAPSED_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="ELAPSED_TIME"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[ELAPSED_TIME]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ELAPSED_TIME]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[AIR_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AIR_TIME"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[AIR_TIME]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIR_TIME]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[DISTANCE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DISTANCE"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DISTANCE]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DISTANCE]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[WHEELS_ON]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="WHEELS_ON"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[WHEELS_ON]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[WHEELS_ON]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[TAXI_IN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="TAXI_IN"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[TAXI_IN]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[TAXI_IN]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[SCHEDULED_ARRIVAL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="SCHEDULED_ARRIVAL"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[SCHEDULED_ARRIVAL]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[ARRIVAL_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="ARRIVAL_TIME"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[ARRIVAL_TIME]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[ARRIVAL_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="ARRIVAL_DELAY"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[ARRIVAL_DELAY]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[ARRIVAL_DELAY]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[DIVERTED]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DIVERTED"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DIVERTED]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[DIVERTED]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[CANCELLED]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="CANCELLED"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[CANCELLED]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[CANCELLED]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[CANCELLATION_REASON]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="CANCELLATION_REASON"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[CANCELLATION_REASON]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[AIR_SYSTEM_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AIR_SYSTEM_DELAY"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[AIR_SYSTEM_DELAY]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIR_SYSTEM_DELAY]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[SECURITY_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="SECURITY_DELAY"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[SECURITY_DELAY]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[SECURITY_DELAY]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[AIRLINE_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AIRLINE_DELAY"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[AIRLINE_DELAY]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[AIRLINE_DELAY]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[LATE_AIRCRAFT_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="LATE_AIRCRAFT_DELAY"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[LATE_AIRCRAFT_DELAY]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[LATE_AIRCRAFT_DELAY]" />
+                    <inputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].Columns[WEATHER_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="WEATHER_DELAY"
+                      externalMetadataColumnId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[WEATHER_DELAY]"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output].Columns[WEATHER_DELAY]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[YEAR]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[MONTH]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="MONTH" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DAY_OF_WEEK]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DAY_OF_WEEK" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[AIRLINE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AIRLINE" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[FLIGHT_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="FLIGHT_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[TAIL_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="TAIL_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[ORIGIN_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ORIGIN_AIRPORT" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DESTINATION_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DESTINATION_AIRPORT" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[SCHEDULED_DEPARTURE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="SCHEDULED_DEPARTURE" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DEPARTURE_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DEPARTURE_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DEPARTURE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DEPARTURE_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[TAXI_OUT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="TAXI_OUT" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[WHEELS_OFF]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="WHEELS_OFF" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[SCHEDULED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="SCHEDULED_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[ELAPSED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ELAPSED_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[AIR_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AIR_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DISTANCE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DISTANCE" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[WHEELS_ON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="WHEELS_ON" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[TAXI_IN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="TAXI_IN" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[SCHEDULED_ARRIVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="SCHEDULED_ARRIVAL" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[ARRIVAL_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ARRIVAL_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[ARRIVAL_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ARRIVAL_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[DIVERTED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="DIVERTED" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[CANCELLED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="CANCELLED" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[CANCELLATION_REASON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="CANCELLATION_REASON" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[AIR_SYSTEM_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AIR_SYSTEM_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[SECURITY_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="SECURITY_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[AIRLINE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AIRLINE_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[LATE_AIRCRAFT_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="LATE_AIRCRAFT_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input].ExternalColumns[WEATHER_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="WEATHER_DELAY" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Import Flights_Source to Flights_Stage.Paths[OLE DB Source Output]"
+              endId="Package\Import Flights_Source to Flights_Stage\Flights Stage.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Import Flights_Source to Flights_Stage\Flights Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Set CET to Metadata"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{852BC6FD-AAEB-425B-A389-4A790885DF94}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Set CET to Metadata"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5AB09EC4-5B65-43E2-A5E8-889F55D855B3}"
+          SQLTask:SqlStatementSource="UPDATE DataFlow&#xA;SET CET = ?&#xA;WHERE SRC_NAME = 'flights';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::CET_Flights"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Set LSET to Metadata"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F5B0142E-9B64-4A20-9160-4B423CCA4115}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Set LSET to Metadata"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5AB09EC4-5B65-43E2-A5E8-889F55D855B3}"
+          SQLTask:SqlStatementSource="UPDATE DataFlow&#xA;SET LSET = ?&#xA;WHERE SRC_NAME = 'flights';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::CET_Flights"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate table Flights_Stage"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{641DE019-1F0D-4696-A091-BAD1B6757589}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate table Flights_Stage"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B2C09F61-700F-4C55-AE59-6AE749865EFA}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE Flights_Stage" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{58C3760B-087B-4A9C-88C4-5CD2C7192642}"
+      DTS:From="Package\Set CET to Metadata"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Truncate table Flights_Stage" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{AB5B46A5-4CBF-41D0-B21E-D00BE9FD23B3}"
+      DTS:From="Package\Truncate table Flights_Stage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Get LSET from Metadata" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{D273F87A-9B5B-4912-80B0-56129E93B49C}"
+      DTS:From="Package\Get LSET from Metadata"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Import Flights_Source to Flights_Stage" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{689B35F3-19B8-4DF8-9B67-7F5218BEFD9F}"
+      DTS:From="Package\Import Flights_Source to Flights_Stage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Set LSET to Metadata" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\Set CET to Metadata"
+          TopLeft="142.499993629754,35.0999983263016" />
+        <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\Truncate table Flights_Stage"
+          TopLeft="119.999994635582,114.399994544983" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="228.916660799335,77.7666649929683">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.6333295520148"
+              Start="0,0"
+              End="0,29.1333295520148">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.1333295520148" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="262.666666666667,42.6666666666667"
+          Id="Package\Import Flights_Source to Flights_Stage"
+          TopLeft="94.3749957811089,275.599986858368" />
+        <NodeLayout
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\Set LSET to Metadata"
+          TopLeft="136.249993909151,357.499982953072" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="226.31249484513,318.266653525035">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.2333294280371"
+              Start="0,0"
+              End="0,31.7333294280371">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.7333294280371" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="194.666666666667,42.6666666666667"
+          Id="Package\Get LSET from Metadata"
+          TopLeft="131.249994132668,191.816657647292" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="227.958327717458,157.06666121165">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.7499964356423"
+              Start="0,0"
+              End="0,27.2499964356423">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.2499964356423" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="227.145828290222,234.483324313959">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.1166625444096"
+              Start="0,0"
+              End="0,33.6166625444096">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.6166625444096" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Import Flights_Source to Flights_Stage">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Import Flights_Source to Flights_Stage\Flights Source"
+          TopLeft="289.999991357327,90.9999972879887" />
+        <NodeLayout
+          Size="140,42.6666666666667"
+          Id="Package\Import Flights_Source to Flights_Stage\Flights Stage"
+          TopLeft="285.714277199337,188.571422951562" />
+        <EdgeLayout
+          Id="Package\Import Flights_Source to Flights_Stage.Paths[OLE DB Source Output]"
+          TopLeft="359.190467611665,133.666663954655">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54.9047589969067"
+              Start="0,0"
+              End="0,47.4047589969067">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.4047589969067" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Import Flights_Source to Flights_Stage\Flights Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Import Flights_Source to Flights_Stage\Flights Stage">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

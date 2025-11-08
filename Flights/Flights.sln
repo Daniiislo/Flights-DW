@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36623.8
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "Airlines2NDS", "Airlines2NDS\Airlines2NDS.dtproj", "{82A90354-7953-CC21-7DA4-29E0424E99AC}"
 EndProject
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "Flights2NDS", "Flights2NDS\Flights2NDS.dtproj", "{A5137861-C209-A7A7-2791-E6F56BCF513F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Development|Default = Development|Default
@@ -12,6 +14,8 @@ Global
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{82A90354-7953-CC21-7DA4-29E0424E99AC}.Development|Default.ActiveCfg = Development
 		{82A90354-7953-CC21-7DA4-29E0424E99AC}.Development|Default.Build.0 = Development
+		{A5137861-C209-A7A7-2791-E6F56BCF513F}.Development|Default.ActiveCfg = Development
+		{A5137861-C209-A7A7-2791-E6F56BCF513F}.Development|Default.Build.0 = Development
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="27"
-  DTS:VersionGUID="{30DDA0E2-35E6-4594-B96B-6CA5750AD7C7}">
+  DTS:VersionBuild="29"
+  DTS:VersionGUID="{F86DEE50-A5EE-4844-AFAD-CE2311EAC863}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=.;Initial Catalog=FLIGHT_AIRLINES;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{3424E5C0-5983-4DC0-BD9F-8215AFD1B6D7}LocalHost.FLIGHT_AIRLINES;Auto Translate=False;" />
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_AIRLINES;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package1-{3424E5C0-5983-4DC0-BD9F-8215AFD1B6D7}LocalHost.FLIGHT_AIRLINES;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -476,7 +476,7 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="288,42"
+          Size="289.333333333334,42.6666666666667"
           Id="Package\Load data from excel file to database source"
           TopLeft="554,112.666666666667" />
       </GraphLayout>
@@ -488,17 +488,17 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="130,42"
-          Id="Package\Load data from excel file to database source\airlines csv"
-          TopLeft="675,141" />
-        <NodeLayout
-          Size="251,42"
+          Size="250.666666666667,42"
           Id="Package\Load data from excel file to database source\Insert new record to Airlines_Source"
           TopLeft="615,320" />
         <NodeLayout
           Size="150,42"
           Id="Package\Load data from excel file to database source\Add timestamp"
           TopLeft="668,230" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\Load data from excel file to database source\airlines csv"
+          TopLeft="675,141" />
         <EdgeLayout
           Id="Package\Load data from excel file to database source.Paths[Flat File Source Output]"
           TopLeft="741.5,183">
