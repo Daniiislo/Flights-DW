@@ -27,8 +27,8 @@ GO
 -----------------
 IF OBJECT_ID('dbo.Airline_NDS') IS NULL
 CREATE TABLE dbo.Airline_NDS (
-    AirlineKey    BIGINT IDENTITY(1,1) PRIMARY KEY,   -- Surrogate Key at NDS
-    AirlineCode   CHAR(2)       NOT NULL,             -- Natural Key (IATA)
+    AirlineKey    INT IDENTITY(1,1) PRIMARY KEY,   -- Surrogate Key at NDS
+    AirlineCode   CHAR(2)       NOT NULL,          -- Natural Key (IATA)
     AirlineName   NVARCHAR(200) NULL,
     SourceID      INT           NOT NULL,
     CONSTRAINT UQ_Airline_NDS_NK UNIQUE (AirlineCode),
@@ -41,14 +41,14 @@ GO
 -----------------
 IF OBJECT_ID('dbo.Airport_NDS') IS NULL
 CREATE TABLE dbo.Airport_NDS (
-    AirportKey     BIGINT IDENTITY(1,1) PRIMARY KEY,  -- Surrogate Key at NDS
-    AirportCode    CHAR(3)       NOT NULL,            -- Natural Key (IATA)
+    AirportKey     INT IDENTITY(1,1) PRIMARY KEY,  -- Surrogate Key at NDS
+    AirportCode    CHAR(3)       NOT NULL,         -- Natural Key (IATA)
     AirportName    NVARCHAR(200) NULL,
     City           NVARCHAR(100) NULL,
-    [State]        CHAR(2) NULL,                
+    [State]        CHAR(2)       NULL,                
     Country        NVARCHAR(50)  NULL,
-    Latitude       DECIMAL(10,6) NULL,
-    Longitude      DECIMAL(10,6) NULL,
+    Latitude       INT           NULL,
+    Longitude      INT           NULL,
     SourceID       INT           NOT NULL,
     CONSTRAINT UQ_Airport_NDS_NK UNIQUE (AirportCode),
     CONSTRAINT FK_Airport_NDS_Source FOREIGN KEY (SourceID) REFERENCES dbo.SourceSystem(SourceID)
