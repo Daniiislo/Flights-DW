@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="30"
-  DTS:VersionGUID="{A0724CBC-5ABF-4700-9874-66B7034B77E5}">
+  DTS:VersionBuild="33"
+  DTS:VersionGUID="{CF9BEC00-77DB-4C30-AD44-D45342CB5EA3}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -968,15 +968,15 @@
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
+      DTS:refId="Package.ConnectionManagers[localhost.FLIGHT_FLIGHTS]"
       DTS:CreationName="OLEDB"
-      DTS:DTSID="{D1DC8052-4271-4080-A80C-F42BEA0A5781}"
-      DTS:ObjectName="localhost.FLIGHT_SOURCE">
+      DTS:DTSID="{9772678D-ECEA-4903-BCFE-CBCC489D93D2}"
+      DTS:ObjectName="localhost.FLIGHT_FLIGHTS">
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_SOURCE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{D1DC8052-4271-4080-A80C-F42BEA0A5781}localhost.FLIGHT_SOURCE;Auto Translate=False;" />
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_FLIGHTS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{9772678D-ECEA-4903-BCFE-CBCC489D93D2}localhost.FLIGHT_FLIGHTS;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -2044,8 +2044,8 @@
               <connections>
                 <connection
                   refId="Package\Load data from flights_batch_1 file to database source\Insert new records to Flights_Source.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_FLIGHTS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_FLIGHTS]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -2516,11 +2516,15 @@
                       name="WEATHER_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load data from flights_batch_1 file to database source\Insert new records to Flights_Source.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
-                      dataType="dbTimeStamp"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
                       name="created_at" />
                     <externalMetadataColumn
                       refId="Package\Load data from flights_batch_1 file to database source\Insert new records to Flights_Source.Inputs[OLE DB Destination Input].ExternalColumns[modified_at]"
-                      dataType="dbTimeStamp"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
                       name="modified_at" />
                   </externalMetadataColumns>
                 </input>
@@ -3623,8 +3627,8 @@
               <connections>
                 <connection
                   refId="Package\Load data from flights_batch_2 file to database source\Insert new records to Flights_Source.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_FLIGHTS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_FLIGHTS]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -4095,11 +4099,15 @@
                       name="WEATHER_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load data from flights_batch_2 file to database source\Insert new records to Flights_Source.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
-                      dataType="dbTimeStamp"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
                       name="created_at" />
                     <externalMetadataColumn
                       refId="Package\Load data from flights_batch_2 file to database source\Insert new records to Flights_Source.Inputs[OLE DB Destination Input].ExternalColumns[modified_at]"
-                      dataType="dbTimeStamp"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
                       name="modified_at" />
                   </externalMetadataColumns>
                 </input>
@@ -5202,8 +5210,8 @@
               <connections>
                 <connection
                   refId="Package\Load data from flights_batch_3 file to database source\Insert new records to Flights_Source.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_SOURCE]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_FLIGHTS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_FLIGHTS]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -5674,11 +5682,15 @@
                       name="WEATHER_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load data from flights_batch_3 file to database source\Insert new records to Flights_Source.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
-                      dataType="dbTimeStamp"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
                       name="created_at" />
                     <externalMetadataColumn
                       refId="Package\Load data from flights_batch_3 file to database source\Insert new records to Flights_Source.Inputs[OLE DB Destination Input].ExternalColumns[modified_at]"
-                      dataType="dbTimeStamp"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
                       name="modified_at" />
                   </externalMetadataColumns>
                 </input>
