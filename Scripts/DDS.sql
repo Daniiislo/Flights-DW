@@ -37,7 +37,7 @@ IF OBJECT_ID('Dim_Airline') IS NULL
 CREATE TABLE Dim_Airline (
     AirlineKey     INT IDENTITY(1,1) PRIMARY KEY,
     AirlineCode    CHAR(2) NOT NULL UNIQUE, -- IATA_CODE
-    AirlineName    NVARCHAR(200) NULL
+    AirlineName    VARCHAR(200) NULL
 );
 GO
 
@@ -48,10 +48,10 @@ IF OBJECT_ID('Dim_Airport') IS NULL
 CREATE TABLE Dim_Airport (
     AirportKey     INT IDENTITY(1,1) PRIMARY KEY,
     AirportCode    CHAR(3) NOT NULL UNIQUE, -- IATA_CODE
-    AirportName    NVARCHAR(200) NULL,
-    City           NVARCHAR(100) NULL,
+    AirportName    VARCHAR(200) NULL,
+    City           VARCHAR(100) NULL,
     [State]        CHAR(2) NULL,
-    Country        NVARCHAR(10) NULL DEFAULT 'USA',
+    Country        VARCHAR(10) NULL DEFAULT 'USA',
     Latitude       INT NULL,
     Longitude      INT NULL
 );
@@ -97,8 +97,8 @@ CREATE TABLE Fact_Flight (
     TimeBucketKey          INT NOT NULL REFERENCES Dim_TimeBucket(TimeBucketKey),
 
     -- Degenerate attributes
-    FlightNumber           NVARCHAR(10) NULL,
-    TailNumber             NVARCHAR(10) NULL,
+    FlightNumber           VARCHAR(10) NULL,
+    TailNumber             VARCHAR(10) NULL,
 
     -- Distance
     Distance               INT NULL,
