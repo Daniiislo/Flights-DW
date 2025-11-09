@@ -64,9 +64,9 @@ CREATE TABLE dbo.Flight_NDS (
     FlightNK              BIGINT NOT NULL,                  -- Natural key from Stage  
 
     -- Foreign Keys to NDS dimensions
-    AirlineKey            BIGINT NOT NULL,   -- FK -> Airline_NDS(AirlineKey)
-    OriginAirportKey      BIGINT NOT NULL,   -- FK -> Airport_NDS(AirportKey)
-    DestinationAirportKey BIGINT NOT NULL,   -- FK -> Airport_NDS(AirportKey)
+    AirlineKey            INT NOT NULL,   -- FK -> Airline_NDS(AirlineKey)
+    OriginAirportKey      INT NOT NULL,   -- FK -> Airport_NDS(AirportKey)
+    DestinationAirportKey INT NOT NULL,   -- FK -> Airport_NDS(AirportKey)
 
     -- Business attributes
     [Year]                INT NOT NULL,
