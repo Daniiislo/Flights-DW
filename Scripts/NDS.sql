@@ -29,7 +29,7 @@ INSERT INTO SourceSystem (SourceName, Description) VALUES
 -- Airline_NDS --
 -----------------
 IF OBJECT_ID('dbo.Airline_NDS') IS NULL
-CREATE TABLE dbo.Airline_NDS (
+CREATE TABLE dbo.Airlines_NDS (
     AirlineSK     INT IDENTITY(1,1) PRIMARY KEY,   -- Surrogate Key at NDS
     AirlineCode   CHAR(2)       NOT NULL,          -- Natural Key (IATA)
     AirlineName   NVARCHAR(200) NULL,
@@ -45,7 +45,7 @@ GO
 -- Airport_NDS --
 -----------------
 IF OBJECT_ID('dbo.Airport_NDS') IS NULL
-CREATE TABLE dbo.Airport_NDS (
+CREATE TABLE dbo.Airports_NDS (
     AirportSK      INT IDENTITY(1,1) PRIMARY KEY,  -- Surrogate Key at NDS
     AirportCode    CHAR(3)       NOT NULL,         -- Natural Key (IATA)
     AirportName    NVARCHAR(200) NULL,
@@ -66,7 +66,7 @@ GO
 -- Flight_NDS --
 ----------------
 IF OBJECT_ID('dbo.Flight_NDS') IS NULL
-CREATE TABLE dbo.Flight_NDS (
+CREATE TABLE dbo.Flights_NDS (
     FlightSK              BIGINT IDENTITY(1,1) PRIMARY KEY, -- Surrogate Key at NDS
     FlightNK              BIGINT NOT NULL,                  -- Natural key from Stage  
 
