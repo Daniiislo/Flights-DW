@@ -1,7 +1,7 @@
 ﻿---------------------------
 -- Nomarlized Data Store --
 ---------------------------
-USE master;
+USE MASTER;
 GO
 
 IF DB_ID('FLIGHT_NDS') IS NULL
@@ -32,10 +32,11 @@ IF OBJECT_ID('dbo.Airline_NDS') IS NULL
 CREATE TABLE dbo.Airlines_NDS (
     AirlineSK     INT IDENTITY(1,1) PRIMARY KEY,   -- Surrogate Key at NDS
     AirlineCode   CHAR(2)       NOT NULL,          -- Natural Key (IATA)
-    AirlineName   NVARCHAR(200) NULL,
+    AirlineName   NVARCHAR(255) NULL,
     SourceID      INT           NOT NULL,
     CreatedAt     DATETIME NULL,
     UpdatedAt     DATETIME NULL
+
     CONSTRAINT UQ_Airline_NDS_NK UNIQUE (AirlineCode, SourceID),
     CONSTRAINT FK_Airline_NDS_Source FOREIGN KEY (SourceID) REFERENCES dbo.SourceSystem(SourceID)
 );
@@ -57,6 +58,7 @@ CREATE TABLE dbo.Airports_NDS (
     SourceID       INT           NOT NULL,
     CreatedAt      DATETIME NULL,
     UpdatedAt      DATETIME NULL
+
     CONSTRAINT UQ_Airport_NDS_NK UNIQUE (AirportCode, SourceID),
     CONSTRAINT FK_Airport_NDS_Source FOREIGN KEY (SourceID) REFERENCES dbo.SourceSystem(SourceID)
 );
@@ -120,12 +122,15 @@ CREATE TABLE dbo.Flights_NDS (
     CONSTRAINT CK_Flight_NDS_CancelReason CHECK (CancellationReason IS NULL OR CancellationReason IN ('A','B','C')),
 
     -- Foreign Keys
-    CONSTRAINT FK_Flight_NDS_Airline FOREIGN KEY (AirlineSK) REFERENCES dbo.Airline_NDS (AirlineSK),
-    CONSTRAINT FK_Flight_NDS_OriginAirport FOREIGN KEY (OriginAirportSK) REFERENCES dbo.Airport_NDS (AirportSK),
-    CONSTRAINT FK_Flight_NDS_DestinationAirport FOREIGN KEY (DestinationAirportSK) REFERENCES dbo.Airport_NDS (AirportSK),
+    CONSTRAINT FK_Flight_NDS_Airline FOREIGN KEY (AirlineSK) REFERENCES dbo.Airlines_NDS (AirlineSK),
+    CONSTRAINT FK_Flight_NDS_OriginAirport FOREIGN KEY (OriginAirportSK) REFERENCES dbo.Airports_NDS (AirportSK),
+    CONSTRAINT FK_Flight_NDS_DestinationAirport FOREIGN KEY (DestinationAirportSK) REFERENCES dbo.Airports_NDS (AirportSK),
     CONSTRAINT FK_Flight_NDS_Source FOREIGN KEY (SourceID) REFERENCES dbo.SourceSystem(SourceID),
 
     -- Natural key uniqueness (single-column)
     CONSTRAINT UQ_Flight_NDS_FlightNK UNIQUE (FlightNK, SourceID)
 );
+GO
+
+USE MASTER;
 GO
