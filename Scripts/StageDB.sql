@@ -60,3 +60,23 @@ GO
 
 USE MASTER;
 GO
+
+-----------------------------------------------------------
+--Create table for FLIGHT_AIRLINES source
+-----------------------------------------------------------
+CREATE TABLE Airports_Stage (
+    ID INT IDENTITY(1, 1) PRIMARY KEY,
+    IATA_Code VARCHAR(50),
+    Airport VARCHAR(500),
+    City VARCHAR(255),
+    State VARCHAR(255),
+    Country VARCHAR(255),
+    Latitude DECIMAL(9,6),
+    Longitude DECIMAL(9,6),
+    CreatedAt DATETIME,
+    UpdatedAt DATETIME
+);
+GO
+
+USE MASTER;
+GO
