@@ -15,7 +15,7 @@ GO
 -----------------------------------------------------------
 CREATE TABLE Airlines_Stage (
     ID INT IDENTITY(1, 1) PRIMARY KEY,
-    IATA_Code NVARCHAR(10),
+    IATA_Code CHAR(2),
     Airline NVARCHAR(255) NOT NULL
 );
 GO
