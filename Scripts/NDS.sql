@@ -84,21 +84,21 @@ CREATE TABLE dbo.Flights_NDS (
     [DayOfWeek]           INT NULL,
     FlightNumber          NVARCHAR(10) NOT NULL,
     TailNumber            NVARCHAR(10) NULL,
-    ScheduledDeparture    INT NULL,    -- HHMM
+    ScheduledDeparture    NVARCHAR(4) NULL,    -- HHMM
 
     -- Raw schedule/actual (as provided)
-    DepartureTime         INT NULL,    -- HHMM
+    DepartureTime         NVARCHAR(4) NULL,    -- HHMM
     DepartureDelay        INT NULL,    -- minutes
     TaxiOut               INT NULL,
-    WheelsOff             INT NULL,    -- HHMM
+    WheelsOff             NVARCHAR(4) NULL,    -- HHMM
     ScheduledTime         INT NULL,    -- minutes
     ElapsedTime           INT NULL,    -- minutes
     AirTime               INT NULL,    -- minutes
     Distance              INT NULL,
-    WheelsOn              INT NULL,    -- HHMM
+    WheelsOn              NVARCHAR(4) NULL,    -- HHMM
     TaxiIn                INT NULL,
-    ScheduledArrival      INT NULL,    -- HHMM
-    ArrivalTime           INT NULL,    -- HHMM
+    ScheduledArrival      NVARCHAR(4) NULL,    -- HHMM
+    ArrivalTime           NVARCHAR(4) NULL,    -- HHMM
     ArrivalDelay          INT NULL,    -- minutes
 
     -- Status & reason (raw)
@@ -115,8 +115,8 @@ CREATE TABLE dbo.Flights_NDS (
 
     -- Raw metadata from stage
     SourceID              INT       NOT NULL,
-    CreatedAt             DATETIME2 NULL,
-    UpdatedAt             DATETIME2 NULL,
+    CreatedAt             DATETIME  NULL,
+    UpdatedAt             DATETIME  NULL,
 
     -- Data quality checks
     CONSTRAINT CK_Flight_NDS_CancelReason CHECK (CancellationReason IS NULL OR CancellationReason IN ('A','B','C')),
