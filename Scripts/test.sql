@@ -17,3 +17,5 @@ use FLIGHT_AIRLINES
 GO
 
 SELECT * from Airlines_Source
+
+truncate table airlines_source
