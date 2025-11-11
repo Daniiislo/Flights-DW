@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="29"
-  DTS:VersionGUID="{F86DEE50-A5EE-4844-AFAD-CE2311EAC863}">
+  DTS:VersionBuild="30"
+  DTS:VersionGUID="{E85C7603-D922-4E9F-BDD2-58A82A047C39}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -70,13 +70,13 @@
   <DTS:Variables />
   <DTS:Executables>
     <DTS:Executable
-      DTS:refId="Package\Load data from excel file to database source"
+      DTS:refId="Package\Load data from CSV file to database source"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{0C20E416-4725-43DC-BC41-256D4A896EF2}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Load data from excel file to database source"
+      DTS:ObjectName="Load data from CSV file to database source"
       DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
       <DTS:Variables />
       <DTS:ObjectData>
@@ -84,7 +84,7 @@
           version="1">
           <components>
             <component
-              refId="Package\Load data from excel file to database source\Add timestamp"
+              refId="Package\Load data from CSV file to database source\Add timestamp"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
@@ -92,7 +92,7 @@
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Load data from excel file to database source\Add timestamp.Inputs[Derived Column Input]"
+                  refId="Package\Load data from CSV file to database source\Add timestamp.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <externalMetadataColumns />
@@ -100,18 +100,18 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Output]"
+                  refId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\Load data from excel file to database source\Add timestamp.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\Load data from CSV file to database source\Add timestamp.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Output].Columns[CreatedAt]"
+                      refId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Output].Columns[CreatedAt]"
                       dataType="dbTimeStamp"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Output].Columns[CreatedAt]"
+                      lineageId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Output].Columns[CreatedAt]"
                       name="CreatedAt"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -129,11 +129,11 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Output].Columns[UpdatedAt]"
+                      refId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Output].Columns[UpdatedAt]"
                       dataType="dbTimeStamp"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Output].Columns[UpdatedAt]"
+                      lineageId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Output].Columns[UpdatedAt]"
                       name="UpdatedAt"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -154,23 +154,23 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Error Output]"
+                  refId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\Load data from excel file to database source\Add timestamp.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\Load data from CSV file to database source\Add timestamp.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -179,7 +179,7 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load data from excel file to database source\airlines csv"
+              refId="Package\Load data from CSV file to database source\airlines csv"
               componentClassID="Microsoft.FlatFileSource"
               contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
               description="Flat File Source"
@@ -199,24 +199,24 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load data from excel file to database source\airlines csv.Connections[FlatFileConnection]"
+                  refId="Package\Load data from CSV file to database source\airlines csv.Connections[FlatFileConnection]"
                   connectionManagerID="Package.ConnectionManagers[airlines.csv]"
                   connectionManagerRefId="Package.ConnectionManagers[airlines.csv]"
                   name="FlatFileConnection" />
               </connections>
               <outputs>
                 <output
-                  refId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output]"
+                  refId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output]"
                   name="Flat File Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].Columns[IATA_CODE]"
+                      refId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].Columns[IATA_CODE]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].ExternalColumns[IATA_CODE]"
+                      externalMetadataColumnId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].ExternalColumns[IATA_CODE]"
                       length="10"
-                      lineageId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].Columns[IATA_CODE]"
+                      lineageId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].Columns[IATA_CODE]"
                       name="IATA_CODE"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -231,13 +231,13 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].Columns[AIRLINE]"
+                      refId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].Columns[AIRLINE]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].ExternalColumns[AIRLINE]"
+                      externalMetadataColumnId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].ExternalColumns[AIRLINE]"
                       length="50"
-                      lineageId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].Columns[AIRLINE]"
+                      lineageId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].Columns[AIRLINE]"
                       name="AIRLINE"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -255,39 +255,39 @@
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].ExternalColumns[IATA_CODE]"
+                      refId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].ExternalColumns[IATA_CODE]"
                       dataType="wstr"
                       length="10"
                       name="IATA_CODE" />
                     <externalMetadataColumn
-                      refId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].ExternalColumns[AIRLINE]"
+                      refId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].ExternalColumns[AIRLINE]"
                       dataType="wstr"
                       length="50"
                       name="AIRLINE" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Error Output]"
+                  refId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Error Output]"
                   isErrorOut="true"
                   name="Flat File Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      refId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
                       codePage="1252"
                       dataType="text"
                       description="Flat File Source Error Output Column"
-                      lineageId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      lineageId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
                       name="Flat File Source Error Output Column" />
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      refId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -296,7 +296,7 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source"
+              refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
@@ -353,7 +353,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Connections[OleDbConnection]"
+                  refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Connections[OleDbConnection]"
                   connectionManagerID="Package.ConnectionManagers[LocalHost.FLIGHT_AIRLINES]"
                   connectionManagerRefId="Package.ConnectionManagers[LocalHost.FLIGHT_AIRLINES]"
                   description="The OLE DB runtime connection used to access the database."
@@ -361,61 +361,61 @@
               </connections>
               <inputs>
                 <input
-                  refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input]"
+                  refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].Columns[IATA_CODE]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].Columns[IATA_CODE]"
                       cachedDataType="wstr"
                       cachedLength="10"
                       cachedName="IATA_CODE"
-                      externalMetadataColumnId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
-                      lineageId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].Columns[IATA_CODE]" />
+                      externalMetadataColumnId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
+                      lineageId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].Columns[IATA_CODE]" />
                     <inputColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].Columns[AIRLINE]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].Columns[AIRLINE]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="AIRLINE"
-                      externalMetadataColumnId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[Airline]"
-                      lineageId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output].Columns[AIRLINE]" />
+                      externalMetadataColumnId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[Airline]"
+                      lineageId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].Columns[AIRLINE]" />
                     <inputColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].Columns[CreatedAt]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].Columns[CreatedAt]"
                       cachedDataType="dbTimeStamp"
                       cachedName="CreatedAt"
-                      externalMetadataColumnId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
-                      lineageId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Output].Columns[CreatedAt]" />
+                      externalMetadataColumnId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
+                      lineageId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Output].Columns[CreatedAt]" />
                     <inputColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].Columns[UpdatedAt]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].Columns[UpdatedAt]"
                       cachedDataType="dbTimeStamp"
                       cachedName="UpdatedAt"
-                      externalMetadataColumnId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedAt]"
-                      lineageId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Output].Columns[UpdatedAt]" />
+                      externalMetadataColumnId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedAt]"
+                      lineageId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Output].Columns[UpdatedAt]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
                       dataType="wstr"
                       length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[Airline]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[Airline]"
                       dataType="wstr"
                       length="255"
                       name="Airline" />
                     <externalMetadataColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
                       dataType="dbTimeStamp"
                       name="CreatedAt" />
                     <externalMetadataColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedAt]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedAt]"
                       dataType="dbTimeStamp"
                       name="UpdatedAt" />
                     <externalMetadataColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[ID]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[ID]"
                       dataType="i4"
                       name="ID" />
                   </externalMetadataColumns>
@@ -423,22 +423,22 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -449,15 +449,15 @@
           </components>
           <paths>
             <path
-              refId="Package\Load data from excel file to database source.Paths[Derived Column Output]"
-              endId="Package\Load data from excel file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input]"
+              refId="Package\Load data from CSV file to database source.Paths[Derived Column Output]"
+              endId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
-              startId="Package\Load data from excel file to database source\Add timestamp.Outputs[Derived Column Output]" />
+              startId="Package\Load data from CSV file to database source\Add timestamp.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load data from excel file to database source.Paths[Flat File Source Output]"
-              endId="Package\Load data from excel file to database source\Add timestamp.Inputs[Derived Column Input]"
+              refId="Package\Load data from CSV file to database source.Paths[Flat File Source Output]"
+              endId="Package\Load data from CSV file to database source\Add timestamp.Inputs[Derived Column Input]"
               name="Flat File Source Output"
-              startId="Package\Load data from excel file to database source\airlines csv.Outputs[Flat File Source Output]" />
+              startId="Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -476,31 +476,31 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="289.333333333334,42.6666666666667"
-          Id="Package\Load data from excel file to database source"
+          Size="283,42"
+          Id="Package\Load data from CSV file to database source"
           TopLeft="554,112.666666666667" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
   <TaskHost
-    design-time-name="Package\Load data from excel file to database source">
+    design-time-name="Package\Load data from CSV file to database source">
     <LayoutInfo>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="250.666666666667,42"
-          Id="Package\Load data from excel file to database source\Insert new record to Airlines_Source"
+          Size="251,42"
+          Id="Package\Load data from CSV file to database source\Insert new record to Airlines_Source"
           TopLeft="615,320" />
         <NodeLayout
           Size="150,42"
-          Id="Package\Load data from excel file to database source\Add timestamp"
+          Id="Package\Load data from CSV file to database source\Add timestamp"
           TopLeft="668,230" />
         <NodeLayout
           Size="130,42"
-          Id="Package\Load data from excel file to database source\airlines csv"
+          Id="Package\Load data from CSV file to database source\airlines csv"
           TopLeft="675,141" />
         <EdgeLayout
-          Id="Package\Load data from excel file to database source.Paths[Flat File Source Output]"
+          Id="Package\Load data from CSV file to database source.Paths[Flat File Source Output]"
           TopLeft="741.5,183">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -522,7 +522,7 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load data from excel file to database source.Paths[Derived Column Output]"
+          Id="Package\Load data from CSV file to database source.Paths[Derived Column Output]"
           TopLeft="741.75,272">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -547,7 +547,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load data from excel file to database source\Insert new record to Airlines_Source">
+    design-time-name="Package\Load data from CSV file to database source\Insert new record to Airlines_Source">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

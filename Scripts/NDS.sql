@@ -22,6 +22,9 @@ CREATE TABLE dbo.SourceSystem (
 );
 GO
 
+INSERT INTO SourceSystem (SourceName, Description) VALUES
+('SourceA', 'Nguồn dữ liệu 1')
+
 -----------------
 -- Airline_NDS --
 -----------------
@@ -33,7 +36,7 @@ CREATE TABLE dbo.Airline_NDS (
     SourceID      INT           NOT NULL,
     CreatedAt     DATETIME NULL,
     UpdatedAt     DATETIME NULL
-    CONSTRAINT UQ_Airline_NDS_NK UNIQUE (AirlineCode),
+    CONSTRAINT UQ_Airline_NDS_NK UNIQUE (AirlineCode, SourceID),
     CONSTRAINT FK_Airline_NDS_Source FOREIGN KEY (SourceID) REFERENCES dbo.SourceSystem(SourceID)
 );
 GO
@@ -54,7 +57,7 @@ CREATE TABLE dbo.Airport_NDS (
     SourceID       INT           NOT NULL,
     CreatedAt      DATETIME NULL,
     UpdatedAt      DATETIME NULL
-    CONSTRAINT UQ_Airport_NDS_NK UNIQUE (AirportCode),
+    CONSTRAINT UQ_Airport_NDS_NK UNIQUE (AirportCode, SourceID),
     CONSTRAINT FK_Airport_NDS_Source FOREIGN KEY (SourceID) REFERENCES dbo.SourceSystem(SourceID)
 );
 GO
@@ -109,6 +112,7 @@ CREATE TABLE dbo.Flight_NDS (
     WeatherDelay          INT NULL,
 
     -- Raw metadata from stage
+    SourceID              INT       NOT NULL,
     CreatedAt             DATETIME2 NULL,
     UpdatedAt             DATETIME2 NULL,
 
@@ -116,11 +120,12 @@ CREATE TABLE dbo.Flight_NDS (
     CONSTRAINT CK_Flight_NDS_CancelReason CHECK (CancellationReason IS NULL OR CancellationReason IN ('A','B','C')),
 
     -- Foreign Keys
-    CONSTRAINT FK_FlightNDS_Airline FOREIGN KEY (AirlineSK) REFERENCES dbo.Airline_NDS (AirlineSK),
-    CONSTRAINT FK_FlightNDS_OriginAirport FOREIGN KEY (OriginAirportSK) REFERENCES dbo.Airport_NDS (AirportSK),
-    CONSTRAINT FK_FlightNDS_DestinationAirport FOREIGN KEY (DestinationAirportSK) REFERENCES dbo.Airport_NDS (AirportSK),
+    CONSTRAINT FK_Flight_NDS_Airline FOREIGN KEY (AirlineSK) REFERENCES dbo.Airline_NDS (AirlineSK),
+    CONSTRAINT FK_Flight_NDS_OriginAirport FOREIGN KEY (OriginAirportSK) REFERENCES dbo.Airport_NDS (AirportSK),
+    CONSTRAINT FK_Flight_NDS_DestinationAirport FOREIGN KEY (DestinationAirportSK) REFERENCES dbo.Airport_NDS (AirportSK),
+    CONSTRAINT FK_Flight_NDS_Source FOREIGN KEY (SourceID) REFERENCES dbo.SourceSystem(SourceID),
 
     -- Natural key uniqueness (single-column)
-    CONSTRAINT UQ_Flight_NDS_FlightNK UNIQUE (FlightNK)
+    CONSTRAINT UQ_Flight_NDS_FlightNK UNIQUE (FlightNK, SourceID)
 );
 GO
