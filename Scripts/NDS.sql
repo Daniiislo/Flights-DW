@@ -53,8 +53,8 @@ CREATE TABLE dbo.Airports_NDS (
     City           NVARCHAR(100) NULL,
     [State]        CHAR(2)       NULL,                
     Country        NVARCHAR(50)  NULL,
-    Latitude       INT           NULL,
-    Longitude      INT           NULL,
+    Latitude       DECIMAL(9,6)  NULL,
+    Longitude      DECIMAL(9,6)  NULL,
     SourceID       INT           NOT NULL,
     CreatedAt      DATETIME NULL,
     UpdatedAt      DATETIME NULL
