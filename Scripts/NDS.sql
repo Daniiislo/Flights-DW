@@ -18,7 +18,7 @@ IF OBJECT_ID('dbo.SourceSystem') IS NULL
 CREATE TABLE dbo.SourceSystem (
     SourceID        INT IDENTITY(1,1) PRIMARY KEY,
     SourceName      VARCHAR(100) NOT NULL UNIQUE,
-    [Description]   NVARCHAR(255)
+    [Description]   NVARCHAR(255),
 );
 GO
 
@@ -27,10 +27,12 @@ GO
 -----------------
 IF OBJECT_ID('dbo.Airline_NDS') IS NULL
 CREATE TABLE dbo.Airline_NDS (
-    AirlineKey    INT IDENTITY(1,1) PRIMARY KEY,   -- Surrogate Key at NDS
+    AirlineSK     INT IDENTITY(1,1) PRIMARY KEY,   -- Surrogate Key at NDS
     AirlineCode   CHAR(2)       NOT NULL,          -- Natural Key (IATA)
     AirlineName   NVARCHAR(200) NULL,
     SourceID      INT           NOT NULL,
+    CreatedAt     DATETIME NULL,
+    UpdatedAt     DATETIME NULL
     CONSTRAINT UQ_Airline_NDS_NK UNIQUE (AirlineCode),
     CONSTRAINT FK_Airline_NDS_Source FOREIGN KEY (SourceID) REFERENCES dbo.SourceSystem(SourceID)
 );
@@ -41,7 +43,7 @@ GO
 -----------------
 IF OBJECT_ID('dbo.Airport_NDS') IS NULL
 CREATE TABLE dbo.Airport_NDS (
-    AirportKey     INT IDENTITY(1,1) PRIMARY KEY,  -- Surrogate Key at NDS
+    AirportSK      INT IDENTITY(1,1) PRIMARY KEY,  -- Surrogate Key at NDS
     AirportCode    CHAR(3)       NOT NULL,         -- Natural Key (IATA)
     AirportName    NVARCHAR(200) NULL,
     City           NVARCHAR(100) NULL,
@@ -50,6 +52,8 @@ CREATE TABLE dbo.Airport_NDS (
     Latitude       INT           NULL,
     Longitude      INT           NULL,
     SourceID       INT           NOT NULL,
+    CreatedAt      DATETIME NULL,
+    UpdatedAt      DATETIME NULL
     CONSTRAINT UQ_Airport_NDS_NK UNIQUE (AirportCode),
     CONSTRAINT FK_Airport_NDS_Source FOREIGN KEY (SourceID) REFERENCES dbo.SourceSystem(SourceID)
 );
@@ -60,13 +64,13 @@ GO
 ----------------
 IF OBJECT_ID('dbo.Flight_NDS') IS NULL
 CREATE TABLE dbo.Flight_NDS (
-    FlightKey             BIGINT IDENTITY(1,1) PRIMARY KEY, -- Surrogate Key at NDS
+    FlightSK              BIGINT IDENTITY(1,1) PRIMARY KEY, -- Surrogate Key at NDS
     FlightNK              BIGINT NOT NULL,                  -- Natural key from Stage  
 
     -- Foreign Keys to NDS dimensions
-    AirlineKey            INT NOT NULL,   -- FK -> Airline_NDS(AirlineKey)
-    OriginAirportKey      INT NOT NULL,   -- FK -> Airport_NDS(AirportKey)
-    DestinationAirportKey INT NOT NULL,   -- FK -> Airport_NDS(AirportKey)
+    AirlineSK            INT NOT NULL,   -- FK -> Airline_NDS(AirlineSK)
+    OriginAirportSK      INT NOT NULL,   -- FK -> Airport_NDS(AirportSK)
+    DestinationAirportSK INT NOT NULL,   -- FK -> Airport_NDS(AirportSK)
 
     -- Business attributes
     [Year]                INT NOT NULL,
@@ -106,15 +110,15 @@ CREATE TABLE dbo.Flight_NDS (
 
     -- Raw metadata from stage
     CreatedAt             DATETIME2 NULL,
-    ModifiedAt            DATETIME2 NULL,
+    UpdatedAt             DATETIME2 NULL,
 
     -- Data quality checks
     CONSTRAINT CK_Flight_NDS_CancelReason CHECK (CancellationReason IS NULL OR CancellationReason IN ('A','B','C')),
 
     -- Foreign Keys
-    CONSTRAINT FK_FlightNDS_Airline FOREIGN KEY (AirlineKey) REFERENCES dbo.Airline_NDS (AirlineKey),
-    CONSTRAINT FK_FlightNDS_OriginAirport FOREIGN KEY (OriginAirportKey) REFERENCES dbo.Airport_NDS (AirportKey),
-    CONSTRAINT FK_FlightNDS_DestinationAirport FOREIGN KEY (DestinationAirportKey) REFERENCES dbo.Airport_NDS (AirportKey),
+    CONSTRAINT FK_FlightNDS_Airline FOREIGN KEY (AirlineSK) REFERENCES dbo.Airline_NDS (AirlineSK),
+    CONSTRAINT FK_FlightNDS_OriginAirport FOREIGN KEY (OriginAirportSK) REFERENCES dbo.Airport_NDS (AirportSK),
+    CONSTRAINT FK_FlightNDS_DestinationAirport FOREIGN KEY (DestinationAirportSK) REFERENCES dbo.Airport_NDS (AirportSK),
 
     -- Natural key uniqueness (single-column)
     CONSTRAINT UQ_Flight_NDS_FlightNK UNIQUE (FlightNK)
