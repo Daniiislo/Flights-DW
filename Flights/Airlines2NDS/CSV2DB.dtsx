@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="44"
-  DTS:VersionGUID="{048B28B7-278B-4848-A4A3-6F1203544F33}">
+  DTS:VersionBuild="45"
+  DTS:VersionGUID="{858673C9-DAE1-4384-A1FB-954B8D83B2BB}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\airlines.csv">
+          DTS:ConnectionString="E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airlines.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{FD1FD0A4-6914-4FB7-BF3D-0ABCD395FE26}"
+              DTS:DTSID="{E17139F8-6EB8-467D-B227-D7F7324FA02A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE"
-              DTS:DTSID="{0C5FE78B-836F-4D9D-A227-F91DC28CA215}"
+              DTS:DTSID="{C885BE35-0CA9-4F3A-83DC-7A338E258940}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -566,7 +566,7 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="283,42"
+          Size="282.666666666667,42"
           Id="Package\Load data from CSV file to database source"
           TopLeft="554,112.666666666667" />
       </GraphLayout>

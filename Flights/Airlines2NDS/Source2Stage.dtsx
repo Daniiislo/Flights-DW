@@ -8,11 +8,11 @@
   DTS:DTSID="{8FB908BC-9E5F-4017-BC58-8FF6199A49C3}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="16.0.5685.2"
-  DTS:LocaleID="3072"
+  DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="11"
-  DTS:VersionGUID="{43F8278E-531C-4C8B-976B-CFC7FEC4ED8D}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{FA1BDADA-E853-4D8A-85DF-2C3E15CFBD2F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="Airlines_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/11/2025 2:50:26 PM</DTS:VariableValue>
+        DTS:DataType="7">11/12/2025 9:24:47 AM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -520,7 +520,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
           Id="Package\Set LSET to Metadata"
           TopLeft="709,441" />
         <NodeLayout
-          Size="217,42"
+          Size="217.333333333334,42"
           Id="Package\Truncate table Airlines_Stage"
           TopLeft="699,157" />
         <EdgeLayout
@@ -618,7 +618,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
     design-time-name="Package\Import Airlines_Source to Airlines_Stage">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="145,42"
           Id="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage"
@@ -646,7 +646,9 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

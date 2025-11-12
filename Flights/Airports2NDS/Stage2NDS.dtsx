@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Stage2NDS"
   DTS:PackageType="5"
-  DTS:VersionBuild="11"
-  DTS:VersionGUID="{219AF849-D643-4713-91D2-D75F64D94725}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{1665BFDC-65E1-499E-BAC4-0698213AE855}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -331,11 +331,11 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage"
+              refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="Flights_Stage"
+              name="Airports_Stage"
               usesDispositions="true"
               version="7">
               <properties>
@@ -380,7 +380,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Connections[OleDbConnection]"
+                  refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Connections[OleDbConnection]"
                   connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_STAGE]"
                   connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_STAGE]"
                   description="The OLE DB runtime connection used to access the database."
@@ -388,242 +388,242 @@
               </connections>
               <outputs>
                 <output
-                  refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output]"
+                  refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ID]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[ID]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[ID]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ID]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[ID]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[ID]"
                       name="ID"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
                       length="3"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]"
                       name="IATA_Code"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Airport]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Airport]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[Airport]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Airport]"
                       length="500"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Airport]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Airport]"
                       name="Airport"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[City]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[City]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[City]"
                       length="255"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[City]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[City]"
                       name="City"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[State]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[State]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[State]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[State]"
                       length="2"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[State]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[State]"
                       name="State"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Country]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Country]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[Country]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Country]"
                       length="255"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Country]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Country]"
                       name="Country"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Latitude]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Latitude]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[Latitude]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Latitude]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Latitude]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Latitude]"
                       name="Latitude"
                       precision="9"
                       scale="6"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Longitude]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Longitude]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[Longitude]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Longitude]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Longitude]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Longitude]"
                       name="Longitude"
                       precision="9"
                       scale="6"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CreatedAt]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[CreatedAt]"
                       dataType="dbTimeStamp"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[CreatedAt]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CreatedAt]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[CreatedAt]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[CreatedAt]"
                       name="CreatedAt"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[UpdatedAt]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[UpdatedAt]"
                       dataType="dbTimeStamp"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[UpdatedAt]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[UpdatedAt]"
+                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[UpdatedAt]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[UpdatedAt]"
                       name="UpdatedAt"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[ID]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[ID]"
                       dataType="i4"
                       name="ID" />
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
                       length="3"
                       name="IATA_Code" />
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[Airport]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Airport]"
                       dataType="wstr"
                       length="500"
                       name="Airport" />
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[City]"
                       dataType="wstr"
                       length="255"
                       name="City" />
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[State]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[State]"
                       codePage="1252"
                       dataType="str"
                       length="2"
                       name="State" />
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[Country]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Country]"
                       dataType="wstr"
                       length="255"
                       name="Country" />
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[Latitude]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Latitude]"
                       dataType="numeric"
                       name="Latitude"
                       precision="9"
                       scale="6" />
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[Longitude]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Longitude]"
                       dataType="numeric"
                       name="Longitude"
                       precision="9"
                       scale="6" />
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[CreatedAt]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[CreatedAt]"
                       dataType="dbTimeStamp"
                       name="CreatedAt" />
                     <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[UpdatedAt]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[UpdatedAt]"
                       dataType="dbTimeStamp"
                       name="UpdatedAt" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output]"
+                  refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ID]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[ID]"
                       dataType="i4"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ID]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[ID]"
                       name="ID" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
                       length="3"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       name="IATA_Code" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[Airport]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[Airport]"
                       dataType="wstr"
                       length="500"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[Airport]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[Airport]"
                       name="Airport" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[City]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[City]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[City]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[City]"
                       name="City" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[State]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[State]"
                       codePage="1252"
                       dataType="str"
                       length="2"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[State]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[State]"
                       name="State" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[Country]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[Country]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[Country]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[Country]"
                       name="Country" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[Latitude]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[Latitude]"
                       dataType="numeric"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[Latitude]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[Latitude]"
                       name="Latitude"
                       precision="9"
                       scale="6" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[Longitude]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[Longitude]"
                       dataType="numeric"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[Longitude]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[Longitude]"
                       name="Longitude"
                       precision="9"
                       scale="6" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[CreatedAt]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[CreatedAt]"
                       dataType="dbTimeStamp"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[CreatedAt]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[CreatedAt]"
                       name="CreatedAt" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[UpdatedAt]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[UpdatedAt]"
                       dataType="dbTimeStamp"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[UpdatedAt]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[UpdatedAt]"
                       name="UpdatedAt" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -728,21 +728,21 @@
                       cachedLength="3"
                       cachedName="IATA_Code"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].ExternalColumns[AirportCode]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].Columns[Airport]"
                       cachedDataType="wstr"
                       cachedLength="500"
                       cachedName="Airport"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].ExternalColumns[AirportName]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Airport]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Airport]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].Columns[City]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="City"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].ExternalColumns[City]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[City]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[City]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].Columns[State]"
                       cachedCodepage="1252"
@@ -750,14 +750,14 @@
                       cachedLength="2"
                       cachedName="State"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].ExternalColumns[State]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[State]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[State]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].Columns[Country]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Country"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Country]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Country]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].Columns[Latitude]"
                       cachedDataType="numeric"
@@ -765,7 +765,7 @@
                       cachedPrecision="9"
                       cachedScale="6"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Latitude]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Latitude]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].Columns[Longitude]"
                       cachedDataType="numeric"
@@ -773,7 +773,7 @@
                       cachedPrecision="9"
                       cachedScale="6"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Longitude]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Longitude]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -917,7 +917,7 @@ where [refTable].[AirportCode] = ? and [refTable].[SourceID] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]};#{Package\Load Airports_Stage to Airports_NDS\Add SourceID column.Outputs[Derived Column Output].Columns[SourceID]};</property>
+                  name="ParameterMap">#{Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]};#{Package\Load Airports_Stage to Airports_NDS\Add SourceID column.Outputs[Derived Column Output].Columns[SourceID]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -962,7 +962,7 @@ where [refTable].[AirportCode] = ? and [refTable].[SourceID] = ?</property>
                       cachedDataType="str"
                       cachedLength="3"
                       cachedName="IATA_Code"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]">
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -1067,14 +1067,14 @@ WHERE AirportCode = ? and SourceID=?</property>
                       cachedLength="500"
                       cachedName="Airport"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Airport]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Airport]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].Columns[City]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="City"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[City]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[City]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].Columns[State]"
                       cachedCodepage="1252"
@@ -1082,14 +1082,14 @@ WHERE AirportCode = ? and SourceID=?</property>
                       cachedLength="2"
                       cachedName="State"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[State]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[State]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].Columns[Country]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Country"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Country]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Country]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].Columns[Latitude]"
                       cachedDataType="numeric"
@@ -1097,7 +1097,7 @@ WHERE AirportCode = ? and SourceID=?</property>
                       cachedPrecision="9"
                       cachedScale="6"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Latitude]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Latitude]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].Columns[Longitude]"
                       cachedDataType="numeric"
@@ -1105,13 +1105,13 @@ WHERE AirportCode = ? and SourceID=?</property>
                       cachedPrecision="9"
                       cachedScale="6"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[Longitude]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Longitude]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].Columns[CreatedAt]"
                       cachedDataType="dbTimeStamp"
                       cachedName="CreatedAt"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CreatedAt]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[CreatedAt]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].Columns[UpdatedAt]"
                       cachedDataType="dbTimeStamp"
@@ -1125,7 +1125,7 @@ WHERE AirportCode = ? and SourceID=?</property>
                       cachedLength="3"
                       cachedName="IATA_Code"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS.Inputs[OLE DB Command Input].Columns[SourceID]"
                       cachedDataType="i4"
@@ -1322,7 +1322,7 @@ WHERE AirportCode = ? and SourceID=?</property>
               refId="Package\Load Airports_Stage to Airports_NDS.Paths[OLE DB Source Output]"
               endId="Package\Load Airports_Stage to Airports_NDS\Add SourceID column.Inputs[Derived Column Input]"
               name="OLE DB Source Output"
-              startId="Package\Load Airports_Stage to Airports_NDS\Flights_Stage.Outputs[OLE DB Source Output]" />
+              startId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -1351,11 +1351,11 @@ WHERE AirportCode = ? and SourceID=?</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="254.5,42.5"
+          Size="254.666666666667,42.6666666666667"
           Id="Package\Get SourceID from SourceSystem"
           TopLeft="60,60" />
         <NodeLayout
-          Size="252.5,42"
+          Size="252.666666666667,42"
           Id="Package\Load Airports_Stage to Airports_NDS"
           TopLeft="64.999999776482,153.599995536804" />
         <EdgeLayout
@@ -1389,83 +1389,47 @@ WHERE AirportCode = ? and SourceID=?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="188,42.5"
+          Size="148,42.6666666666667"
+          Id="Package\Load Airports_Stage to Airports_NDS\Airports_Stage"
+          TopLeft="256.454537811605,27.1818173717369" />
+        <NodeLayout
+          Size="188,42.6666666666667"
           Id="Package\Load Airports_Stage to Airports_NDS\Add SourceID column"
           TopLeft="237.954538362948,98.6237344345211" />
         <NodeLayout
-          Size="150.5,42.5"
-          Id="Package\Load Airports_Stage to Airports_NDS\Flights_Stage"
-          TopLeft="256.454537811605,27.1818173717369" />
+          Size="246.666666666667,42"
+          Id="Package\Load Airports_Stage to Airports_NDS\Lookup IATA_Code in Airports_NDS"
+          TopLeft="215.555555555556,190.555555555556" />
         <NodeLayout
           Size="194,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS"
           TopLeft="431.57538355544,408.47088526891" />
         <NodeLayout
-          Size="248,42.5"
+          Size="171.333333333334,42"
+          Id="Package\Load Airports_Stage to Airports_NDS\Add Update column"
+          TopLeft="82.7777777777778,303.333333333333" />
+        <NodeLayout
+          Size="178.666666666667,42"
+          Id="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS"
+          TopLeft="83.8888888888889,398.888888888889" />
+        <NodeLayout
+          Size="248,42.6666666666667"
           Id="Package\Load Airports_Stage to Airports_NDS\Add CreatedAt, UpdatedAt columns"
           TopLeft="404.666293448303,322.760924383919" />
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[OLE DB Source Output]"
-          TopLeft="331.871204753943,69.8484840384036">
+          TopLeft="331.204538087277,69.8484840384036">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,28.7752503961176"
+              EndConnector="0,28.7752503961175"
               Start="0,0"
-              End="0,21.2752503961176">
+              End="0,21.2752503961175">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,21.2752503961176" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output]"
-          TopLeft="528.620838501871,365.260924383919">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,43.2099608849911"
-              Start="0,0"
-              End="0,35.7099608849911">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,35.7099608849911" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="246.5,42"
-          Id="Package\Load Airports_Stage to Airports_NDS\Lookup IATA_Code in Airports_NDS"
-          TopLeft="215.555555555556,190.555555555556" />
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output1]"
-          TopLeft="335.380046959252,141.123734434521">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,49.4318211210345"
-              Start="0,0"
-              End="0,41.9318211210345">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,41.9318211210345" />
+                    End="0,21.2752503961175" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1506,18 +1470,10 @@ WHERE AirportCode = ? and SourceID=?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="19.2489822276236,41.4311888617575,111.6127734375,11.609375"
+              BoundingBox="19.2489822276235,41.4311888617575,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="178.5,42"
-          Id="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS"
-          TopLeft="83.8888888888889,398.888888888889" />
-        <NodeLayout
-          Size="171.5,42"
-          Id="Package\Load Airports_Stage to Airports_NDS\Add Update column"
-          TopLeft="82.7777777777778,303.333333333333" />
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Lookup Match Output]"
           TopLeft="299.055555555556,232.555555555556">
@@ -1576,24 +1532,55 @@ WHERE AirportCode = ? and SourceID=?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output1]"
+          TopLeft="335.380046959252,141.123734434521">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49.4318211210345"
+              Start="0,0"
+              End="0,41.9318211210345">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.9318211210345" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output]"
+          TopLeft="528.620838501871,365.260924383919">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.2099608849911"
+              Start="0,0"
+              End="0,35.7099608849911">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.7099608849911" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Airports_Stage to Airports_NDS\Flights_Stage">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS">
+    design-time-name="Package\Load Airports_Stage to Airports_NDS\Airports_Stage">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1611,7 +1598,7 @@ WHERE AirportCode = ? and SourceID=?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1621,10 +1608,23 @@ WHERE AirportCode = ? and SourceID=?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{90C6B2DD-10DF-4F7D-8860-94B2B9F40775}">
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{0A9EF301-3D11-480D-B226-32C8C986ACE9}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -32,6 +32,596 @@
           <UseProjectReference>True</UseProjectReference>
           <PackageName>CSV2DB.dtsx</PackageName>
         </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{8C856FF7-6F41-4865-B22A-274EB655716A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task\Format columns"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Format columns"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[YEAR]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="YEAR"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[MONTH]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="MONTH"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[YEAR]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DAY]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="DAY"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[MONTH]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DAY_OF_WEEK]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="DAY_OF_WEEK"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DAY]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DEPARTURE_DELAY]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="DEPARTURE_DELAY"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DAY_OF_WEEK]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[TAXI_OUT]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="TAXI_OUT"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DEPARTURE_DELAY]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[SCHEDULED_TIME]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="SCHEDULED_TIME"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[TAXI_OUT]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[ELAPSED_TIME]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="ELAPSED_TIME"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[SCHEDULED_TIME]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[AIR_TIME]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="AIR_TIME"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[ELAPSED_TIME]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DISTANCE]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="DISTANCE"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[AIR_TIME]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[TAXI_IN]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="TAXI_IN"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DISTANCE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[ARRIVAL_DELAY]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="ARRIVAL_DELAY"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[TAXI_IN]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DIVERTED]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="DIVERTED"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[ARRIVAL_DELAY]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[CANCELLED]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="CANCELLED"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DIVERTED]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[AIR_SYSTEM_DELAY]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="AIR_SYSTEM_DELAY"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[CANCELLED]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[SECURITY_DELAY]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="SECURITY_DELAY"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[AIR_SYSTEM_DELAY]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[AIRLINE_DELAY]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="AIRLINE_DELAY"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[SECURITY_DELAY]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[LATE_AIRCRAFT_DELAY]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="LATE_AIRCRAFT_DELAY"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[AIRLINE_DELAY]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[WEATHER_DELAY]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="WEATHER_DELAY"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[LATE_AIRCRAFT_DELAY]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[CANCELLATION_REASON]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="CANCELLATION_REASON"
+                      lineageId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[WEATHER_DELAY]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[AIR_SYSTEM_DELAY_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[AIR_SYSTEM_DELAY_INT]"
+                      name="AIR_SYSTEM_DELAY_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[CANCELLED]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[AIR_TIME_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[AIR_TIME_INT]"
+                      name="AIR_TIME_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[ELAPSED_TIME]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[AIRLINE_DELAY_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[AIRLINE_DELAY_INT]"
+                      name="AIRLINE_DELAY_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[SECURITY_DELAY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[ARRIVAL_DELAY_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[ARRIVAL_DELAY_INT]"
+                      name="ARRIVAL_DELAY_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[TAXI_IN]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[CANCELLATION_REASON_CHAR]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[CANCELLATION_REASON_CHAR]"
+                      name="CANCELLATION_REASON_CHAR"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[WEATHER_DELAY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[CANCELLED_BIT]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[CANCELLED_BIT]"
+                      name="CANCELLED_BIT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DIVERTED]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DAY_INT]"
+                      dataType="ui4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DAY_INT]"
+                      name="DAY_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[MONTH]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DAY_OF_WEEK_INT]"
+                      dataType="ui4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DAY_OF_WEEK_INT]"
+                      name="DAY_OF_WEEK_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DAY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DEPARTURE_DELAY_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DEPARTURE_DELAY_INT]"
+                      name="DEPARTURE_DELAY_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DAY_OF_WEEK]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DISTANCE_INT]"
+                      dataType="ui4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DISTANCE_INT]"
+                      name="DISTANCE_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[AIR_TIME]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DIVERTED_BIT]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[DIVERTED_BIT]"
+                      name="DIVERTED_BIT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[ARRIVAL_DELAY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[ELAPSED_TIME_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[ELAPSED_TIME_INT]"
+                      name="ELAPSED_TIME_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[SCHEDULED_TIME]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[LATE_AIRCRAFT_DELAY_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[LATE_AIRCRAFT_DELAY_INT]"
+                      name="LATE_AIRCRAFT_DELAY_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[AIRLINE_DELAY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[MONTH_INT]"
+                      dataType="ui4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[MONTH_INT]"
+                      name="MONTH_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[YEAR]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[SCHEDULED_TIME_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[SCHEDULED_TIME_INT]"
+                      name="SCHEDULED_TIME_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[TAXI_OUT]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[SECURITY_DELAY_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[SECURITY_DELAY_INT]"
+                      name="SECURITY_DELAY_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[AIR_SYSTEM_DELAY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[TAXI_IN_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[TAXI_IN_INT]"
+                      name="TAXI_IN_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DISTANCE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[TAXI_OUT_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[TAXI_OUT_INT]"
+                      name="TAXI_OUT_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[DEPARTURE_DELAY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[WEATHER_DELAY_INT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[WEATHER_DELAY_INT]"
+                      name="WEATHER_DELAY_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input].Columns[LATE_AIRCRAFT_DELAY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[YEAR_INT]"
+                      dataType="ui4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Output].Columns[YEAR_INT]"
+                      name="YEAR_INT"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task\Format columns.Inputs[Data Conversion Input]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Data Flow Task\Format columns.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Format columns.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+        </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -155,8 +745,24 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Data Flow Task"
+          TopLeft="423.749981056899,77.9999962806703" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\Data Flow Task\Format columns"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

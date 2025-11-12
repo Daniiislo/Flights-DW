@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Source2Stage"
   DTS:PackageType="5"
-  DTS:VersionBuild="11"
-  DTS:VersionGUID="{6A274616-2683-411B-B13E-E81118D36CEF}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{93C02E2F-0013-42B8-B025-03899AEE8C81}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="CET_Airports">
       <DTS:VariableValue
-        DTS:DataType="7">11/11/2025 11:47:34 PM</DTS:VariableValue>
+        DTS:DataType="7">11/12/2025 9:31:41 AM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -564,7 +564,7 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="3"
+                      length="50"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[Airport]"
@@ -580,7 +580,7 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[State]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="255"
                       name="State" />
                     <externalMetadataColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
@@ -759,7 +759,7 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="194.5,42.5"
+          Size="194.666666666667,42.6666666666667"
           Id="Package\Get LSET from Metadata"
           TopLeft="96.8749983515591,216.71665932099" />
         <NodeLayout
@@ -767,15 +767,15 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
           Id="Package\Import Airports_Source to Airports_Stage"
           TopLeft="60,300.499988532066" />
         <NodeLayout
-          Size="176,42.5"
+          Size="176,42.6666666666667"
           Id="Package\Set CET to Metadata"
           TopLeft="108.124997848645,60" />
         <NodeLayout
-          Size="181.5,42.5"
+          Size="181.333333333334,42.6666666666667"
           Id="Package\Set LSET to Metadata"
           TopLeft="101.874998128042,382.39998462677" />
         <NodeLayout
-          Size="219.5,42"
+          Size="219.333333333334,42"
           Id="Package\Truncate table Airports_Stage"
           TopLeft="85.6249988544731,139.299996218681" />
         <EdgeLayout
@@ -879,7 +879,7 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
           Id="Package\Import Airports_Source to Airports_Stage\Airports_Stage"
           TopLeft="227.849696080223,185.040863723168" />
         <NodeLayout
-          Size="153.5,42"
+          Size="153.333333333334,42"
           Id="Package\Import Airports_Source to Airports_Stage\Airports_Source"
           TopLeft="227.499989829958,72.1833311947188" />
         <EdgeLayout
