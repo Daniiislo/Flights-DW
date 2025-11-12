@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="14"
-  DTS:VersionGUID="{23C9C6F8-1F09-4DD1-83DC-E4B2F792B0AD}">
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{9E442DF2-6771-421C-817C-360A0DC42961}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -236,22 +236,13 @@
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[ID]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].ExternalColumns[ID]"
-                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[ID]"
-                      name="ID"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
                       refId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
-                      length="2"
+                      length="10"
                       lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]"
                       name="IATA_Code"
                       truncationRowDisposition="FailComponent" />
@@ -269,14 +260,10 @@
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].ExternalColumns[ID]"
-                      dataType="i4"
-                      name="ID" />
-                    <externalMetadataColumn
                       refId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].ExternalColumns[Airline]"
@@ -291,15 +278,10 @@
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Error Output].Columns[ID]"
-                      dataType="i4"
-                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Error Output].Columns[ID]"
-                      name="ID" />
-                    <outputColumn
                       refId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       name="IATA_Code" />
                     <outputColumn
@@ -419,7 +401,7 @@
                       refId="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS.Inputs[OLE DB Destination Input].Columns[IATA_Code]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="2"
+                      cachedLength="10"
                       cachedName="IATA_Code"
                       externalMetadataColumnId="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS.Inputs[OLE DB Destination Input].ExternalColumns[AirlineCode]"
                       lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
@@ -545,7 +527,7 @@ where [refTable].[AirlineCode] = ? and [refTable].[SourceID] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]};#{Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]};</property>
+                  name="ParameterMap">#{Package\Load Airlines_Stage to Airlines_NDS\30:invalid};#{Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -572,7 +554,7 @@ where [refTable].[AirlineCode] = ? and [refTable].[SourceID] = ?</property>
                       refId="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS.Inputs[Lookup Input].Columns[IATA_Code]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="2"
+                      cachedLength="10"
                       cachedName="IATA_Code"
                       lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]">
                       <properties>
@@ -730,7 +712,7 @@ WHERE AirlineSK = ?</property>
                     <externalMetadataColumn
                       refId="Package\Load Airlines_Stage to Airlines_NDS\Update airline in Airlines_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
                       dataType="wstr"
-                      length="200"
+                      length="255"
                       name="Param_0">
                       <properties>
                         <property
@@ -796,11 +778,102 @@ WHERE AirlineSK = ?</property>
                 </output>
               </outputs>
             </component>
+            <component
+              refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Validate IATA_Code with length equal to 2"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Inputs[Conditional Split Input].Columns[IATA_Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="IATA_Code"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Valid IATA_Code]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid IATA_Code"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[LEN]([TRIM](#{Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]})) == 2</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">LEN(TRIM(IATA_Code)) == 2</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
           </components>
           <paths>
             <path
               refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output]"
-              endId="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS.Inputs[Lookup Input]"
+              endId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Inputs[Conditional Split Input]"
               name="Derived Column Output"
               startId="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output]" />
             <path
@@ -818,6 +891,11 @@ WHERE AirlineSK = ?</property>
               endId="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Inputs[Derived Column Input]"
               name="OLE DB Source Output"
               startId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Valid IATA_Code]"
+              endId="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS.Inputs[Lookup Input]"
+              name="Valid IATA_Code"
+              startId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Valid IATA_Code]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -836,7 +914,7 @@ WHERE AirlineSK = ?</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="246.666666666667,42"
+          Size="247,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS"
           TopLeft="547.62499997206,110" />
       </GraphLayout>
@@ -848,111 +926,115 @@ WHERE AirlineSK = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="218.666666666667,42"
+          Size="279,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2"
+          TopLeft="488,318" />
+        <NodeLayout
+          Size="219,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Update airline in Airlines_NDS"
-          TopLeft="335,462" />
+          TopLeft="339,559" />
         <NodeLayout
-          Size="190.666666666667,42"
+          Size="191,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS"
-          TopLeft="736,468" />
+          TopLeft="721,560" />
         <NodeLayout
-          Size="298.666666666667,42"
+          Size="299,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column"
           TopLeft="475,226" />
         <NodeLayout
-          Size="233.333333333334,42"
+          Size="233,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS"
-          TopLeft="508,331" />
-        <NodeLayout
-          Size="145.333333333334,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage"
-          TopLeft="547,121" />
+          TopLeft="508,438" />
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup No Match Output]"
-          TopLeft="662,373">
+          TopLeft="662,480">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="169.5,95"
+              EndConnector="154.5,80"
               Start="0,0"
-              End="169.5,87.5">
+              End="154.5,72.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,34.3887468030691" />
+                    End="0,28.3273657289003" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,34.3887468030691"
-                    Point2="0,38.3887468030691"
-                    Point3="4,38.3887468030691" />
+                    Point1="0,28.3273657289003"
+                    Point2="0,32.3273657289003"
+                    Point3="4,32.3273657289003" />
                   <mssgle:LineSegment
-                    End="165.5,38.3887468030691" />
+                    End="150.5,32.3273657289003" />
                   <mssgle:CubicBezierSegment
-                    Point1="165.5,38.3887468030691"
-                    Point2="169.5,38.3887468030691"
-                    Point3="169.5,42.3887468030691" />
+                    Point1="150.5,32.3273657289003"
+                    Point2="154.5,32.3273657289003"
+                    Point3="154.5,36.3273657289003" />
                   <mssgle:LineSegment
-                    End="169.5,87.5" />
+                    End="154.5,72.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="28.94361328125,43.3887468030691,111.6127734375,11.609375"
+              BoundingBox="21.44361328125,37.3273657289003,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup Match Output]"
-          TopLeft="624.5,373">
+          TopLeft="587,480">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-180,89"
+              EndConnector="-138.5,79"
               Start="0,0"
-              End="-180,81.5">
+              End="-138.5,71.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,40.5" />
+                    End="0,27.923273657289" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,40.5"
-                    Point2="0,44.5"
-                    Point3="-4,44.5" />
+                    Point1="0,27.923273657289"
+                    Point2="0,31.923273657289"
+                    Point3="-4,31.923273657289" />
                   <mssgle:LineSegment
-                    End="-176,44.5" />
+                    End="-134.5,31.923273657289" />
                   <mssgle:CubicBezierSegment
-                    Point1="-176,44.5"
-                    Point2="-180,44.5"
-                    Point3="-180,48.5" />
+                    Point1="-134.5,31.923273657289"
+                    Point2="-138.5,31.923273657289"
+                    Point3="-138.5,35.923273657289" />
                   <mssgle:LineSegment
-                    End="-180,81.5" />
+                    End="-138.5,71.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-138.19138671875,49.5,96.3827734375,11.609375"
+              BoundingBox="-117.44138671875,36.923273657289,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="145,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage"
+          TopLeft="549,117" />
         <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output]"
-          TopLeft="624.5,268">
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[OLE DB Source Output]"
+          TopLeft="623,159">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,63"
+              EndConnector="0,67"
               Start="0,0"
-              End="0,55.5">
+              End="0,59.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,55.5" />
+                    End="0,59.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -962,19 +1044,43 @@ WHERE AirlineSK = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[OLE DB Source Output]"
-          TopLeft="622,163">
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Valid IATA_Code]"
+          TopLeft="626,360">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,63"
+              EndConnector="0,78"
               Start="0,0"
-              End="0,55.5">
+              End="0,70.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,55.5" />
+                    End="0,70.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-37.74953125,29.71875,75.4990625,11.0625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output]"
+          TopLeft="626,268">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50"
+              Start="0,0"
+              End="0,42.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -988,19 +1094,6 @@ WHERE AirlineSK = ?</property>
   </TaskHost>
   <PipelineComponentMetadata
     design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1032,6 +1125,19 @@ WHERE AirlineSK = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

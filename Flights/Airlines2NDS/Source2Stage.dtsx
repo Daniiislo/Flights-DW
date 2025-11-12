@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="12"
-  DTS:VersionGUID="{FA1BDADA-E853-4D8A-85DF-2C3E15CFBD2F}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{7A19E4D2-CB7C-4CDE-8701-13EC58947D35}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="Airlines_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/12/2025 9:24:47 AM</DTS:VariableValue>
+        DTS:DataType="7">11/12/2025 8:39:27 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -182,7 +182,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
-                      length="2"
+                      length="10"
                       lineageId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].Columns[IATA_Code]"
                       name="IATA_Code"
                       truncationRowDisposition="FailComponent" />
@@ -203,7 +203,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].ExternalColumns[Airline]"
@@ -221,7 +221,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       lineageId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       name="IATA_Code" />
                     <outputColumn
@@ -323,7 +323,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].Columns[IATA_Code]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="2"
+                      cachedLength="10"
                       cachedName="IATA_Code"
                       externalMetadataColumnId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
                       lineageId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
@@ -341,17 +341,13 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].ExternalColumns[Airline]"
                       dataType="wstr"
                       length="255"
                       name="Airline" />
-                    <externalMetadataColumn
-                      refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].ExternalColumns[ID]"
-                      dataType="i4"
-                      name="ID" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -520,7 +516,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
           Id="Package\Set LSET to Metadata"
           TopLeft="709,441" />
         <NodeLayout
-          Size="217.333333333334,42"
+          Size="217,42"
           Id="Package\Truncate table Airlines_Stage"
           TopLeft="699,157" />
         <EdgeLayout
@@ -618,7 +614,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
     design-time-name="Package\Import Airlines_Source to Airlines_Stage">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="145,42"
           Id="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage"
@@ -646,9 +642,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
