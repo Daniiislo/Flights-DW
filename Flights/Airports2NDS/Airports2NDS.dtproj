@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">LAPTOP-83JB2GVQ</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAViG6d5mcuEGqWk4NobkUFgAAAAACAAAAAAAQZgAAAAEAACAAAAAgWWW1Kd+B2+qEV1ObMvH0/ETgXBxP5yceLHXam3a69gAAAAAOgAAAAAIAACAAAAD38mbNNeipXUT+NjxjHnPIgAAeVSIl4TweVtVY6dlEW5AAAABhQ+0aXdFUWIMIES4GPMow9OwYN5Y4ZqtWFuVkCWbuuPW4wAwO7k4/jtO/muFLN5+Py51v4Fdt0mIq3dfIbkyLuezSuBKYoahFHa6BSBGatjTx+M4I/1tE4IxSILFvvhODSfNooZPXsk/cDHesGnmJOAMjgjm0FwXtx5uCxxgSgXfeLLF3QuXyX9eHpFV6aVpAAAAABOliVvlduPUwWxkx+QGiITN4sz08gO55i8gY60RZZ23NIYjFj/4YNZnShpcjtG9B03cVg35DGdfpnEXUHcpM0Q==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAXAxtmPnKG0+rbuKoASpLTwAAAAACAAAAAAAQZgAAAAEAACAAAABHEJCVQOmmwoUH/1NVqMnAVUdqpr1IBQvd0M3w/jnzswAAAAAOgAAAAAIAACAAAAAgHnD0+TMQ7COSpco4ToSN4tuB/B/1vM7Efdg3PFCSrJAAAAAoiE/tBTBeMvTRjG9L/SfpCiRnY+NlhLQ0tgQMJWv/Q8Fr1S6dlD1/wMPePcjHSTU2pRz9aJRVxCymNY8ysKFGJEZ6tuFDKDlXSrzru9XSO/hd65RQ6hFa5ILg91p4mkbdSKWJUNduE1h/OfgoBnTJ8E+aHNylhTUXhevwyMikyNRhVTYx5JLk++SbuLvqkbxAAAAA8yt5O/OcnYNqaRHa/Q2KrBGZZObHLN2welJ+bkN5yYGG+gft0tCPHQC9xcHGeld4zWfJFh34I+7k1dG/sHVc9A==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -45,10 +45,10 @@
                 <SSIS:Property SSIS:Name="Name">Package</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">40</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">59</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{A743E384-553E-4990-8A76-8F04FA42ACCE}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{699FF1C9-0A65-4B37-A29C-B68621965B82}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -126,7 +126,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airports.csv</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">D:\2025-2026\BI-2526\Flights-ETL\data\airports.csv</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -408,10 +408,10 @@
                 <SSIS:Property SSIS:Name="Name">Source2Stage</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">11</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">14</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{6A274616-2683-411B-B13E-E81118D36CEF}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{7E532AEE-7239-4230-9AFA-A7735C9E59CD}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -444,7 +444,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=FLIGHT_AIRPORTS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Source2Stage-{A740A937-E01B-4FE7-9189-7375D53A9462}localhost.FLIGHT_AIRPORTS;Auto Translate=False;</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=FLIGHT_AIRPORTS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Source2Stage-{A740A937-E01B-4FE7-9189-7375D53A9462}localhost.FLIGHT_AIRPORTS;</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -869,10 +869,10 @@
                 <SSIS:Property SSIS:Name="Name">Stage2NDS</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">11</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">12</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{219AF849-D643-4713-91D2-D75F64D94725}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{1665BFDC-65E1-499E-BAC4-0698213AE855}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>

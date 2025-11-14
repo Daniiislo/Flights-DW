@@ -70,11 +70,10 @@ GO
 --Create table for FLIGHT_AIRLINES source
 -----------------------------------------------------------
 CREATE TABLE Airports_Stage (
-    ID INT IDENTITY(1, 1) PRIMARY KEY,
-    IATA_Code VARCHAR(50),
+    IATA_Code VARCHAR(10) PRIMARY KEY,
     Airport NVARCHAR(500),
     City NVARCHAR(255),
-    State VARCHAR(255),
+    State VARCHAR(10),
     Country NVARCHAR(255),
     Latitude DECIMAL(9,6),
     Longitude DECIMAL(9,6),
@@ -82,6 +81,9 @@ CREATE TABLE Airports_Stage (
     UpdatedAt DATETIME
 );
 GO
+
+
+
 
 USE MASTER;
 GO

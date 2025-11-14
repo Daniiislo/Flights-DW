@@ -11,11 +11,10 @@ USE FLIGHT_AIRPORTS;
 GO
 
 CREATE TABLE Airports_Source (
-    ID INT IDENTITY(1, 1) PRIMARY KEY,
-    IATA_Code CHAR(3),
+    IATA_Code VARCHAR(10) PRIMARY KEY,
     Airport NVARCHAR(500),
     City NVARCHAR(255),
-    [State] CHAR(2),
+    [State] VARCHAR(10),
     Country NVARCHAR(255),
     Latitude DECIMAL(9,6),
     Longitude DECIMAL(9,6),

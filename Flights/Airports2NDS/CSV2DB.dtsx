@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="40"
-  DTS:VersionGUID="{A743E384-553E-4990-8A76-8F04FA42ACCE}">
+  DTS:VersionBuild="59"
+  DTS:VersionGUID="{699FF1C9-0A65-4B37-A29C-B68621965B82}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airports.csv">
+          DTS:ConnectionString="D:\2025-2026\BI-2526\Flights-ETL\data\airports.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{2413D1DD-4283-4C26-8897-A93F61D0748F}"
+              DTS:DTSID="{39F9E48D-AED8-4B73-BF8F-448015E15C55}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRPORT"
-              DTS:DTSID="{9F7B7045-F29D-40F7-AF6E-66F90FEFCD31}"
+              DTS:DTSID="{E6886C77-5715-4E63-9FE2-96F7E6E8D168}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="CITY"
-              DTS:DTSID="{F8869BDF-FE74-46EF-979B-751D37055F7A}"
+              DTS:DTSID="{E2444929-70E8-48E5-8C48-56E0A8E951AE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="STATE"
-              DTS:DTSID="{0A35215D-7A86-4C01-99ED-DFC2BC6FC4E3}"
+              DTS:DTSID="{E96D4674-05FC-4881-B25E-711617ED40E8}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="COUNTRY"
-              DTS:DTSID="{04A89F5E-B04E-4A6A-9EFC-2A9F854E73CE}"
+              DTS:DTSID="{339AA02F-DEE4-4EF9-8FBE-455ACD0478BF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -83,7 +83,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LATITUDE"
-              DTS:DTSID="{F941161B-2C55-4A89-8EE9-3C525A1B18E4}"
+              DTS:DTSID="{7643C0EA-067F-46E3-86ED-01386CF852AF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -91,7 +91,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LONGITUDE"
-              DTS:DTSID="{A4AB76A6-2BD3-43F2-9CD0-BEE36457ED0F}"
+              DTS:DTSID="{1E955D1F-7B4C-4A34-B0ED-C8FD1E2002C6}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -171,7 +171,7 @@
                       dataType="str"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="3"
+                      length="10"
                       lineageId="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Outputs[Derived Column Output].Columns[IATA_CODE_ASNI]"
                       name="IATA_CODE_ASNI"
                       truncationRowDisposition="FailComponent">
@@ -180,13 +180,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_STR,3,1252)#{Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[IATA_CODE]}</property>
+                          name="Expression">(DT_STR,10,1252)[TRIM](#{Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[IATA_CODE]})</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">(DT_STR,3,1252)IATA_CODE</property>
+                          name="FriendlyExpression">(DT_STR,10,1252)TRIM(IATA_CODE)</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -195,7 +195,7 @@
                       dataType="str"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="2"
+                      length="10"
                       lineageId="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Outputs[Derived Column Output].Columns[STATE_ASNI]"
                       name="STATE_ASNI"
                       truncationRowDisposition="FailComponent">
@@ -204,13 +204,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_STR,2,1252)#{Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[STATE]}</property>
+                          name="Expression">(DT_STR,10,1252)[TRIM](#{Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[STATE]})</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">(DT_STR,2,1252)STATE</property>
+                          name="FriendlyExpression">(DT_STR,10,1252)TRIM(STATE)</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -704,7 +704,7 @@
                       refId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].Columns[IATA_CODE_ASNI]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="3"
+                      cachedLength="10"
                       cachedName="IATA_CODE_ASNI"
                       externalMetadataColumnId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
                       lineageId="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Outputs[Derived Column Output].Columns[IATA_CODE_ASNI]" />
@@ -712,7 +712,7 @@
                       refId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].Columns[STATE_ASNI]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="2"
+                      cachedLength="10"
                       cachedName="STATE_ASNI"
                       externalMetadataColumnId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].ExternalColumns[State]"
                       lineageId="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Outputs[Derived Column Output].Columns[STATE_ASNI]" />
@@ -720,14 +720,10 @@
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].ExternalColumns[ID]"
-                      dataType="i4"
-                      name="ID" />
-                    <externalMetadataColumn
                       refId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="50"
+                      length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].ExternalColumns[Airport]"
@@ -743,7 +739,7 @@
                       refId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].ExternalColumns[State]"
                       codePage="1252"
                       dataType="str"
-                      length="255"
+                      length="10"
                       name="State" />
                     <externalMetadataColumn
                       refId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
@@ -798,6 +794,400 @@
                 </output>
               </outputs>
             </component>
+            <component
+              refId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup IATA_Code in the Airports_Source"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Airports_Source]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Airports_Source]) [refTable]
+where [refTable].[IATA_Code] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="IATA_Code" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Airport" dataType="DT_WSTR" length="500" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="City" dataType="DT_WSTR" length="255" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="State" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Country" dataType="DT_WSTR" length="255" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Latitude" dataType="DT_NUMERIC" length="0" precision="9" scale="6" codePage="0"/&gt;&lt;referenceColumn name="Longitude" dataType="DT_NUMERIC" length="0" precision="9" scale="6" codePage="0"/&gt;&lt;referenceColumn name="CreatedAt" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="UpdatedAt" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Outputs[Derived Column Output].Columns[IATA_CODE_ASNI]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_AIRPORTS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_AIRPORTS]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Inputs[Lookup Input].Columns[IATA_CODE_ASNI]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="IATA_CODE_ASNI"
+                      lineageId="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Outputs[Derived Column Output].Columns[IATA_CODE_ASNI]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">IATA_Code</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load data from airports CSV file to database source\Update Airports_Source"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update Airports_Source"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE Airports_Source
+SET Airport =?, City =?, State=?, Country =?, Latitude=?, Longitude=?, CreatedAt=?, UpdatedAt=?
+WHERE IATA_Code = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_AIRPORTS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_AIRPORTS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[AIRPORT]"
+                      cachedDataType="wstr"
+                      cachedLength="78"
+                      cachedName="AIRPORT"
+                      externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[AIRPORT]" />
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[CITY]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="CITY"
+                      externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[CITY]" />
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[COUNTRY]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="COUNTRY"
+                      externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[COUNTRY]" />
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[LATITUDE]"
+                      cachedDataType="r4"
+                      cachedName="LATITUDE"
+                      externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[LATITUDE]" />
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[LONGITUDE]"
+                      cachedDataType="r4"
+                      cachedName="LONGITUDE"
+                      externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[LONGITUDE]" />
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[CreatedAt]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="CreatedAt"
+                      externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\Load data from airports CSV file to database source\Insert CreatedAt, UpdatedAt Column.Outputs[Derived Column Output].Columns[CreatedAt]" />
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[UpdatedAt]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="UpdatedAt"
+                      externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\Load data from airports CSV file to database source\Insert CreatedAt, UpdatedAt Column.Outputs[Derived Column Output].Columns[UpdatedAt]" />
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[IATA_CODE_ASNI]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="IATA_CODE_ASNI"
+                      externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
+                      lineageId="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Outputs[Derived Column Output].Columns[IATA_CODE_ASNI]" />
+                    <inputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[STATE_ASNI]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="STATE_ASNI"
+                      externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Outputs[Derived Column Output].Columns[STATE_ASNI]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="wstr"
+                      length="500"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      dataType="numeric"
+                      name="Param_4"
+                      precision="9"
+                      scale="6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      dataType="numeric"
+                      name="Param_5"
+                      precision="9"
+                      scale="6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      dataType="dbTimeStamp"
+                      name="Param_6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      dataType="dbTimeStamp"
+                      name="Param_7">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Param_8">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load data from airports CSV file to database source\Update Airports_Source.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load data from airports CSV file to database source\Update Airports_Source.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
           </components>
           <paths>
             <path
@@ -807,7 +1197,7 @@
               startId="Package\Load data from airports CSV file to database source\Insert CreatedAt, UpdatedAt Column.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load data from airports CSV file to database source.Paths[Derived Column Output1]"
-              endId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input]"
+              endId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Inputs[Lookup Input]"
               name="Derived Column Output"
               startId="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Outputs[Derived Column Output]" />
             <path
@@ -815,6 +1205,16 @@
               endId="Package\Load data from airports CSV file to database source\Insert CreatedAt, UpdatedAt Column.Inputs[Derived Column Input]"
               name="Flat File Source Output"
               startId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output]" />
+            <path
+              refId="Package\Load data from airports CSV file to database source.Paths[Lookup Match Output]"
+              endId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input]"
+              name="Lookup Match Output"
+              startId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load data from airports CSV file to database source.Paths[Lookup No Match Output]"
+              endId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source.Outputs[Lookup No Match Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -843,23 +1243,103 @@
     design-time-name="Package\Load data from airports CSV file to database source">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="225.333333333334,42"
-          Id="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE"
-          TopLeft="373.5,291.5" />
-        <NodeLayout
-          Size="251.333333333334,42"
-          Id="Package\Load data from airports CSV file to database source\Insert CreatedAt, UpdatedAt Column"
-          TopLeft="351.875,145" />
-        <NodeLayout
-          Size="133.333333333334,42"
+          Size="133.5,42"
           Id="Package\Load data from airports CSV file to database source\Airport CSV"
           TopLeft="406.875,41.875" />
         <NodeLayout
-          Size="289.333333333334,42"
+          Size="277,42"
+          Id="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source"
+          TopLeft="336.041666666667,326" />
+        <NodeLayout
+          Size="225.5,42"
+          Id="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE"
+          TopLeft="511.833333333333,450.666666666667" />
+        <NodeLayout
+          Size="251.5,42"
+          Id="Package\Load data from airports CSV file to database source\Insert CreatedAt, UpdatedAt Column"
+          TopLeft="351.875,145" />
+        <NodeLayout
+          Size="217.5,42"
+          Id="Package\Load data from airports CSV file to database source\Update Airports_Source"
+          TopLeft="188,447" />
+        <NodeLayout
+          Size="289.5,42"
           Id="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column"
-          TopLeft="339.375,216.5" />
+          TopLeft="339.375,233.166666666667" />
+        <EdgeLayout
+          Id="Package\Load data from airports CSV file to database source.Paths[Lookup No Match Output]"
+          TopLeft="519.375,368">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="105.208333333333,82.6666666666666"
+              Start="0,0"
+              End="105.208333333333,75.1666666666666">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.3515195022732" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.3515195022732"
+                    Point2="0,33.3515195022732"
+                    Point3="4,33.3515195022732" />
+                  <mssgle:LineSegment
+                    End="101.208333333333,33.3515195022732" />
+                  <mssgle:CubicBezierSegment
+                    Point1="101.208333333333,33.3515195022732"
+                    Point2="105.208333333333,33.3515195022732"
+                    Point3="105.208333333333,37.3515195022732" />
+                  <mssgle:LineSegment
+                    End="105.208333333333,75.1666666666666" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-3.2022200520835,38.3515195022732,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load data from airports CSV file to database source.Paths[Lookup Match Output]"
+          TopLeft="429.708333333333,368">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-132.958333333333,78.9999999999999"
+              Start="0,0"
+              End="-132.958333333333,71.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.8722182340272" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.8722182340272"
+                    Point2="0,31.8722182340272"
+                    Point3="-4,31.8722182340272" />
+                  <mssgle:LineSegment
+                    End="-128.958333333333,31.8722182340272" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-128.958333333333,31.8722182340272"
+                    Point2="-132.958333333333,31.8722182340272"
+                    Point3="-132.958333333333,35.8722182340272" />
+                  <mssgle:LineSegment
+                    End="-132.958333333333,71.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-114.670553385416,36.8722182340272,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load data from airports CSV file to database source.Paths[Flat File Source Output]"
           TopLeft="475.5,83.875">
@@ -884,18 +1364,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load data from airports CSV file to database source.Paths[Derived Column Output1]"
-          TopLeft="485.1875,258.5">
+          TopLeft="483.5,275.166666666667">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,33"
+              EndConnector="0,50.8333333333334"
               Start="0,0"
-              End="0,25.5">
+              End="0,43.3333333333334">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.5" />
+                    End="0,43.3333333333334" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -910,14 +1390,14 @@
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,29.5"
+              EndConnector="0,46.1666666666666"
               Start="0,0"
-              End="0,22">
+              End="0,38.6666666666666">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22" />
+                    End="0,38.6666666666666" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -929,6 +1409,29 @@
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Airports_Source]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE">
     <Properties>

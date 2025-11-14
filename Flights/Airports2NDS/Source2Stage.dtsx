@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Source2Stage"
   DTS:PackageType="5"
-  DTS:VersionBuild="12"
-  DTS:VersionGUID="{93C02E2F-0013-42B8-B025-03899AEE8C81}">
+  DTS:VersionBuild="18"
+  DTS:VersionGUID="{8F01606D-BAE3-4234-B42D-9EDB2642FCF1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -25,7 +25,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_AIRPORTS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Source2Stage-{A740A937-E01B-4FE7-9189-7375D53A9462}localhost.FLIGHT_AIRPORTS;Auto Translate=False;" />
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_AIRPORTS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Source2Stage-{A740A937-E01B-4FE7-9189-7375D53A9462}localhost.FLIGHT_AIRPORTS;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="CET_Airports">
       <DTS:VariableValue
-        DTS:DataType="7">11/12/2025 9:31:41 AM</DTS:VariableValue>
+        DTS:DataType="7">11/15/2025 12:38:23 AM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -137,10 +137,10 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">Select * 
-From Airports_Source
-Where (CreatedAt&gt;= ? and CreatedAt&lt;?)
-OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT IATA_Code, Airport, City, State, Country, Latitude, Longitude, CreatedAt, UpdatedAt
+FROM  dbo.Airports_Source
+WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
+         (UpdatedAt &gt;= ?) AND (UpdatedAt &lt; ?)</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -176,15 +176,6 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
                   refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
-                    <outputColumn
-                      refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].Columns[ID]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].ExternalColumns[ID]"
-                      lineageId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].Columns[ID]"
-                      name="ID"
-                      truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].Columns[IATA_Code]"
                       codePage="1252"
@@ -281,14 +272,10 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].ExternalColumns[ID]"
-                      dataType="i4"
-                      name="ID" />
-                    <externalMetadataColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="3"
+                      length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].ExternalColumns[Airport]"
@@ -304,7 +291,7 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].ExternalColumns[State]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       name="State" />
                     <externalMetadataColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].ExternalColumns[Country]"
@@ -339,15 +326,10 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Error Output].Columns[ID]"
-                      dataType="i4"
-                      lineageId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Error Output].Columns[ID]"
-                      name="ID" />
-                    <outputColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="3"
+                      length="10"
                       lineageId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       name="IATA_Code" />
                     <outputColumn
@@ -366,7 +348,7 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Error Output].Columns[State]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       lineageId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Error Output].Columns[State]"
                       name="State" />
                     <outputColumn
@@ -557,14 +539,10 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[ID]"
-                      dataType="i4"
-                      name="ID" />
-                    <externalMetadataColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="50"
+                      length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[Airport]"
@@ -580,7 +558,7 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[State]"
                       codePage="1252"
                       dataType="str"
-                      length="255"
+                      length="10"
                       name="State" />
                     <externalMetadataColumn
                       refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
@@ -759,7 +737,7 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="194.666666666667,42.6666666666667"
+          Size="194.5,42.5"
           Id="Package\Get LSET from Metadata"
           TopLeft="96.8749983515591,216.71665932099" />
         <NodeLayout
@@ -767,15 +745,15 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
           Id="Package\Import Airports_Source to Airports_Stage"
           TopLeft="60,300.499988532066" />
         <NodeLayout
-          Size="176,42.6666666666667"
+          Size="176,42.5"
           Id="Package\Set CET to Metadata"
           TopLeft="108.124997848645,60" />
         <NodeLayout
-          Size="181.333333333334,42.6666666666667"
+          Size="181.5,42.5"
           Id="Package\Set LSET to Metadata"
           TopLeft="101.874998128042,382.39998462677" />
         <NodeLayout
-          Size="219.333333333334,42"
+          Size="219.5,42"
           Id="Package\Truncate table Airports_Stage"
           TopLeft="85.6249988544731,139.299996218681" />
         <EdgeLayout
@@ -879,7 +857,7 @@ OR (UpdatedAt&gt;=? and UpdatedAt&lt;?)</property>
           Id="Package\Import Airports_Source to Airports_Stage\Airports_Stage"
           TopLeft="227.849696080223,185.040863723168" />
         <NodeLayout
-          Size="153.333333333334,42"
+          Size="153.5,42"
           Id="Package\Import Airports_Source to Airports_Stage\Airports_Source"
           TopLeft="227.499989829958,72.1833311947188" />
         <EdgeLayout
