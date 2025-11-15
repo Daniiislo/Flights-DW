@@ -30,11 +30,52 @@ CREATE TABLE Dim_Date (
 );
 GO
 
+-- Insert data into Dim_Date from 2015-01-01 to 2015-12-30
+DECLARE @StartDate DATE = '2015-01-01';
+DECLARE @EndDate DATE = '2015-12-31';
+DECLARE @CurrentDate DATE = @StartDate;
+
+WHILE @CurrentDate <= @EndDate
+BEGIN
+    INSERT INTO Dim_Date (
+        [Date],
+        [Year],
+        [Quarter],
+        [Month],
+        MonthName,
+        [Day],
+        DayOfWeek,
+        DayName,
+        IsWeekend,
+        Season
+    )
+    VALUES (
+        @CurrentDate,
+        YEAR(@CurrentDate),
+        DATEPART(QUARTER, @CurrentDate),
+        MONTH(@CurrentDate),
+        DATENAME(MONTH, @CurrentDate),
+        DAY(@CurrentDate),
+        DATEPART(WEEKDAY, @CurrentDate),
+        DATENAME(WEEKDAY, @CurrentDate),
+        CASE WHEN DATEPART(WEEKDAY, @CurrentDate) IN (1, 7) THEN 1 ELSE 0 END, -- 1=Sunday, 7=Saturday
+        CASE 
+            WHEN MONTH(@CurrentDate) IN (3, 4, 5) THEN 'Spring'
+            WHEN MONTH(@CurrentDate) IN (6, 7, 8) THEN 'Summer'
+            WHEN MONTH(@CurrentDate) IN (9, 10, 11) THEN 'Fall'
+            ELSE 'Winter'
+        END
+    );
+    
+    SET @CurrentDate = DATEADD(DAY, 1, @CurrentDate);
+END;
+GO
+
 -----------------
--- Dim_Airline --
+-- Dim_Airlines --
 -----------------
-IF OBJECT_ID('Dim_Airline') IS NULL
-CREATE TABLE Dim_Airline (
+IF OBJECT_ID('Dim_Airlines') IS NULL
+CREATE TABLE Dim_Airlines (
     AirlineKey     INT IDENTITY(1,1) PRIMARY KEY,
     AirlineCode    CHAR(2) NOT NULL UNIQUE, -- IATA_CODE
     AirlineName    VARCHAR(200) NULL
@@ -42,10 +83,10 @@ CREATE TABLE Dim_Airline (
 GO
 
 -----------------
--- Dim_Airport --
+-- Dim_Airports --
 -----------------
-IF OBJECT_ID('Dim_Airport') IS NULL
-CREATE TABLE Dim_Airport (
+IF OBJECT_ID('Dim_Airports') IS NULL
+CREATE TABLE Dim_Airports (
     AirportKey     INT IDENTITY(1,1) PRIMARY KEY,
     AirportCode    CHAR(3) NOT NULL UNIQUE, -- IATA_CODE
     AirportName    VARCHAR(200) NULL,
@@ -58,19 +99,19 @@ CREATE TABLE Dim_Airport (
 GO
 
 --------------------
--- Dim_TimeBucket --
+-- Dim_TimeBuckets --
 --------------------
-IF OBJECT_ID('Dim_TimeBucket') IS NULL
-CREATE TABLE Dim_TimeBucket (
+IF OBJECT_ID('Dim_TimeBuckets') IS NULL
+CREATE TABLE Dim_TimeBuckets (
     TimeBucketKey  INT IDENTITY(1,1) PRIMARY KEY,
     HourOfDay      INT NOT NULL,           -- [0;23]
-    Bucket         CHAR(5) NOT NULL,       -- '00-05' -> '06-09' -> '10–13' -> '14–17' -> '18–21' -> '22–23'
+    Bucket         CHAR(5) NOT NULL,       -- '00-05' -> '06-09' -> '10ï¿½13' -> '14ï¿½17' -> '18ï¿½21' -> '22ï¿½23'
     [Type]         VARCHAR(30) NOT NULL    -- 'late night' -> 'morning peak' -> 'late morning' -> 'afternoon peak' -> 'evening' -> 'night'
 );
 GO
 
 -- Constraint: each Bucket must correspond to its correct Type
-ALTER TABLE Dim_TimeBucket
+ALTER TABLE Dim_TimeBuckets
 ADD CONSTRAINT CK_DimTimeBucket_Bucket_Type
 CHECK (
     (Bucket = '00-05' AND [Type] = 'late night') OR
@@ -80,21 +121,60 @@ CHECK (
     (Bucket = '18-21' AND [Type] = 'evening') OR
     (Bucket = '22-23' AND [Type] = 'night')
 );
+
+-- Constraint: each HourOfDay must be unique (0-23)
+ALTER TABLE Dim_TimeBuckets
+ADD CONSTRAINT UQ_DimTimeBucket_HourOfDay UNIQUE (HourOfDay);
+GO
+
+-- Insert data into Dim_TimeBuckets for all 24 hours (0-23)
+INSERT INTO Dim_TimeBuckets (HourOfDay, Bucket, [Type])
+VALUES
+    -- Late night: 00-05
+    (0, '00-05', 'late night'),
+    (1, '00-05', 'late night'),
+    (2, '00-05', 'late night'),
+    (3, '00-05', 'late night'),
+    (4, '00-05', 'late night'),
+    (5, '00-05', 'late night'),
+    -- Morning peak: 06-09
+    (6, '06-09', 'morning peak'),
+    (7, '06-09', 'morning peak'),
+    (8, '06-09', 'morning peak'),
+    (9, '06-09', 'morning peak'),
+    -- Late morning: 10-13
+    (10, '10-13', 'late morning'),
+    (11, '10-13', 'late morning'),
+    (12, '10-13', 'late morning'),
+    (13, '10-13', 'late morning'),
+    -- Afternoon peak: 14-17
+    (14, '14-17', 'afternoon peak'),
+    (15, '14-17', 'afternoon peak'),
+    (16, '14-17', 'afternoon peak'),
+    (17, '14-17', 'afternoon peak'),
+    -- Evening: 18-21
+    (18, '18-21', 'evening'),
+    (19, '18-21', 'evening'),
+    (20, '18-21', 'evening'),
+    (21, '18-21', 'evening'),
+    -- Night: 22-23
+    (22, '22-23', 'night'),
+    (23, '22-23', 'night');
 GO
 
 -----------------
--- Fact_Flight --
+-- Fact_Flights --
 -----------------
-IF OBJECT_ID('Fact_Flight') IS NULL
-CREATE TABLE Fact_Flight (
+IF OBJECT_ID('Fact_Flights') IS NULL
+CREATE TABLE Fact_Flights (
     FlightKey              BIGINT IDENTITY(1,1) PRIMARY KEY,
 
     -- Foreign Keys
     DateKey                INT NOT NULL REFERENCES Dim_Date(DateKey),
-    AirlineKey             INT NOT NULL REFERENCES Dim_Airline(AirlineKey),
-    OriginAirportKey       INT NOT NULL REFERENCES Dim_Airport(AirportKey),
-    DestinationAirportKey  INT NOT NULL REFERENCES Dim_Airport(AirportKey),
-    TimeBucketKey          INT NOT NULL REFERENCES Dim_TimeBucket(TimeBucketKey),
+    AirlineKey             INT NOT NULL REFERENCES Dim_Airlines(AirlineKey),
+    OriginAirportKey       INT NOT NULL REFERENCES Dim_Airports(AirportKey),
+    DestinationAirportKey  INT NOT NULL REFERENCES Dim_Airports(AirportKey),
+    TimeBucketKey          INT NOT NULL REFERENCES Dim_TimeBuckets(TimeBucketKey),
 
     -- Degenerate attributes
     FlightNumber           VARCHAR(10) NULL,
@@ -139,12 +219,12 @@ CREATE TABLE Fact_Flight (
 GO
 
 -- 1) Restrict allowed Status values
-ALTER TABLE Fact_Flight
+ALTER TABLE Fact_Flights
 ADD CONSTRAINT CK_FactFlight_Status_Enum
 CHECK (Status IN ('OTP','Delayed','Cancelled','Diverted'));
 
 -- 2) Cancellation reason only when Cancelled; otherwise must be NULL
-ALTER TABLE Fact_Flight
+ALTER TABLE Fact_Flights
 ADD CONSTRAINT CK_FactFlight_CancelReason_OnlyWhenCancelled
 CHECK (
     (Status = 'Cancelled' AND CancellationReason IN ('A','B','C')) OR
@@ -153,7 +233,7 @@ CHECK (
 
 -- 3) ArrivalDelay must align with Status semantic (OTP <= 15, Delayed > 15)
 --    Cancelled/Diverted must not carry ArrivalDelay
-ALTER TABLE Fact_Flight
+ALTER TABLE Fact_Flights
 ADD CONSTRAINT CK_FactFlight_ArrivalDelay_ByStatus
 CHECK (
     (Status = 'OTP'      AND ArrivalDelay IS NOT NULL AND ArrivalDelay <= 15)
@@ -164,7 +244,7 @@ CHECK (
 -- 4) ElapsedTime composition:
 --    For OTP/Delayed: require all three components present and ElapsedTime = TaxiOut + AirTime + TaxiIn
 --    For Cancelled/Diverted: force all to NULL (no actual gate-to-gate timing)
-ALTER TABLE Fact_Flight
+ALTER TABLE Fact_Flights
 ADD CONSTRAINT CK_FactFlight_Elapsed_Composition
 CHECK (
     (Status IN ('OTP','Delayed')
