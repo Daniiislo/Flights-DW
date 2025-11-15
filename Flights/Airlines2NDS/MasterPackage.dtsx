@@ -11,12 +11,29 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="MasterPackage"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{62BAEA77-F2E1-4241-A573-99E11EE06E6A}">
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{161A3055-37AB-41B5-A5D3-31E9144D69B2}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
   <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\CSV to Database"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{923e5172-1f22-4031-bcc4-6dc2e6b81f98}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="CSV to Database"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>CSV2DB.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\DB source to Stage"
       DTS:CreationName="Microsoft.ExecutePackageTask"
@@ -31,23 +48,6 @@
         <ExecutePackageTask>
           <UseProjectReference>True</UseProjectReference>
           <PackageName>Source2Stage.dtsx</PackageName>
-        </ExecutePackageTask>
-      </DTS:ObjectData>
-    </DTS:Executable>
-    <DTS:Executable
-      DTS:refId="Package\Excel to Database"
-      DTS:CreationName="Microsoft.ExecutePackageTask"
-      DTS:Description="Execute Package Task"
-      DTS:DTSID="{923e5172-1f22-4031-bcc4-6dc2e6b81f98}"
-      DTS:ExecutableType="Microsoft.ExecutePackageTask"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="Excel to Database"
-      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-      <DTS:Variables />
-      <DTS:ObjectData>
-        <ExecutePackageTask>
-          <UseProjectReference>True</UseProjectReference>
-          <PackageName>CSV2DB.dtsx</PackageName>
         </ExecutePackageTask>
       </DTS:ObjectData>
     </DTS:Executable>
@@ -74,7 +74,7 @@
       DTS:refId="Package.PrecedenceConstraints[Constraint]"
       DTS:CreationName=""
       DTS:DTSID="{6AA27C1D-C857-45B7-B119-0D7030AB720F}"
-      DTS:From="Package\Excel to Database"
+      DTS:From="Package\CSV to Database"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint"
       DTS:To="Package\DB source to Stage" />
@@ -104,8 +104,8 @@
           Id="Package\DB source to Stage"
           TopLeft="641.692307692308,167" />
         <NodeLayout
-          Size="162.666666666667,42"
-          Id="Package\Excel to Database"
+          Size="158.666666666667,42.6666666666667"
+          Id="Package\CSV to Database"
           TopLeft="642,65" />
         <NodeLayout
           Size="142,42"
@@ -113,18 +113,18 @@
           TopLeft="652,264.692307692308" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="724.846153846154,107">
+          TopLeft="723.846153846154,107.666666666667">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,60"
+              EndConnector="0,59.3333333333333"
               Start="0,0"
-              End="0,52.5">
+              End="0,51.8333333333333">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,52.5" />
+                    End="0,51.8333333333333" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

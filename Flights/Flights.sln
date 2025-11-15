@@ -9,6 +9,8 @@ Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "Flights2NDS", "Flights2NDS\
 EndProject
 Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "Airports2NDS", "Airports2NDS\Airports2NDS.dtproj", "{9C1958D6-9A79-E533-DCE6-363FE5C9A297}"
 EndProject
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "NDS2DDS", "NDS2DDS\NDS2DDS.dtproj", "{90A1371A-D1D9-D90A-FC59-86815BC681B0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Development|Default = Development|Default
@@ -20,6 +22,8 @@ Global
 		{A5137861-C209-A7A7-2791-E6F56BCF513F}.Development|Default.Build.0 = Development
 		{9C1958D6-9A79-E533-DCE6-363FE5C9A297}.Development|Default.ActiveCfg = Development
 		{9C1958D6-9A79-E533-DCE6-363FE5C9A297}.Development|Default.Build.0 = Development
+		{90A1371A-D1D9-D90A-FC59-86815BC681B0}.Development|Default.ActiveCfg = Development
+		{90A1371A-D1D9-D90A-FC59-86815BC681B0}.Development|Default.Build.0 = Development
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
