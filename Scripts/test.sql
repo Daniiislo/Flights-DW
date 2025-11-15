@@ -19,3 +19,9 @@ GO
 SELECT * from Airlines_Source
 
 truncate table airlines_source
+
+
+use FLIGHT_NDS
+GO
+
+SELECT * FROM Airlines_NDS

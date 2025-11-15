@@ -8,11 +8,11 @@
   DTS:DTSID="{8FB908BC-9E5F-4017-BC58-8FF6199A49C3}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="16.0.5685.2"
-  DTS:LocaleID="3072"
+  DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="11"
-  DTS:VersionGUID="{43F8278E-531C-4C8B-976B-CFC7FEC4ED8D}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{7A19E4D2-CB7C-4CDE-8701-13EC58947D35}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="Airlines_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/11/2025 2:50:26 PM</DTS:VariableValue>
+        DTS:DataType="7">11/12/2025 8:39:27 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -182,7 +182,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
-                      length="2"
+                      length="10"
                       lineageId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].Columns[IATA_Code]"
                       name="IATA_Code"
                       truncationRowDisposition="FailComponent" />
@@ -203,7 +203,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].ExternalColumns[Airline]"
@@ -221,7 +221,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       lineageId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       name="IATA_Code" />
                     <outputColumn
@@ -323,7 +323,7 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].Columns[IATA_Code]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="2"
+                      cachedLength="10"
                       cachedName="IATA_Code"
                       externalMetadataColumnId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
                       lineageId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Source.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
@@ -341,17 +341,13 @@ OR (UpdatedAt&gt;= ? AND UpdatedAt&lt; ?)</property>
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="2"
+                      length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].ExternalColumns[Airline]"
                       dataType="wstr"
                       length="255"
                       name="Airline" />
-                    <externalMetadataColumn
-                      refId="Package\Import Airlines_Source to Airlines_Stage\Airlines_Stage.Inputs[OLE DB Destination Input].ExternalColumns[ID]"
-                      dataType="i4"
-                      name="ID" />
                   </externalMetadataColumns>
                 </input>
               </inputs>

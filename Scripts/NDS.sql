@@ -28,7 +28,7 @@ INSERT INTO SourceSystem (SourceName, Description) VALUES
 -----------------
 -- Airline_NDS --
 -----------------
-IF OBJECT_ID('dbo.Airlines_NDS') IS NULL
+IF OBJECT_ID('dbo.Airline_NDS') IS NULL
 CREATE TABLE dbo.Airlines_NDS (
     AirlineSK     INT IDENTITY(1,1) PRIMARY KEY,   -- Surrogate Key at NDS
     AirlineCode   CHAR(2)       NOT NULL,          -- Natural Key (IATA)
@@ -45,7 +45,7 @@ GO
 -----------------
 -- Airport_NDS --
 -----------------
-IF OBJECT_ID('dbo.Airports_NDS') IS NULL
+IF OBJECT_ID('dbo.Airport_NDS') IS NULL
 CREATE TABLE dbo.Airports_NDS (
     AirportSK      INT IDENTITY(1,1) PRIMARY KEY,  -- Surrogate Key at NDS
     AirportCode    CHAR(3)       NOT NULL,         -- Natural Key (IATA)
@@ -67,15 +67,15 @@ GO
 ----------------
 -- Flight_NDS --
 ----------------
-IF OBJECT_ID('dbo.Flights_NDS') IS NULL
+IF OBJECT_ID('dbo.Flight_NDS') IS NULL
 CREATE TABLE dbo.Flights_NDS (
     FlightSK              BIGINT IDENTITY(1,1) PRIMARY KEY, -- Surrogate Key at NDS
     FlightNK              BIGINT NOT NULL,                  -- Natural key from Stage  
 
     -- Foreign Keys to NDS dimensions
-    AirlineSK             INT NOT NULL,   -- FK -> Airline_NDS(AirlineSK)
-    OriginAirportSK       INT NOT NULL,   -- FK -> Airport_NDS(AirportSK)
-    DestinationAirportSK  INT NOT NULL,   -- FK -> Airport_NDS(AirportSK)
+    AirlineSK            INT NOT NULL,   -- FK -> Airline_NDS(AirlineSK)
+    OriginAirportSK      INT NOT NULL,   -- FK -> Airport_NDS(AirportSK)
+    DestinationAirportSK INT NOT NULL,   -- FK -> Airport_NDS(AirportSK)
 
     -- Business attributes
     [Year]                INT NOT NULL,
@@ -84,21 +84,21 @@ CREATE TABLE dbo.Flights_NDS (
     [DayOfWeek]           INT NULL,
     FlightNumber          NVARCHAR(10) NOT NULL,
     TailNumber            NVARCHAR(10) NULL,
-    ScheduledDeparture    NVARCHAR(4) NULL,    -- HHMM
+    ScheduledDeparture    VARCHAR(4) NULL,    -- HHMM
 
     -- Raw schedule/actual (as provided)
-    DepartureTime         NVARCHAR(4) NULL,    -- HHMM
+    DepartureTime         VARCHAR(4) NULL,    -- HHMM
     DepartureDelay        INT NULL,    -- minutes
     TaxiOut               INT NULL,
-    WheelsOff             NVARCHAR(4) NULL,    -- HHMM
+    WheelsOff             VARCHAR(4) NULL,    -- HHMM
     ScheduledTime         INT NULL,    -- minutes
     ElapsedTime           INT NULL,    -- minutes
     AirTime               INT NULL,    -- minutes
     Distance              INT NULL,
-    WheelsOn              NVARCHAR(4) NULL,    -- HHMM
+    WheelsOn              VARCHAR(4) NULL,    -- HHMM
     TaxiIn                INT NULL,
-    ScheduledArrival      NVARCHAR(4) NULL,    -- HHMM
-    ArrivalTime           NVARCHAR(4) NULL,    -- HHMM
+    ScheduledArrival      VARCHAR(4) NULL,    -- HHMM
+    ArrivalTime           VARCHAR(4) NULL,    -- HHMM
     ArrivalDelay          INT NULL,    -- minutes
 
     -- Status & reason (raw)

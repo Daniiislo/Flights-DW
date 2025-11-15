@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="MasterPackage"
   DTS:PackageType="5"
-  DTS:VersionBuild="3"
-  DTS:VersionGUID="{C5E9D94A-00FC-4685-865D-4B4E7ABCF0F8}">
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{62BAEA77-F2E1-4241-A573-99E11EE06E6A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -47,7 +47,7 @@
       <DTS:ObjectData>
         <ExecutePackageTask>
           <UseProjectReference>True</UseProjectReference>
-          <PackageName>Excel2DB.dtsx</PackageName>
+          <PackageName>CSV2DB.dtsx</PackageName>
         </ExecutePackageTask>
       </DTS:ObjectData>
     </DTS:Executable>
@@ -100,13 +100,13 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="163,42"
-          Id="Package\Excel to Database"
-          TopLeft="642,65" />
-        <NodeLayout
-          Size="169,42"
+          Size="169.333333333334,42"
           Id="Package\DB source to Stage"
           TopLeft="641.692307692308,167" />
+        <NodeLayout
+          Size="162.666666666667,42"
+          Id="Package\Excel to Database"
+          TopLeft="642,65" />
         <NodeLayout
           Size="142,42"
           Id="Package\Stage to NDS"
