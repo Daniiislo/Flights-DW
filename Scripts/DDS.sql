@@ -1,7 +1,7 @@
 ----------------------------
 -- Dimensional Data Store --
 ----------------------------
-USE master;
+USE MASTER;
 GO
 
 IF DB_ID('FLIGHT_DDS') IS NULL
@@ -77,8 +77,14 @@ GO
 IF OBJECT_ID('Dim_Airlines') IS NULL
 CREATE TABLE Dim_Airlines (
     AirlineKey     INT IDENTITY(1,1) PRIMARY KEY,
-    AirlineCode    CHAR(2) NOT NULL UNIQUE, -- IATA_CODE
-    AirlineName    VARCHAR(200) NULL
+    AirlineCode    CHAR(2) NOT NULL, -- IATA_CODE
+    AirlineName    NVARCHAR(255) NULL,
+    SourceID       INT NULL,
+    Status         INT NULL, -- 1=Active, 0=Inactive
+    CreatedAt      DATETIME DEFAULT GETDATE(),
+    UpdatedAt      DATETIME NULL,
+
+    CONSTRAINT CK_DimAirlines_Status_Enum CHECK (Status IN (0,1)),
 );
 GO
 
@@ -88,13 +94,19 @@ GO
 IF OBJECT_ID('Dim_Airports') IS NULL
 CREATE TABLE Dim_Airports (
     AirportKey     INT IDENTITY(1,1) PRIMARY KEY,
-    AirportCode    CHAR(3) NOT NULL UNIQUE, -- IATA_CODE
+    AirportCode    CHAR(3) NOT NULL, -- IATA_CODE
     AirportName    VARCHAR(200) NULL,
     City           VARCHAR(100) NULL,
     [State]        CHAR(2) NULL,
     Country        VARCHAR(10) NULL DEFAULT 'USA',
     Latitude       INT NULL,
-    Longitude      INT NULL
+    Longitude      INT NULL,
+    SourceID       INT NULL,
+    Status         INT NULL, -- 1=Active, 0=Inactive
+    CreatedAt      DATETIME DEFAULT GETDATE(),
+    UpdatedAt      DATETIME NULL,
+
+    CONSTRAINT CK_DimAirports_Status_Enum CHECK (Status IN (0,1)),
 );
 GO
 
@@ -261,4 +273,6 @@ CHECK (
         AND TaxiIn    IS NULL
     )
 );
+
+USE MASTER;
 GO
