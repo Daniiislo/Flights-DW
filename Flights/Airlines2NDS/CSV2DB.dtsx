@@ -7,12 +7,12 @@
   DTS:CreatorName="DANIIISLO\dangt"
   DTS:DTSID="{8DD6C626-D0CE-46AC-A969-7005923F819B}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LastModifiedProductVersion="17.0.1008.3"
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="69"
-  DTS:VersionGUID="{49B112AF-4958-42BE-AE4E-72876D65EB8E}">
+  DTS:VersionBuild="72"
+  DTS:VersionGUID="{BC2ED37C-08DC-4FE4-B7B1-91EA5B2430B2}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -24,13 +24,13 @@
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
-          DTS:LocaleID="3072"
+          DTS:LocaleID="1033"
           DTS:HeaderRowDelimiter="_x000D__x000A_"
           DTS:ColumnNamesInFirstDataRow="True"
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\airlines.csv">
+          DTS:ConnectionString="E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airlines.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{E99F7942-64A4-4B7D-99C8-C8769887F4A8}"
+              DTS:DTSID="{4635A787-84E3-45A0-A685-D8B3DB8B7029}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE"
-              DTS:DTSID="{6D630AEF-378C-4519-B4BE-8532FE4CE4D5}"
+              DTS:DTSID="{C3B85507-9BF1-4DA1-A70D-89DEE3D9AB2B}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -75,7 +75,7 @@
       DTS:Description="Data Flow Task"
       DTS:DTSID="{0C20E416-4725-43DC-BC41-256D4A896EF2}"
       DTS:ExecutableType="Microsoft.Pipeline"
-      DTS:LocaleID="-1"
+      DTS:LocaleID="1033"
       DTS:ObjectName="Load data from CSV file to database source"
       DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
       <DTS:Variables />
@@ -267,7 +267,7 @@
               componentClassID="Microsoft.FlatFileSource"
               contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
               description="Flat File Source"
-              localeId="3072"
+              localeId="1033"
               name="airlines csv"
               usesDispositions="true"
               version="1">
@@ -406,7 +406,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -485,7 +485,7 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="IATA_Code" />
@@ -544,13 +544,13 @@
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Airlines_Source]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from [dbo].[Airlines_Source]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Airlines_Source]) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select * from [dbo].[Airlines_Source]) [refTable]
 where [refTable].[IATA_Code] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -691,7 +691,7 @@ where [refTable].[IATA_Code] = ?</property>
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE Airlines_Source
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">UPDATE Airlines_Source
 SET Airline = ?, UpdatedAt = ?
 WHERE IATA_Code = ?</property>
                 <property
@@ -855,7 +855,7 @@ WHERE IATA_Code = ?</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="283,42"
+          Size="282.666666666667,42"
           Id="Package\Load data from CSV file to database source"
           TopLeft="554,112.666666666667" />
       </GraphLayout>
@@ -879,15 +879,15 @@ WHERE IATA_Code = ?</property>
           Id="Package\Load data from CSV file to database source\airlines csv"
           TopLeft="676,136" />
         <NodeLayout
-          Size="251,42"
+          Size="250.666666666667,42"
           Id="Package\Load data from CSV file to database source\Insert new record to Airlines_Source"
           TopLeft="786,517" />
         <NodeLayout
-          Size="223,42"
+          Size="222.666666666667,42"
           Id="Package\Load data from CSV file to database source\Add IATA_CODE_ASNI column"
           TopLeft="623,305" />
         <NodeLayout
-          Size="249,42"
+          Size="249.333333333334,42"
           Id="Package\Load data from CSV file to database source\Update airline in the Airlines_Source"
           TopLeft="463,515" />
         <EdgeLayout
@@ -1037,7 +1037,7 @@ WHERE IATA_Code = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1047,7 +1047,7 @@ WHERE IATA_Code = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>

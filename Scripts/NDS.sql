@@ -119,7 +119,10 @@ CREATE TABLE dbo.Flights_NDS (
     UpdatedAt             DATETIME  NULL,
 
     -- Data quality checks
-    CONSTRAINT CK_Flight_NDS_CancelReason CHECK (CancellationReason IS NULL OR CancellationReason IN ('A','B','C')),
+    CONSTRAINT CK_Flight_NDS_CancelReason CHECK (
+        (Cancelled = 1 AND CancellationReason IN ('A','B','C')) OR
+        (Cancelled = 0 AND CancellationReason IS NULL)
+    ),
 
     -- Foreign Keys
     CONSTRAINT FK_Flight_NDS_Airline FOREIGN KEY (AirlineSK) REFERENCES dbo.Airlines_NDS (AirlineSK),

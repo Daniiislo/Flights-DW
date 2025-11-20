@@ -7,13 +7,2495 @@
   DTS:CreatorName="DESKTOP-7517V61\LENOVO"
   DTS:DTSID="{0C3DD369-A9C0-4674-9BA4-B7D688F2B626}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LastModifiedProductVersion="17.0.1008.3"
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionGUID="{BC70F1D7-07CF-4481-BDAD-B50AF2844481}">
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{3C8DF59B-660C-42AA-A7FD-3C1C30361FEF}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
-  <DTS:Executables />
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{68A5661F-8847-476F-8E0D-DCC059890970}"
+      DTS:ObjectName="localhost.FLIGHT_DDS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_DDS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{68A5661F-8847-476F-8E0D-DCC059890970}localhost.FLIGHT_DDS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.FLIGHT_METADATA]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C355154B-0EFC-4A4A-92B3-32D3C0CFB135}"
+      DTS:ObjectName="localhost.FLIGHT_METADATA">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_METADATA;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{C355154B-0EFC-4A4A-92B3-32D3C0CFB135}localhost.FLIGHT_METADATA;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.FLIGHT_NDS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B41718DD-3715-4170-B542-CAAD937CFC29}"
+      DTS:ObjectName="localhost.FLIGHT_NDS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_NDS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{B41718DD-3715-4170-B542-CAAD937CFC29}localhost.FLIGHT_NDS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CA1E5865-55B3-4D9B-99CB-F937CD4A611C}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="Flights_NDS_CET">
+      <DTS:VariableValue
+        DTS:DataType="7">11/20/2025 3:00:40 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6D678335-8DCC-4392-92D4-53BA216B43F4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Flights_NDS_LSET">
+      <DTS:VariableValue
+        DTS:DataType="7">11/20/2025 1:43:35 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get LSET from Metadata"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{fb0abad1-5a90-4bf0-af74-8ba1a3312d44}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get LSET from Metadata"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C355154B-0EFC-4A4A-92B3-32D3C0CFB135}"
+          SQLTask:SqlStatementSource="SELECT LSET&#xA;FROM DL_NDS&#xA;WHERE name = 'Flights_NDS';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="LSET"
+            SQLTask:DtsVariableName="User::Flights_NDS_LSET" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Populate Flights Fact"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{b5b61bb5-14c1-405f-95c9-0e9abb8cd573}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate Flights Fact"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Populate Flights Fact\Add Status column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add Status column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Populate Flights Fact\Add Status column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Add Status column.Inputs[Derived Column Input].Columns[ArrivalDelay]"
+                      cachedDataType="i4"
+                      cachedName="ArrivalDelay"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ArrivalDelay]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Add Status column.Inputs[Derived Column Input].Columns[Diverted]"
+                      cachedDataType="bool"
+                      cachedName="Diverted"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Diverted]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Add Status column.Inputs[Derived Column Input].Columns[Cancelled]"
+                      cachedDataType="bool"
+                      cachedName="Cancelled"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Cancelled]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Populate Flights Fact\Add Status column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="9"
+                      lineageId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]"
+                      name="Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Cancelled]} ==  TRUE  ? "Cancelled" : #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Diverted]} ==  TRUE  ? "Diverted" : #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ArrivalDelay]} &lt;= 15 ? "OTP" : "Delayed"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">Cancelled ==  TRUE  ? "Cancelled" : Diverted ==  TRUE  ? "Diverted" : ArrivalDelay &lt;= 15 ? "OTP" : "Delayed"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Populate Flights Fact\Add Status column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check CK_FactFlight_Elapsed_Composition"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[TaxiOut]"
+                      cachedDataType="i4"
+                      cachedName="TaxiOut"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiOut]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[ElapsedTime]"
+                      cachedDataType="i4"
+                      cachedName="ElapsedTime"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ElapsedTime]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[AirTime]"
+                      cachedDataType="i4"
+                      cachedName="AirTime"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirTime]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[TaxiIn]"
+                      cachedDataType="i4"
+                      cachedName="TaxiIn"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiIn]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[Status]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="Status"
+                      lineageId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Outputs[Valid CK_FactFlight_Elapsed_Composition]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid CK_FactFlight_Elapsed_Composition"
+                  synchronousInputId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">(#{Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "OTP" || #{Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Delayed") ? (![ISNULL](#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ElapsedTime]}) &amp;&amp; ![ISNULL](#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiOut]}) &amp;&amp; ![ISNULL](#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirTime]}) &amp;&amp; ![ISNULL](#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiIn]}) &amp;&amp; #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ElapsedTime]} == #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiOut]} + #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirTime]} + #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiIn]}) : (#{Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Cancelled" || #{Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Diverted") ? [ISNULL](#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ElapsedTime]}) &amp;&amp; [ISNULL](#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiOut]}) &amp;&amp; [ISNULL](#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirTime]}) &amp;&amp; [ISNULL](#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiIn]}) :  FALSE </property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">(Status == "OTP" || Status == "Delayed") ? (!ISNULL(ElapsedTime) &amp;&amp; !ISNULL(TaxiOut) &amp;&amp; !ISNULL(AirTime) &amp;&amp; !ISNULL(TaxiIn) &amp;&amp; ElapsedTime == TaxiOut + AirTime + TaxiIn) : (Status == "Cancelled" || Status == "Diverted") ? ISNULL(ElapsedTime) &amp;&amp; ISNULL(TaxiOut) &amp;&amp; ISNULL(AirTime) &amp;&amp; ISNULL(TaxiIn) :  FALSE </property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Outputs[Invalid CK_FactFlight_Elapsed_Composition]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid CK_FactFlight_Elapsed_Composition"
+                  synchronousInputId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Flights Fact\Flights_NDS"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Flights_NDS"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT *
+FROM Flights_NDS
+WHERE (CreatedAt &gt;= ? AND CreatedAt &lt; ?)
+OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parameter0:Input",{6D678335-8DCC-4392-92D4-53BA216B43F4};"Parameter1:Input",{CA1E5865-55B3-4D9B-99CB-F937CD4A611C};"Parameter2:Input",{6D678335-8DCC-4392-92D4-53BA216B43F4};"Parameter3:Input",{CA1E5865-55B3-4D9B-99CB-F937CD4A611C};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Flights Fact\Flights_NDS.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_NDS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_NDS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[SourceID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[SourceID]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[SourceID]"
+                      name="SourceID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirlineSK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[AirlineSK]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirlineSK]"
+                      name="AirlineSK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[FlightSK]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[FlightSK]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[FlightSK]"
+                      name="FlightSK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[FlightNK]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[FlightNK]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[FlightNK]"
+                      name="FlightNK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[OriginAirportSK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[OriginAirportSK]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[OriginAirportSK]"
+                      name="OriginAirportSK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DestinationAirportSK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[DestinationAirportSK]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DestinationAirportSK]"
+                      name="DestinationAirportSK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Month]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Month]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Month]"
+                      name="Month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Day]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Day]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Day]"
+                      name="Day"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DayOfWeek]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[DayOfWeek]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DayOfWeek]"
+                      name="DayOfWeek"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[FlightNumber]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[FlightNumber]"
+                      length="10"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[FlightNumber]"
+                      name="FlightNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TailNumber]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[TailNumber]"
+                      length="10"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TailNumber]"
+                      name="TailNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ScheduledDeparture]"
+                      codePage="1258"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ScheduledDeparture]"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ScheduledDeparture]"
+                      name="ScheduledDeparture"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DepartureTime]"
+                      codePage="1258"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[DepartureTime]"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DepartureTime]"
+                      name="DepartureTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DepartureDelay]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[DepartureDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DepartureDelay]"
+                      name="DepartureDelay"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiOut]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[TaxiOut]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiOut]"
+                      name="TaxiOut"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[WheelsOff]"
+                      codePage="1258"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[WheelsOff]"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[WheelsOff]"
+                      name="WheelsOff"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ScheduledTime]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ScheduledTime]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ScheduledTime]"
+                      name="ScheduledTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ElapsedTime]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ElapsedTime]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ElapsedTime]"
+                      name="ElapsedTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirTime]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[AirTime]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirTime]"
+                      name="AirTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Distance]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Distance]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Distance]"
+                      name="Distance"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[WheelsOn]"
+                      codePage="1258"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[WheelsOn]"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[WheelsOn]"
+                      name="WheelsOn"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiIn]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[TaxiIn]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiIn]"
+                      name="TaxiIn"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ScheduledArrival]"
+                      codePage="1258"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ScheduledArrival]"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ScheduledArrival]"
+                      name="ScheduledArrival"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ArrivalTime]"
+                      codePage="1258"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ArrivalTime]"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ArrivalTime]"
+                      name="ArrivalTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ArrivalDelay]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ArrivalDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ArrivalDelay]"
+                      name="ArrivalDelay"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Diverted]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Diverted]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Diverted]"
+                      name="Diverted"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Cancelled]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Cancelled]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Cancelled]"
+                      name="Cancelled"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[CancellationReason]"
+                      codePage="1258"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[CancellationReason]"
+                      length="1"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[CancellationReason]"
+                      name="CancellationReason"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirSystemDelay]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[AirSystemDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirSystemDelay]"
+                      name="AirSystemDelay"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[SecurityDelay]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[SecurityDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[SecurityDelay]"
+                      name="SecurityDelay"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirlineDelay]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[AirlineDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirlineDelay]"
+                      name="AirlineDelay"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[LateAircraftDelay]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[LateAircraftDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[LateAircraftDelay]"
+                      name="LateAircraftDelay"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[WeatherDelay]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[WeatherDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[WeatherDelay]"
+                      name="WeatherDelay"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[SourceID]"
+                      dataType="i4"
+                      name="SourceID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[AirlineSK]"
+                      dataType="i4"
+                      name="AirlineSK" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[CreatedAt]"
+                      dataType="dbTimeStamp"
+                      name="CreatedAt" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[UpdatedAt]"
+                      dataType="dbTimeStamp"
+                      name="UpdatedAt" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[FlightSK]"
+                      dataType="i8"
+                      name="FlightSK" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[FlightNK]"
+                      dataType="i8"
+                      name="FlightNK" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[OriginAirportSK]"
+                      dataType="i4"
+                      name="OriginAirportSK" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[DestinationAirportSK]"
+                      dataType="i4"
+                      name="DestinationAirportSK" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      dataType="i4"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Month]"
+                      dataType="i4"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Day]"
+                      dataType="i4"
+                      name="Day" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[DayOfWeek]"
+                      dataType="i4"
+                      name="DayOfWeek" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[FlightNumber]"
+                      dataType="wstr"
+                      length="10"
+                      name="FlightNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[TailNumber]"
+                      dataType="wstr"
+                      length="10"
+                      name="TailNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ScheduledDeparture]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      name="ScheduledDeparture" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[DepartureTime]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      name="DepartureTime" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[DepartureDelay]"
+                      dataType="i4"
+                      name="DepartureDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[TaxiOut]"
+                      dataType="i4"
+                      name="TaxiOut" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[WheelsOff]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      name="WheelsOff" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ScheduledTime]"
+                      dataType="i4"
+                      name="ScheduledTime" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ElapsedTime]"
+                      dataType="i4"
+                      name="ElapsedTime" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[AirTime]"
+                      dataType="i4"
+                      name="AirTime" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Distance]"
+                      dataType="i4"
+                      name="Distance" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[WheelsOn]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      name="WheelsOn" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[TaxiIn]"
+                      dataType="i4"
+                      name="TaxiIn" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ScheduledArrival]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      name="ScheduledArrival" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ArrivalTime]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      name="ArrivalTime" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[ArrivalDelay]"
+                      dataType="i4"
+                      name="ArrivalDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Diverted]"
+                      dataType="bool"
+                      name="Diverted" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[Cancelled]"
+                      dataType="bool"
+                      name="Cancelled" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[CancellationReason]"
+                      codePage="1258"
+                      dataType="str"
+                      length="1"
+                      name="CancellationReason" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[AirSystemDelay]"
+                      dataType="i4"
+                      name="AirSystemDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[SecurityDelay]"
+                      dataType="i4"
+                      name="SecurityDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[AirlineDelay]"
+                      dataType="i4"
+                      name="AirlineDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[LateAircraftDelay]"
+                      dataType="i4"
+                      name="LateAircraftDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].ExternalColumns[WeatherDelay]"
+                      dataType="i4"
+                      name="WeatherDelay" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[FlightSK]"
+                      dataType="i8"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[FlightSK]"
+                      name="FlightSK" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[FlightNK]"
+                      dataType="i8"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[FlightNK]"
+                      name="FlightNK" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[AirlineSK]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[AirlineSK]"
+                      name="AirlineSK" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[OriginAirportSK]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[OriginAirportSK]"
+                      name="OriginAirportSK" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[DestinationAirportSK]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[DestinationAirportSK]"
+                      name="DestinationAirportSK" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      name="Year" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Month]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Month]"
+                      name="Month" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Day]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Day]"
+                      name="Day" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[DayOfWeek]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[DayOfWeek]"
+                      name="DayOfWeek" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[FlightNumber]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[FlightNumber]"
+                      name="FlightNumber" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[TailNumber]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[TailNumber]"
+                      name="TailNumber" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ScheduledDeparture]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ScheduledDeparture]"
+                      name="ScheduledDeparture" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[DepartureTime]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[DepartureTime]"
+                      name="DepartureTime" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[DepartureDelay]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[DepartureDelay]"
+                      name="DepartureDelay" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[TaxiOut]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[TaxiOut]"
+                      name="TaxiOut" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[WheelsOff]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[WheelsOff]"
+                      name="WheelsOff" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ScheduledTime]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ScheduledTime]"
+                      name="ScheduledTime" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ElapsedTime]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ElapsedTime]"
+                      name="ElapsedTime" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[AirTime]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[AirTime]"
+                      name="AirTime" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Distance]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Distance]"
+                      name="Distance" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[WheelsOn]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[WheelsOn]"
+                      name="WheelsOn" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[TaxiIn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[TaxiIn]"
+                      name="TaxiIn" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ScheduledArrival]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ScheduledArrival]"
+                      name="ScheduledArrival" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ArrivalTime]"
+                      codePage="1258"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ArrivalTime]"
+                      name="ArrivalTime" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ArrivalDelay]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ArrivalDelay]"
+                      name="ArrivalDelay" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Diverted]"
+                      dataType="bool"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Diverted]"
+                      name="Diverted" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Cancelled]"
+                      dataType="bool"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[Cancelled]"
+                      name="Cancelled" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[CancellationReason]"
+                      codePage="1258"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[CancellationReason]"
+                      name="CancellationReason" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[AirSystemDelay]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[AirSystemDelay]"
+                      name="AirSystemDelay" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[SecurityDelay]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[SecurityDelay]"
+                      name="SecurityDelay" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[AirlineDelay]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[AirlineDelay]"
+                      name="AirlineDelay" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[LateAircraftDelay]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[LateAircraftDelay]"
+                      name="LateAircraftDelay" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[WeatherDelay]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[WeatherDelay]"
+                      name="WeatherDelay" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[SourceID]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[SourceID]"
+                      name="SourceID" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Flights Fact\Insert into Fact_Flights"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Insert into Fact_Flights"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Fact_Flights]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Flights Fact\Insert into Fact_Flights.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[FlightNumber]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="FlightNumber"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[FlightNumber]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[FlightNumber]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[TailNumber]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="TailNumber"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TailNumber]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TailNumber]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[DepartureDelay]"
+                      cachedDataType="i4"
+                      cachedName="DepartureDelay"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[DepartureDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DepartureDelay]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[TaxiOut]"
+                      cachedDataType="i4"
+                      cachedName="TaxiOut"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TaxiOut]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiOut]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[ScheduledTime]"
+                      cachedDataType="i4"
+                      cachedName="ScheduledTime"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[ScheduledTime]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ScheduledTime]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[ElapsedTime]"
+                      cachedDataType="i4"
+                      cachedName="ElapsedTime"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[ElapsedTime]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ElapsedTime]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[AirTime]"
+                      cachedDataType="i4"
+                      cachedName="AirTime"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[AirTime]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirTime]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[Distance]"
+                      cachedDataType="i4"
+                      cachedName="Distance"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[Distance]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Distance]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[TaxiIn]"
+                      cachedDataType="i4"
+                      cachedName="TaxiIn"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TaxiIn]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiIn]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[ArrivalDelay]"
+                      cachedDataType="i4"
+                      cachedName="ArrivalDelay"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[ArrivalDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ArrivalDelay]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[CancellationReason]"
+                      cachedCodepage="1258"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="CancellationReason"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[CancellationReason]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[CancellationReason]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[AirSystemDelay]"
+                      cachedDataType="i4"
+                      cachedName="AirSystemDelay"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[AirSystemDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirSystemDelay]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[SecurityDelay]"
+                      cachedDataType="i4"
+                      cachedName="SecurityDelay"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[SecurityDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[SecurityDelay]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[AirlineDelay]"
+                      cachedDataType="i4"
+                      cachedName="AirlineDelay"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[AirlineDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirlineDelay]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[LateAircraftDelay]"
+                      cachedDataType="i4"
+                      cachedName="LateAircraftDelay"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[LateAircraftDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[LateAircraftDelay]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[WeatherDelay]"
+                      cachedDataType="i4"
+                      cachedName="WeatherDelay"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[WeatherDelay]"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[WeatherDelay]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[Status]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="Status"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      lineageId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[FlightKey]"
+                      dataType="i8"
+                      name="FlightKey" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[AirlineKey]"
+                      dataType="i4"
+                      name="AirlineKey" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[OriginAirportKey]"
+                      dataType="i4"
+                      name="OriginAirportKey" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[DestinationAirportKey]"
+                      dataType="i4"
+                      name="DestinationAirportKey" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TimeBucketKey]"
+                      dataType="i4"
+                      name="TimeBucketKey" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[FlightNumber]"
+                      codePage="1258"
+                      dataType="str"
+                      length="10"
+                      name="FlightNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TailNumber]"
+                      codePage="1258"
+                      dataType="str"
+                      length="10"
+                      name="TailNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[Distance]"
+                      dataType="i4"
+                      name="Distance" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[ScheduledTime]"
+                      dataType="i4"
+                      name="ScheduledTime" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[ElapsedTime]"
+                      dataType="i4"
+                      name="ElapsedTime" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TaxiOut]"
+                      dataType="i4"
+                      name="TaxiOut" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TaxiIn]"
+                      dataType="i4"
+                      name="TaxiIn" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[AirTime]"
+                      dataType="i4"
+                      name="AirTime" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[DepartureDelay]"
+                      dataType="i4"
+                      name="DepartureDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[ArrivalDelay]"
+                      dataType="i4"
+                      name="ArrivalDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[AirlineDelay]"
+                      dataType="i4"
+                      name="AirlineDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[WeatherDelay]"
+                      dataType="i4"
+                      name="WeatherDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[AirSystemDelay]"
+                      dataType="i4"
+                      name="AirSystemDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[SecurityDelay]"
+                      dataType="i4"
+                      name="SecurityDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[LateAircraftDelay]"
+                      dataType="i4"
+                      name="LateAircraftDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TotalDelay]"
+                      dataType="i4"
+                      name="TotalDelay" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      codePage="1258"
+                      dataType="str"
+                      length="10"
+                      name="Status" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[CancellationReason]"
+                      codePage="1258"
+                      dataType="str"
+                      length="1"
+                      name="CancellationReason" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Insert into Fact_Flights.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Insert into Fact_Flights.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Insert into Fact_Flights.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup AirlineKey in Dim_Airlines"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml"></property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Connections[OleDbConnection]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup DateKey in Dim_Date"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml"></property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Connections[OleDbConnection]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup DestinationAirportKey in Dim_Airports"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml"></property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Connections[OleDbConnection]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup OriginAirportKey in Dim_Airports"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml"></property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Connections[OleDbConnection]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup TimeBucketKey in Dim_TimeBuckets"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml"></property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Connections[OleDbConnection]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Populate Flights Fact.Paths[Derived Column Output]"
+              endId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]"
+              name="Derived Column Output"
+              startId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Populate Flights Fact.Paths[Lookup Match Output]"
+              endId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Populate Flights Fact.Paths[Lookup Match Output1]"
+              endId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Populate Flights Fact.Paths[Lookup Match Output2]"
+              endId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Populate Flights Fact.Paths[Lookup Match Output3]"
+              endId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Populate Flights Fact.Paths[Lookup Match Output4]"
+              endId="Package\Populate Flights Fact\Add Status column.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Populate Flights Fact.Paths[OLE DB Source Output]"
+              endId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Populate Flights Fact.Paths[Valid CK_FactFlight_Elapsed_Composition]"
+              endId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input]"
+              name="Valid CK_FactFlight_Elapsed_Composition"
+              startId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Outputs[Valid CK_FactFlight_Elapsed_Composition]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Set CET to Metadata"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{b747df7d-fc94-44e0-898c-614722bbc559}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Set CET to Metadata"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C355154B-0EFC-4A4A-92B3-32D3C0CFB135}"
+          SQLTask:SqlStatementSource="UPDATE DL_NDS&#xA;SET CET = ?&#xA;WHERE name = 'Flights_NDS';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::Flights_NDS_CET"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Set Customer LSET to Metadata"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{00b7aa3b-5150-42a0-ab62-0fb690296065}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Set Customer LSET to Metadata"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C355154B-0EFC-4A4A-92B3-32D3C0CFB135}"
+          SQLTask:SqlStatementSource="UPDATE DL_NDS&#xA;SET LSET = CET&#xA;WHERE name = 'Flights_NDS';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{61558b9c-9dc6-4957-83e7-949850410d2b}"
+      DTS:From="Package\Set CET to Metadata"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Get LSET from Metadata" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{71671a0e-c6f3-4e04-a395-7964a4296c29}"
+      DTS:From="Package\Get LSET from Metadata"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Populate Flights Fact" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{b1ec2f55-cabd-4caa-a2a5-e6323b70d525}"
+      DTS:From="Package\Populate Flights Fact"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Set Customer LSET to Metadata" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="222.666666666667,42"
+          Id="Package\Get LSET from Metadata"
+          TopLeft="65.897435897436,147" />
+        <NodeLayout
+          Size="177.333333333334,42.6666666666667"
+          Id="Package\Populate Flights Fact"
+          TopLeft="86.4839735487234,233.661538523527" />
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Set CET to Metadata"
+          TopLeft="87.897435897436,60" />
+        <NodeLayout
+          Size="229.333333333334,42"
+          Id="Package\Set Customer LSET to Metadata"
+          TopLeft="60,330.974358974358" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="176.647435897436,102">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.0000000000003"
+              Start="0,0"
+              End="0,37.5000000000003">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.5000000000003" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="176.19070472308,189">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.6615385235268"
+              Start="0,0"
+              End="0,37.1615385235268">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.1615385235268" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="174.908653441028,276.328205190193">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54.6461537841645"
+              Start="0,0"
+              End="0,47.1461537841645">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.1461537841645" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Populate Flights Fact">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="136,42.6666666666667"
+          Id="Package\Populate Flights Fact\Flights_NDS"
+          TopLeft="179,5.5" />
+        <NodeLayout
+          Size="237.333333333334,42.6666666666667"
+          Id="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines"
+          TopLeft="135.795448474925,151.863629122214" />
+        <NodeLayout
+          Size="270.666666666667,42.6666666666667"
+          Id="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports"
+          TopLeft="121.590903655372,228.090898214687" />
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Lookup Match Output]"
+          TopLeft="255.693176065149,194.530295788881">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.5606024258066"
+              Start="0,0"
+              End="0,26.0606024258066">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.0606024258066" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,7.22561371290331,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="294.666666666667,42.6666666666667"
+          Id="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports"
+          TopLeft="115.340903934769,304.909076369893" />
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Lookup Match Output1]"
+          TopLeft="259.799237128404,270.757564881354">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.1515114885388"
+              Start="0,0"
+              End="0,26.6515114885388">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.6515114885388" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,7.5210682442694,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="217.333333333334,42.6666666666667"
+          Id="Package\Populate Flights Fact\Lookup DateKey in Dim_Date"
+          TopLeft="145.454538952221,73.8636328415439" />
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[OLE DB Source Output]"
+          TopLeft="250.560602809444,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,25.6969661748773"
+              Start="0,0"
+              End="0,18.1969661748773">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.1969661748773" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Lookup Match Output2]"
+          TopLeft="254.29166038024,116.530299508211">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.3333296140036"
+              Start="0,0"
+              End="0,27.8333296140036">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.8333296140036" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,8.11197730700178,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="288,42.6666666666667"
+          Id="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets"
+          TopLeft="117.187494761311,380.249981868268" />
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Lookup Match Output3]"
+          TopLeft="261.930866014707,347.57574303656">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.6742388317081"
+              Start="0,0"
+              End="0,25.1742388317081">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.1742388317081" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,6.78243191585403,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\Populate Flights Fact\Add Status column"
+          TopLeft="172.656242281664,454.99997830391" />
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Lookup Match Output4]"
+          TopLeft="258.921868521487,422.916648534934">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.0833297689759"
+              Start="0,0"
+              End="0,24.5833297689759">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5833297689759" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,6.48697738448794,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="188,42.6666666666667"
+          Id="Package\Populate Flights Fact\Insert into Fact_Flights"
+          TopLeft="160.156242840458,618.104138345521" />
+        <NodeLayout
+          Size="281.333333333334,42.6666666666667"
+          Id="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition"
+          TopLeft="117.187494761311,530.91664667527" />
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Derived Column Output]"
+          TopLeft="257.255201854821,497.666644970577">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.2500017046928"
+              Start="0,0"
+              End="0,25.7500017046928">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.7500017046928" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Valid CK_FactFlight_Elapsed_Composition]"
+          TopLeft="256.005202134218,573.583313341936">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.5208250035845"
+              Start="0,0"
+              End="0,37.0208250035845">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.0208250035845" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-92.4551171875,12.6788695330422,184.910234375,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Flights_NDS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Lookup DateKey in Dim_Date">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Insert into Fact_Flights">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

@@ -7,12 +7,12 @@
   DTS:CreatorName="DESKTOP-7517V61\LENOVO"
   DTS:DTSID="{7BDBE5D6-D92B-4C7A-B6C1-B666F4991691}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LastModifiedProductVersion="17.0.1008.3"
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="53"
-  DTS:VersionGUID="{801A82AC-D794-4E05-8D3F-465A1F67F899}">
+  DTS:VersionBuild="54"
+  DTS:VersionGUID="{5B442DDD-4C1E-48C7-9C47-5E04193AD809}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -345,11 +345,16 @@
                   <inputColumns>
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Inputs[Conditional Split Input].Columns[CANCELLATION_REASON]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="1"
                       cachedName="CANCELLATION_REASON"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Inputs[Conditional Split Input].Columns[CANCELLED_BIT]"
+                      cachedDataType="bool"
+                      cachedName="CANCELLED_BIT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[CANCELLED_BIT]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -369,13 +374,13 @@
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">[ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]}) || (#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "A" || #{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "B" || #{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "C")</property>
+                      name="Expression">(#{Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[CANCELLED_BIT]} ==  TRUE  &amp;&amp; (#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "A" || #{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "B" || #{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "C")) || (#{Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[CANCELLED_BIT]} ==  FALSE  &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]}))</property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the friendly version of the expression. This expression version uses column names."
                       expressionType="Notify"
-                      name="FriendlyExpression">ISNULL(CANCELLATION_REASON) || (CANCELLATION_REASON == "A" || CANCELLATION_REASON == "B" || CANCELLATION_REASON == "C")</property>
+                      name="FriendlyExpression">(CANCELLED_BIT ==  TRUE  &amp;&amp; (CANCELLATION_REASON == "A" || CANCELLATION_REASON == "B" || CANCELLATION_REASON == "C")) || (CANCELLED_BIT ==  FALSE  &amp;&amp; ISNULL(CANCELLATION_REASON))</property>
                     <property
                       dataType="System.Int32"
                       description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
@@ -537,21 +542,21 @@
                   <inputColumns>
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Data Conversion.Inputs[Data Conversion Input].Columns[YEAR]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="YEAR"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[YEAR]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Data Conversion.Inputs[Data Conversion Input].Columns[MONTH]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="MONTH"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[MONTH]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Data Conversion.Inputs[Data Conversion Input].Columns[DAY]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="DAY"
@@ -669,112 +674,112 @@
                   <inputColumns>
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[DAY_OF_WEEK]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="DAY_OF_WEEK"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DAY_OF_WEEK]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[DEPARTURE_DELAY]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="DEPARTURE_DELAY"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_DELAY]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[TAXI_OUT]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="TAXI_OUT"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[TAXI_OUT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[SCHEDULED_TIME]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="SCHEDULED_TIME"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_TIME]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[ELAPSED_TIME]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="ELAPSED_TIME"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ELAPSED_TIME]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[AIR_TIME]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="AIR_TIME"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[AIR_TIME]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[DISTANCE]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="DISTANCE"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DISTANCE]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[TAXI_IN]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="TAXI_IN"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[TAXI_IN]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[ARRIVAL_DELAY]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="ARRIVAL_DELAY"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_DELAY]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[AIR_SYSTEM_DELAY]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="AIR_SYSTEM_DELAY"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[AIR_SYSTEM_DELAY]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[SECURITY_DELAY]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="SECURITY_DELAY"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SECURITY_DELAY]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[AIRLINE_DELAY]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="AIRLINE_DELAY"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[AIRLINE_DELAY]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[LATE_AIRCRAFT_DELAY]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="LATE_AIRCRAFT_DELAY"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[LATE_AIRCRAFT_DELAY]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[WEATHER_DELAY]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="WEATHER_DELAY"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WEATHER_DELAY]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[DIVERTED]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="1"
                       cachedName="DIVERTED"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DIVERTED]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Inputs[Derived Column Input].Columns[CANCELLED]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="1"
                       cachedName="CANCELLED"
@@ -1196,7 +1201,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -1243,7 +1248,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[YEAR]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1254,7 +1259,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[MONTH]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1265,7 +1270,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1276,7 +1281,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DAY_OF_WEEK]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1337,7 +1342,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1348,7 +1353,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1359,7 +1364,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1370,7 +1375,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[TAXI_OUT]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1381,7 +1386,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1392,7 +1397,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1403,7 +1408,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ELAPSED_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1414,7 +1419,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[AIR_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1425,7 +1430,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DISTANCE]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1436,7 +1441,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1447,7 +1452,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[TAXI_IN]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1458,7 +1463,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1469,7 +1474,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1480,7 +1485,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1491,7 +1496,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DIVERTED]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1502,7 +1507,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLED]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1513,7 +1518,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1524,7 +1529,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[AIR_SYSTEM_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1535,7 +1540,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SECURITY_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1546,7 +1551,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[AIRLINE_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1557,7 +1562,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[LATE_AIRCRAFT_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1568,7 +1573,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WEATHER_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1579,7 +1584,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[created_at]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1590,7 +1595,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[modified_at]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
@@ -1608,25 +1613,25 @@
                       name="ID" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[YEAR]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="YEAR" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[MONTH]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="MONTH" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[DAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="DAY" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[DAY_OF_WEEK]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="DAY_OF_WEEK" />
@@ -1657,145 +1662,145 @@
                       name="DESTINATION_AIRPORT" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[SCHEDULED_DEPARTURE]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       name="SCHEDULED_DEPARTURE" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[DEPARTURE_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       name="DEPARTURE_TIME" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[DEPARTURE_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="DEPARTURE_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[TAXI_OUT]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="TAXI_OUT" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[WHEELS_OFF]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       name="WHEELS_OFF" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[SCHEDULED_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="SCHEDULED_TIME" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[ELAPSED_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="ELAPSED_TIME" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[AIR_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="AIR_TIME" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[DISTANCE]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="DISTANCE" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[WHEELS_ON]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       name="WHEELS_ON" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[TAXI_IN]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="TAXI_IN" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[SCHEDULED_ARRIVAL]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       name="SCHEDULED_ARRIVAL" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[ARRIVAL_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       name="ARRIVAL_TIME" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[ARRIVAL_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="ARRIVAL_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[DIVERTED]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="1"
                       name="DIVERTED" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[CANCELLED]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="1"
                       name="CANCELLED" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[CANCELLATION_REASON]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="1"
                       name="CANCELLATION_REASON" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[AIR_SYSTEM_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="AIR_SYSTEM_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[SECURITY_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="SECURITY_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[AIRLINE_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="AIRLINE_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[LATE_AIRCRAFT_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="LATE_AIRCRAFT_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[WEATHER_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       name="WEATHER_DELAY" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="30"
                       name="created_at" />
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].ExternalColumns[modified_at]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="30"
                       name="modified_at" />
@@ -1813,28 +1818,28 @@
                       name="ID" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[YEAR]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[YEAR]"
                       name="YEAR" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[MONTH]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[MONTH]"
                       name="MONTH" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DAY]"
                       name="DAY" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DAY_OF_WEEK]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DAY_OF_WEEK]"
@@ -1871,168 +1876,168 @@
                       name="DESTINATION_AIRPORT" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_DEPARTURE]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_DEPARTURE]"
                       name="SCHEDULED_DEPARTURE" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DEPARTURE_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DEPARTURE_TIME]"
                       name="DEPARTURE_TIME" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DEPARTURE_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DEPARTURE_DELAY]"
                       name="DEPARTURE_DELAY" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[TAXI_OUT]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[TAXI_OUT]"
                       name="TAXI_OUT" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[WHEELS_OFF]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[WHEELS_OFF]"
                       name="WHEELS_OFF" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_TIME]"
                       name="SCHEDULED_TIME" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ELAPSED_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ELAPSED_TIME]"
                       name="ELAPSED_TIME" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[AIR_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[AIR_TIME]"
                       name="AIR_TIME" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DISTANCE]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DISTANCE]"
                       name="DISTANCE" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[WHEELS_ON]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[WHEELS_ON]"
                       name="WHEELS_ON" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[TAXI_IN]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[TAXI_IN]"
                       name="TAXI_IN" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_ARRIVAL]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[SCHEDULED_ARRIVAL]"
                       name="SCHEDULED_ARRIVAL" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ARRIVAL_TIME]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="4"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ARRIVAL_TIME]"
                       name="ARRIVAL_TIME" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ARRIVAL_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[ARRIVAL_DELAY]"
                       name="ARRIVAL_DELAY" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DIVERTED]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="1"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[DIVERTED]"
                       name="DIVERTED" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[CANCELLED]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="1"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[CANCELLED]"
                       name="CANCELLED" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[CANCELLATION_REASON]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="1"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[CANCELLATION_REASON]"
                       name="CANCELLATION_REASON" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[AIR_SYSTEM_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[AIR_SYSTEM_DELAY]"
                       name="AIR_SYSTEM_DELAY" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[SECURITY_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[SECURITY_DELAY]"
                       name="SECURITY_DELAY" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[AIRLINE_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[AIRLINE_DELAY]"
                       name="AIRLINE_DELAY" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[LATE_AIRCRAFT_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[LATE_AIRCRAFT_DELAY]"
                       name="LATE_AIRCRAFT_DELAY" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[WEATHER_DELAY]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="10"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[WEATHER_DELAY]"
                       name="WEATHER_DELAY" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[created_at]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="30"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[created_at]"
                       name="created_at" />
                     <outputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[modified_at]"
-                      codePage="1252"
+                      codePage="1258"
                       dataType="str"
                       length="30"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Error Output].Columns[modified_at]"
@@ -2213,7 +2218,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -2342,7 +2347,7 @@
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[TAIL_NUMBER]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[SCHEDULED_DEPARTURE]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="SCHEDULED_DEPARTURE"
@@ -2350,7 +2355,7 @@
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[DEPARTURE_TIME]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="DEPARTURE_TIME"
@@ -2370,7 +2375,7 @@
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[WHEELS_OFF]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="WHEELS_OFF"
@@ -2402,7 +2407,7 @@
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[DISTANCE_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[WHEELS_ON]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="WHEELS_ON"
@@ -2416,7 +2421,7 @@
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[TAXI_IN_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[SCHEDULED_ARRIVAL]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="SCHEDULED_ARRIVAL"
@@ -2424,7 +2429,7 @@
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[ARRIVAL_TIME]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="ARRIVAL_TIME"
@@ -2480,7 +2485,7 @@
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[WEATHER_DELAY_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[CANCELLATION_REASON]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="1"
                       cachedName="CANCELLATION_REASON"
@@ -2691,13 +2696,13 @@
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Airlines_NDS]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from [dbo].[Airlines_NDS]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Airlines_NDS]) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select * from [dbo].[Airlines_NDS]) [refTable]
 where [refTable].[SourceID] = ? and [refTable].[AirlineCode] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -2866,13 +2871,13 @@ where [refTable].[SourceID] = ? and [refTable].[AirlineCode] = ?</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Airports_NDS]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from [dbo].[Airports_NDS]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Airports_NDS]) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select * from [dbo].[Airports_NDS]) [refTable]
 where [refTable].[SourceID] = ? and [refTable].[AirportCode] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -3041,13 +3046,13 @@ where [refTable].[SourceID] = ? and [refTable].[AirportCode] = ?</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Flights_NDS]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from [dbo].[Flights_NDS]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Flights_NDS]) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select * from [dbo].[Flights_NDS]) [refTable]
 where [refTable].[FlightNK] = ? and [refTable].[SourceID] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -3214,13 +3219,13 @@ where [refTable].[FlightNK] = ? and [refTable].[SourceID] = ?</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Airports_NDS]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from [dbo].[Airports_NDS]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Airports_NDS]) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select * from [dbo].[Airports_NDS]) [refTable]
 where [refTable].[SourceID] = ? and [refTable].[AirportCode] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -3393,7 +3398,7 @@ where [refTable].[SourceID] = ? and [refTable].[AirportCode] = ?</property>
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE Flights_NDS
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">UPDATE Flights_NDS
 SET AirlineSK = ?, OriginAirportSK = ?, DestinationAirportSK = ?, [Year] = ?, [Month] = ?, [Day] = ?, [DayOfWeek] = ?, FlightNumber = ?, TailNumber = ?, ScheduledDeparture = ?, DepartureTime = ?, DepartureDelay = ?, TaxiOut = ?, WheelsOff = ?, ScheduledTime = ?, ElapsedTime = ?, AirTime = ?, Distance = ?, WheelsOn = ?, TaxiIn = ?, ScheduledArrival = ?, ArrivalTime = ?, ArrivalDelay = ?, Diverted = ?, Cancelled = ?, CancellationReason = ?, AirSystemDelay = ?, SecurityDelay = ?, AirlineDelay = ?, LateAircraftDelay = ?, WeatherDelay = ?, UpdatedAt = ?
 WHERE FlightSK = ?</property>
                 <property
@@ -3475,7 +3480,7 @@ WHERE FlightSK = ?</property>
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[TAIL_NUMBER]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[SCHEDULED_DEPARTURE]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="SCHEDULED_DEPARTURE"
@@ -3483,7 +3488,7 @@ WHERE FlightSK = ?</property>
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[DEPARTURE_TIME]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="DEPARTURE_TIME"
@@ -3503,7 +3508,7 @@ WHERE FlightSK = ?</property>
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[WHEELS_OFF]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="WHEELS_OFF"
@@ -3565,7 +3570,7 @@ WHERE FlightSK = ?</property>
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[AIRLINE_DELAY_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[WHEELS_ON]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="WHEELS_ON"
@@ -3579,7 +3584,7 @@ WHERE FlightSK = ?</property>
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[TAXI_IN_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[SCHEDULED_ARRIVAL]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="SCHEDULED_ARRIVAL"
@@ -3587,7 +3592,7 @@ WHERE FlightSK = ?</property>
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[ARRIVAL_TIME]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="4"
                       cachedName="ARRIVAL_TIME"
@@ -3625,7 +3630,7 @@ WHERE FlightSK = ?</property>
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Derived Column.Outputs[Derived Column Output].Columns[SECURITY_DELAY_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[CANCELLATION_REASON]"
-                      cachedCodepage="1252"
+                      cachedCodepage="1258"
                       cachedDataType="str"
                       cachedLength="1"
                       cachedName="CANCELLATION_REASON"
@@ -4186,6 +4191,10 @@ WHERE FlightSK = ?</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="233.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS"
+          TopLeft="216.886745673024,323.159537352133" />
+        <NodeLayout
           Size="150.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage"
           TopLeft="256.454537811605,27.1818173717369" />
@@ -4198,53 +4207,93 @@ WHERE FlightSK = ?</property>
           Id="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS"
           TopLeft="189.732900328425,482.884477356738" />
         <NodeLayout
-          Size="193.333333333334,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS"
-          TopLeft="457.765859187122,984.570886428986" />
-        <NodeLayout
           Size="192.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column"
           TopLeft="67.2853513438292,896.999453485132" />
         <NodeLayout
-          Size="226.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS"
-          TopLeft="236.376255395436,808.03841717534" />
+          Size="193.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS"
+          TopLeft="457.765859187122,984.570886428986" />
         <NodeLayout
           Size="157.333333333334,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Data Conversion"
           TopLeft="266.071416677109,646.052381581125" />
         <NodeLayout
+          Size="226.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS"
+          TopLeft="236.376255395436,808.03841717534" />
+        <NodeLayout
           Size="188,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add SourceID column"
           TopLeft="237.954538362948,98.6237344345211" />
-        <NodeLayout
-          Size="266.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS"
-          TopLeft="202.809823015626,403.653710487229" />
         <NodeLayout
           Size="154.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Derived Column"
           TopLeft="260.714274059449,564.190471585592" />
         <NodeLayout
-          Size="430.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns"
-          TopLeft="118.694440907074,249.268514737763" />
+          Size="266.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS"
+          TopLeft="202.809823015626,403.653710487229" />
         <NodeLayout
           Size="432.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT"
           TopLeft="119.999996423721,167.777772777611" />
         <NodeLayout
-          Size="214.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS"
-          TopLeft="62.4801566818404,988.904217731504" />
-        <NodeLayout
-          Size="233.333333333334,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS"
-          TopLeft="216.886745673024,323.159537352133" />
+          Size="430.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns"
+          TopLeft="118.694440907074,249.268514737763" />
         <NodeLayout
           Size="248,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add CreatedAt, UpdatedAt columns"
           TopLeft="430.856769079985,898.860925543996" />
+        <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS"
+          TopLeft="62.4801566818404,988.904217731504" />
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output1]"
+          TopLeft="348.035702750619,688.719048247791">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.3095144669214"
+              Start="0,0"
+              End="0,24.8095144669214">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.8095144669214" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output]"
+          TopLeft="333.790593290049,291.935181404429">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.2243559477039"
+              Start="0,0"
+              End="0,23.7243559477039">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.7243559477039" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length]"
           TopLeft="335.180551998731,210.444439444277">
@@ -4460,6 +4509,28 @@ WHERE FlightSK = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output3]"
+          TopLeft="341.392845368279,606.857138252259">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.195243328866"
+              Start="0,0"
+              End="0,31.695243328866">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.695243328866" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output2]"
           TopLeft="334.143934060001,141.290401101188">
           <EdgeLayout.Curve>
@@ -4525,75 +4596,32 @@ WHERE FlightSK = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output1]"
-          TopLeft="348.035702750619,688.719048247791">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,32.3095144669214"
-              Start="0,0"
-              End="0,24.8095144669214">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.8095144669214" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output]"
-          TopLeft="333.790593290049,291.935181404429">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,31.2243559477039"
-              Start="0,0"
-              End="0,23.7243559477039">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,23.7243559477039" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output3]"
-          TopLeft="341.392845368279,606.857138252259">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,39.195243328866"
-              Start="0,0"
-              End="0,31.695243328866">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.695243328866" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Airlines_NDS]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage">
     <Properties>
@@ -4637,29 +4665,6 @@ WHERE FlightSK = ?</property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
           type="q2:string">false</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:string">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[Airlines_NDS]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:string">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

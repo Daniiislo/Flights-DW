@@ -7,12 +7,12 @@
   DTS:CreatorName="LAPTOP-83JB2GVQ\Van"
   DTS:DTSID="{B21097D7-9747-4782-B5FB-595CF83500F9}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LastModifiedProductVersion="17.0.1008.3"
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="59"
-  DTS:VersionGUID="{699FF1C9-0A65-4B37-A29C-B68621965B82}">
+  DTS:VersionBuild="60"
+  DTS:VersionGUID="{54A752C5-E9A9-46EE-A96D-370FF2B9B1BE}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="D:\2025-2026\BI-2526\Flights-ETL\data\airports.csv">
+          DTS:ConnectionString="E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airports.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{39F9E48D-AED8-4B73-BF8F-448015E15C55}"
+              DTS:DTSID="{E89749D5-1E35-4701-8CB6-A2084E4366C8}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRPORT"
-              DTS:DTSID="{E6886C77-5715-4E63-9FE2-96F7E6E8D168}"
+              DTS:DTSID="{B37A7F21-D8C9-470A-9365-5A7E3786B452}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="CITY"
-              DTS:DTSID="{E2444929-70E8-48E5-8C48-56E0A8E951AE}"
+              DTS:DTSID="{6E7D9F41-4381-475B-A433-6FAA11916305}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="STATE"
-              DTS:DTSID="{E96D4674-05FC-4881-B25E-711617ED40E8}"
+              DTS:DTSID="{76B4B4E4-A4FB-4BC7-99C3-7899DFE7EA8E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="COUNTRY"
-              DTS:DTSID="{339AA02F-DEE4-4EF9-8FBE-455ACD0478BF}"
+              DTS:DTSID="{D1DB6F6B-97CD-478E-AF71-FC5595A52CAA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -83,7 +83,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LATITUDE"
-              DTS:DTSID="{7643C0EA-067F-46E3-86ED-01386CF852AF}"
+              DTS:DTSID="{93E7EB53-C882-4D77-90B1-E5173EAA0E76}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -91,7 +91,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LONGITUDE"
-              DTS:DTSID="{1E955D1F-7B4C-4A34-B0ED-C8FD1E2002C6}"
+              DTS:DTSID="{D48CF247-D506-44FE-B45A-228EDA923A8C}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -608,7 +608,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -808,13 +808,13 @@
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Airports_Source]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from [dbo].[Airports_Source]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Airports_Source]) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select * from [dbo].[Airports_Source]) [refTable]
 where [refTable].[IATA_Code] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -955,7 +955,7 @@ where [refTable].[IATA_Code] = ?</property>
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE Airports_Source
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">UPDATE Airports_Source
 SET Airport =?, City =?, State=?, Country =?, Latitude=?, Longitude=?, CreatedAt=?, UpdatedAt=?
 WHERE IATA_Code = ?</property>
                 <property
@@ -1245,27 +1245,27 @@ WHERE IATA_Code = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="133.5,42"
+          Size="133.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Airport CSV"
           TopLeft="406.875,41.875" />
         <NodeLayout
-          Size="277,42"
+          Size="277.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source"
           TopLeft="336.041666666667,326" />
         <NodeLayout
-          Size="225.5,42"
+          Size="225.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE"
           TopLeft="511.833333333333,450.666666666667" />
         <NodeLayout
-          Size="251.5,42"
+          Size="251.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Insert CreatedAt, UpdatedAt Column"
           TopLeft="351.875,145" />
         <NodeLayout
-          Size="217.5,42"
+          Size="217.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Update Airports_Source"
           TopLeft="188,447" />
         <NodeLayout
-          Size="289.5,42"
+          Size="289.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column"
           TopLeft="339.375,233.166666666667" />
         <EdgeLayout
@@ -1415,7 +1415,7 @@ WHERE IATA_Code = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1425,7 +1425,7 @@ WHERE IATA_Code = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
