@@ -58,7 +58,7 @@ BEGIN
         DAY(@CurrentDate),
         DATEPART(WEEKDAY, @CurrentDate),
         DATENAME(WEEKDAY, @CurrentDate),
-        CASE WHEN DATEPART(WEEKDAY, @CurrentDate) IN (1, 7) THEN 1 ELSE 0 END, -- 1=Sunday, 7=Saturday
+        CASE WHEN DATEPART(WEEKDAY, @CurrentDate) IN (1, 7) THEN 1 ELSE 0 END, -- 1=Sunday, 7=Saturday, 2=Monday
         CASE 
             WHEN MONTH(@CurrentDate) IN (3, 4, 5) THEN 'Spring'
             WHEN MONTH(@CurrentDate) IN (6, 7, 8) THEN 'Summer'
@@ -78,6 +78,7 @@ IF OBJECT_ID('Dim_Airlines') IS NULL
 CREATE TABLE Dim_Airlines (
     AirlineKey     INT IDENTITY(1,1) PRIMARY KEY,
     AirlineCode    CHAR(2) NOT NULL, -- IATA_CODE
+    AirlineSK_NDS   INT UNIQUE,
     AirlineName    NVARCHAR(255) NULL,
     SourceID       INT NULL,
     Status         INT NULL, -- 1=Active, 0=Inactive
@@ -95,6 +96,7 @@ IF OBJECT_ID('Dim_Airports') IS NULL
 CREATE TABLE Dim_Airports (
     AirportKey     INT IDENTITY(1,1) PRIMARY KEY,
     AirportCode    CHAR(3) NOT NULL, -- IATA_CODE
+    AirportSK_NDS  INT UNIQUE,
     AirportName    VARCHAR(200) NULL,
     City           VARCHAR(100) NULL,
     [State]        CHAR(2) NULL,
@@ -117,7 +119,7 @@ IF OBJECT_ID('Dim_TimeBuckets') IS NULL
 CREATE TABLE Dim_TimeBuckets (
     TimeBucketKey  INT IDENTITY(1,1) PRIMARY KEY,
     HourOfDay      INT NOT NULL,           -- [0;23]
-    Bucket         CHAR(5) NOT NULL,       -- '00-05' -> '06-09' -> '10�13' -> '14�17' -> '18�21' -> '22�23'
+    Bucket         CHAR(5) NOT NULL,       -- '00-05' -> '06-09' -> '10-13' -> '14-17' -> '18-21' -> '22-23'
     [Type]         VARCHAR(30) NOT NULL    -- 'late night' -> 'morning peak' -> 'late morning' -> 'afternoon peak' -> 'evening' -> 'night'
 );
 GO
