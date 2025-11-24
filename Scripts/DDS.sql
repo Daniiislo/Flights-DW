@@ -97,10 +97,10 @@ CREATE TABLE Dim_Airports (
     AirportKey     INT IDENTITY(1,1) PRIMARY KEY,
     AirportCode    CHAR(3) NOT NULL, -- IATA_CODE
     AirportSK_NDS  INT UNIQUE,
-    AirportName    VARCHAR(200) NULL,
-    City           VARCHAR(100) NULL,
+    AirportName    NVARCHAR(200) NULL,
+    City           NVARCHAR(100) NULL,
     [State]        CHAR(2) NULL,
-    Country        VARCHAR(10) NULL DEFAULT 'USA',
+    Country        NVARCHAR(50) NULL DEFAULT 'USA',
     Latitude       INT NULL,
     Longitude      INT NULL,
     SourceID       INT NULL,
