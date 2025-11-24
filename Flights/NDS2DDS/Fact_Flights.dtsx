@@ -7,12 +7,12 @@
   DTS:CreatorName="DESKTOP-7517V61\LENOVO"
   DTS:DTSID="{0C3DD369-A9C0-4674-9BA4-B7D688F2B626}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1008.3"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="20"
-  DTS:VersionGUID="{3C8DF59B-660C-42AA-A7FD-3C1C30361FEF}">
+  DTS:VersionBuild="25"
+  DTS:VersionGUID="{D0B370DA-7414-4FFD-8168-BD46EDA163FF}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="Flights_NDS_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/20/2025 3:00:40 PM</DTS:VariableValue>
+        DTS:DataType="7">11/24/2025 11:57:49 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -112,6 +112,88 @@
           version="1">
           <components>
             <component
+              refId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add Hour column to lookup in Dim_TimBuckets"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Inputs[Derived Column Input].Columns[ScheduledDeparture]"
+                      cachedCodepage="1258"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="ScheduledDeparture"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ScheduledDeparture]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Output].Columns[Hour]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Output].Columns[Hour]"
+                      name="Hour"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)[LEFT](#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ScheduledDeparture]},2)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)LEFT(ScheduledDeparture,2)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Populate Flights Fact\Add Status column"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
@@ -153,10 +235,11 @@
                   <outputColumns>
                     <outputColumn
                       refId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]"
-                      dataType="wstr"
+                      codePage="1252"
+                      dataType="str"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="9"
+                      length="10"
                       lineageId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]"
                       name="Status"
                       truncationRowDisposition="FailComponent">
@@ -165,13 +248,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Cancelled]} ==  TRUE  ? "Cancelled" : #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Diverted]} ==  TRUE  ? "Diverted" : #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ArrivalDelay]} &lt;= 15 ? "OTP" : "Delayed"</property>
+                          name="Expression">(DT_STR,10,1252)(#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Cancelled]} ==  TRUE  ? "Cancelled" : #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Diverted]} ==  TRUE  ? "Diverted" : #{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[ArrivalDelay]} &lt;= 15 ? "OTP" : "Delayed")</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">Cancelled ==  TRUE  ? "Cancelled" : Diverted ==  TRUE  ? "Diverted" : ArrivalDelay &lt;= 15 ? "OTP" : "Delayed"</property>
+                          name="FriendlyExpression">(DT_STR,10,1252)(Cancelled ==  TRUE  ? "Cancelled" : Diverted ==  TRUE  ? "Diverted" : ArrivalDelay &lt;= 15 ? "OTP" : "Delayed")</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -237,8 +320,9 @@
                       lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[TaxiIn]" />
                     <inputColumn
                       refId="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[Status]"
-                      cachedDataType="wstr"
-                      cachedLength="9"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
                       cachedName="Status"
                       lineageId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]" />
                   </inputColumns>
@@ -337,7 +421,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT *
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT *
 FROM Flights_NDS
 WHERE (CreatedAt &gt;= ? AND CreatedAt &lt; ?)
 OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
@@ -1096,7 +1180,7 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1245,11 +1329,42 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                       lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[WeatherDelay]" />
                     <inputColumn
                       refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[Status]"
-                      cachedDataType="wstr"
-                      cachedLength="9"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
                       cachedName="Status"
                       externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
                       lineageId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output].Columns[Status]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Match Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[AirlineKey]"
+                      cachedDataType="i4"
+                      cachedName="AirlineKey"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[AirlineKey]"
+                      lineageId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Match Output].Columns[AirlineKey]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[AirportKey]"
+                      cachedDataType="i4"
+                      cachedName="AirportKey"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[OriginAirportKey]"
+                      lineageId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Match Output].Columns[AirportKey]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[AirportKey1]"
+                      cachedDataType="i4"
+                      cachedName="AirportKey"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[DestinationAirportKey]"
+                      lineageId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Match Output].Columns[AirportKey]" />
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].Columns[TimeBucketKey]"
+                      cachedDataType="i4"
+                      cachedName="TimeBucketKey"
+                      externalMetadataColumnId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TimeBucketKey]"
+                      lineageId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Match Output].Columns[TimeBucketKey]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -1279,14 +1394,12 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                       name="TimeBucketKey" />
                     <externalMetadataColumn
                       refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[FlightNumber]"
-                      codePage="1258"
-                      dataType="str"
+                      dataType="wstr"
                       length="10"
                       name="FlightNumber" />
                     <externalMetadataColumn
                       refId="Package\Populate Flights Fact\Insert into Fact_Flights.Inputs[OLE DB Destination Input].ExternalColumns[TailNumber]"
-                      codePage="1258"
-                      dataType="str"
+                      dataType="wstr"
                       length="10"
                       name="TailNumber" />
                     <externalMetadataColumn
@@ -1399,13 +1512,14 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Airlines]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Airlines]) [refTable]
+where [refTable].[AirlineSK_NDS] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the type of connection used to access the reference dataset."
@@ -1436,12 +1550,12 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <property
                   dataType="System.String"
                   description="Indicates whether to reference metadata in an XML format."
-                  name="ReferenceMetadataXml"></property>
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="AirlineKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AirlineCode" dataType="DT_STR" length="2" precision="0" scale="0" codePage="1258"/&gt;&lt;referenceColumn name="AirlineSK_NDS" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AirlineName" dataType="DT_WSTR" length="255" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SourceID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Status" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CreatedAt" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="UpdatedAt" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
                 <property
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap"></property>
+                  name="ParameterMap">#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirlineSK]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1454,6 +1568,8 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               <connections>
                 <connection
                   refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
                   description="Connection manager used to access lookup data."
                   name="OleDbConnection" />
               </connections>
@@ -1461,6 +1577,24 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <input
                   refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Inputs[Lookup Input]"
                   name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Inputs[Lookup Input].Columns[AirlineSK]"
+                      cachedDataType="i4"
+                      cachedName="AirlineSK"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[AirlineSK]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">AirlineSK_NDS</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
@@ -1471,6 +1605,22 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Match Output].Columns[AirlineKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines.Outputs[Lookup Match Output].Columns[AirlineKey]"
+                      name="AirlineKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">AirlineKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
                   <externalMetadataColumns />
                 </output>
                 <output
@@ -1519,13 +1669,14 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Date]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Date]) [refTable]
+where [refTable].[Year] = ? and [refTable].[Month] = ? and [refTable].[Day] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the type of connection used to access the reference dataset."
@@ -1556,12 +1707,12 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <property
                   dataType="System.String"
                   description="Indicates whether to reference metadata in an XML format."
-                  name="ReferenceMetadataXml"></property>
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Date" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Year" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Quarter" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Month" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="MonthName" dataType="DT_STR" length="9" precision="0" scale="0" codePage="1258"/&gt;&lt;referenceColumn name="Day" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DayOfWeek" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DayName" dataType="DT_STR" length="9" precision="0" scale="0" codePage="1258"/&gt;&lt;referenceColumn name="IsWeekend" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Season" dataType="DT_STR" length="6" precision="0" scale="0" codePage="1258"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
                 <property
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap"></property>
+                  name="ParameterMap">#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Year]};#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Month]};#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Day]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1574,6 +1725,8 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               <connections>
                 <connection
                   refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
                   description="Connection manager used to access lookup data."
                   name="OleDbConnection" />
               </connections>
@@ -1581,6 +1734,56 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <input
                   refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input]"
                   name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input].Columns[Year]"
+                      cachedDataType="i4"
+                      cachedName="Year"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Year]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Year</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input].Columns[Month]"
+                      cachedDataType="i4"
+                      cachedName="Month"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Month]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Month</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input].Columns[Day]"
+                      cachedDataType="i4"
+                      cachedName="Day"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[Day]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Day</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
@@ -1591,6 +1794,22 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Match Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Match Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
                   <externalMetadataColumns />
                 </output>
                 <output
@@ -1639,13 +1858,14 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Airports]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Airports]) [refTable]
+where [refTable].[AirportSK_NDS] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the type of connection used to access the reference dataset."
@@ -1676,12 +1896,12 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <property
                   dataType="System.String"
                   description="Indicates whether to reference metadata in an XML format."
-                  name="ReferenceMetadataXml"></property>
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="AirportKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AirportCode" dataType="DT_STR" length="3" precision="0" scale="0" codePage="1258"/&gt;&lt;referenceColumn name="AirportSK_NDS" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AirportName" dataType="DT_WSTR" length="200" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="City" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="State" dataType="DT_STR" length="2" precision="0" scale="0" codePage="1258"/&gt;&lt;referenceColumn name="Country" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Latitude" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Longitude" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SourceID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Status" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CreatedAt" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="UpdatedAt" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
                 <property
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap"></property>
+                  name="ParameterMap">#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DestinationAirportSK]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1694,6 +1914,8 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               <connections>
                 <connection
                   refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
                   description="Connection manager used to access lookup data."
                   name="OleDbConnection" />
               </connections>
@@ -1701,6 +1923,24 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <input
                   refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Inputs[Lookup Input]"
                   name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Inputs[Lookup Input].Columns[DestinationAirportSK]"
+                      cachedDataType="i4"
+                      cachedName="DestinationAirportSK"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[DestinationAirportSK]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">AirportSK_NDS</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
@@ -1711,6 +1951,22 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Match Output].Columns[AirportKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Match Output].Columns[AirportKey]"
+                      name="AirportKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">AirportKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
                   <externalMetadataColumns />
                 </output>
                 <output
@@ -1759,13 +2015,14 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Airports]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Airports]) [refTable]
+where [refTable].[AirportSK_NDS] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the type of connection used to access the reference dataset."
@@ -1796,12 +2053,12 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <property
                   dataType="System.String"
                   description="Indicates whether to reference metadata in an XML format."
-                  name="ReferenceMetadataXml"></property>
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="AirportKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AirportCode" dataType="DT_STR" length="3" precision="0" scale="0" codePage="1258"/&gt;&lt;referenceColumn name="AirportSK_NDS" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AirportName" dataType="DT_WSTR" length="200" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="City" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="State" dataType="DT_STR" length="2" precision="0" scale="0" codePage="1258"/&gt;&lt;referenceColumn name="Country" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Latitude" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Longitude" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SourceID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Status" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CreatedAt" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="UpdatedAt" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
                 <property
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap"></property>
+                  name="ParameterMap">#{Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[OriginAirportSK]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1814,6 +2071,8 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               <connections>
                 <connection
                   refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
                   description="Connection manager used to access lookup data."
                   name="OleDbConnection" />
               </connections>
@@ -1821,6 +2080,24 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <input
                   refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Inputs[Lookup Input]"
                   name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Inputs[Lookup Input].Columns[OriginAirportSK]"
+                      cachedDataType="i4"
+                      cachedName="OriginAirportSK"
+                      lineageId="Package\Populate Flights Fact\Flights_NDS.Outputs[OLE DB Source Output].Columns[OriginAirportSK]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">AirportSK_NDS</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
@@ -1831,6 +2108,22 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Match Output].Columns[AirportKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Outputs[Lookup Match Output].Columns[AirportKey]"
+                      name="AirportKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">AirportKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
                   <externalMetadataColumns />
                 </output>
                 <output
@@ -1879,13 +2172,14 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_TimeBuckets]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_TimeBuckets]) [refTable]
+where [refTable].[HourOfDay] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the type of connection used to access the reference dataset."
@@ -1916,12 +2210,12 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <property
                   dataType="System.String"
                   description="Indicates whether to reference metadata in an XML format."
-                  name="ReferenceMetadataXml"></property>
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="TimeBucketKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="HourOfDay" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Bucket" dataType="DT_STR" length="5" precision="0" scale="0" codePage="1258"/&gt;&lt;referenceColumn name="Type" dataType="DT_STR" length="30" precision="0" scale="0" codePage="1258"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
                 <property
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap"></property>
+                  name="ParameterMap">#{Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Output].Columns[Hour]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1934,6 +2228,8 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               <connections>
                 <connection
                   refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.FLIGHT_DDS]"
                   description="Connection manager used to access lookup data."
                   name="OleDbConnection" />
               </connections>
@@ -1941,6 +2237,24 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                 <input
                   refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input]"
                   name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input].Columns[Hour]"
+                      cachedDataType="i4"
+                      cachedName="Hour"
+                      lineageId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Output].Columns[Hour]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">HourOfDay</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
@@ -1951,6 +2265,22 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Match Output].Columns[TimeBucketKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Match Output].Columns[TimeBucketKey]"
+                      name="TimeBucketKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">TimeBucketKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
                   <externalMetadataColumns />
                 </output>
                 <output
@@ -1993,6 +2323,11 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               name="Derived Column Output"
               startId="Package\Populate Flights Fact\Add Status column.Outputs[Derived Column Output]" />
             <path
+              refId="Package\Populate Flights Fact.Paths[Derived Column Output1]"
+              endId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Outputs[Derived Column Output]" />
+            <path
               refId="Package\Populate Flights Fact.Paths[Lookup Match Output]"
               endId="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports.Inputs[Lookup Input]"
               name="Lookup Match Output"
@@ -2009,14 +2344,14 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               startId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Populate Flights Fact.Paths[Lookup Match Output3]"
-              endId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Populate Flights Fact.Paths[Lookup Match Output4]"
               endId="Package\Populate Flights Fact\Add Status column.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Populate Flights Fact.Paths[Lookup Match Output4]"
+              endId="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Populate Flights Fact.Paths[OLE DB Source Output]"
               endId="Package\Populate Flights Fact\Lookup DateKey in Dim_Date.Inputs[Lookup Input]"
@@ -2055,13 +2390,13 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Set Customer LSET to Metadata"
+      DTS:refId="Package\Set LSET to Metadata"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{00b7aa3b-5150-42a0-ab62-0fb690296065}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Set Customer LSET to Metadata"
+      DTS:ObjectName="Set LSET to Metadata"
       DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
@@ -2095,7 +2430,7 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
       DTS:From="Package\Populate Flights Fact"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 2"
-      DTS:To="Package\Set Customer LSET to Metadata" />
+      DTS:To="Package\Set LSET to Metadata" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -2122,9 +2457,9 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
           Id="Package\Set CET to Metadata"
           TopLeft="87.897435897436,60" />
         <NodeLayout
-          Size="229.333333333334,42"
-          Id="Package\Set Customer LSET to Metadata"
-          TopLeft="60,330.974358974358" />
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\Set LSET to Metadata"
+          TopLeft="83.124998966232,330.324359005352" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="176.647435897436,102">
@@ -2171,18 +2506,18 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="174.908653441028,276.328205190193">
+          TopLeft="174.471152924144,276.328205190194">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,54.6461537841645"
+              EndConnector="0,53.9961538151587"
               Start="0,0"
-              End="0,47.1461537841645">
+              End="0,46.4961538151587">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,47.1461537841645" />
+                    End="0,46.4961538151587" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2200,45 +2535,45 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="136,42.6666666666667"
-          Id="Package\Populate Flights Fact\Flights_NDS"
-          TopLeft="179,5.5" />
+          Size="270.666666666667,42.6666666666667"
+          Id="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports"
+          TopLeft="121.590903655372,228.090898214687" />
+        <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\Populate Flights Fact\Add Status column"
+          TopLeft="169.977670972834,529.23807168234" />
+        <NodeLayout
+          Size="217.333333333334,42.6666666666667"
+          Id="Package\Populate Flights Fact\Lookup DateKey in Dim_Date"
+          TopLeft="145.454538952221,73.8636328415439" />
         <NodeLayout
           Size="237.333333333334,42.6666666666667"
           Id="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines"
           TopLeft="135.795448474925,151.863629122214" />
         <NodeLayout
-          Size="270.666666666667,42.6666666666667"
-          Id="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports"
-          TopLeft="121.590903655372,228.090898214687" />
-        <EdgeLayout
-          Id="Package\Populate Flights Fact.Paths[Lookup Match Output]"
-          TopLeft="255.693176065149,194.530295788881">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,33.5606024258066"
-              Start="0,0"
-              End="0,26.0606024258066">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,26.0606024258066" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,7.22561371290331,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="281.333333333334,42.6666666666667"
+          Id="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition"
+          TopLeft="114.508923452481,605.1547400537" />
+        <NodeLayout
+          Size="136,42.6666666666667"
+          Id="Package\Populate Flights Fact\Flights_NDS"
+          TopLeft="179,5.5" />
+        <NodeLayout
+          Size="288,42.6666666666667"
+          Id="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets"
+          TopLeft="114.508923452481,454.488075246698" />
         <NodeLayout
           Size="294.666666666667,42.6666666666667"
           Id="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports"
           TopLeft="115.340903934769,304.909076369893" />
+        <NodeLayout
+          Size="302.666666666667,42.6666666666667"
+          Id="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets"
+          TopLeft="106.517852381138,382.433320501645" />
+        <NodeLayout
+          Size="188,42.6666666666667"
+          Id="Package\Populate Flights Fact\Insert into Fact_Flights"
+          TopLeft="157.477671531628,692.342231723952" />
         <EdgeLayout
           Id="Package\Populate Flights Fact.Paths[Lookup Match Output1]"
           TopLeft="259.799237128404,270.757564881354">
@@ -2263,10 +2598,98 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="217.333333333334,42.6666666666667"
-          Id="Package\Populate Flights Fact\Lookup DateKey in Dim_Date"
-          TopLeft="145.454538952221,73.8636328415439" />
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Lookup Match Output]"
+          TopLeft="255.693176065149,194.530295788881">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.5606024258066"
+              Start="0,0"
+              End="0,26.0606024258066">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.0606024258066" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,7.22561371290331,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Derived Column Output1]"
+          TopLeft="258.180054583476,425.099987168312">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.3880880783859"
+              Start="0,0"
+              End="0,21.8880880783859">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.8880880783859" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Derived Column Output]"
+          TopLeft="254.576630545991,571.904738349008">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.2500017046929"
+              Start="0,0"
+              End="0,25.7500017046929">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.7500017046929" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Valid CK_FactFlight_Elapsed_Composition]"
+          TopLeft="253.326630825388,647.821406720367">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.5208250035845"
+              Start="0,0"
+              End="0,37.0208250035845">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.0208250035845" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-92.4551171875,12.6788695330422,184.910234375,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Populate Flights Fact.Paths[OLE DB Source Output]"
           TopLeft="250.560602809444,48.1666666666667">
@@ -2287,6 +2710,54 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Lookup Match Output4]"
+          TopLeft="260.262711491287,347.57574303656">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.8575774650857"
+              Start="0,0"
+              End="0,27.3575774650857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.3575774650857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,7.87410123254284,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Flights Fact.Paths[Lookup Match Output3]"
+          TopLeft="256.243297212658,497.154741913365">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.0833297689752"
+              Start="0,0"
+              End="0,24.5833297689752">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5833297689752" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,6.4869773844876,96.3827734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -2313,122 +2784,50 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="288,42.6666666666667"
-          Id="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets"
-          TopLeft="117.187494761311,380.249981868268" />
-        <EdgeLayout
-          Id="Package\Populate Flights Fact.Paths[Lookup Match Output3]"
-          TopLeft="261.930866014707,347.57574303656">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,32.6742388317081"
-              Start="0,0"
-              End="0,25.1742388317081">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.1742388317081" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,6.78243191585403,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="168,42.6666666666667"
-          Id="Package\Populate Flights Fact\Add Status column"
-          TopLeft="172.656242281664,454.99997830391" />
-        <EdgeLayout
-          Id="Package\Populate Flights Fact.Paths[Lookup Match Output4]"
-          TopLeft="258.921868521487,422.916648534934">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,32.0833297689759"
-              Start="0,0"
-              End="0,24.5833297689759">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.5833297689759" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,6.48697738448794,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="188,42.6666666666667"
-          Id="Package\Populate Flights Fact\Insert into Fact_Flights"
-          TopLeft="160.156242840458,618.104138345521" />
-        <NodeLayout
-          Size="281.333333333334,42.6666666666667"
-          Id="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition"
-          TopLeft="117.187494761311,530.91664667527" />
-        <EdgeLayout
-          Id="Package\Populate Flights Fact.Paths[Derived Column Output]"
-          TopLeft="257.255201854821,497.666644970577">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,33.2500017046928"
-              Start="0,0"
-              End="0,25.7500017046928">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.7500017046928" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Populate Flights Fact.Paths[Valid CK_FactFlight_Elapsed_Composition]"
-          TopLeft="256.005202134218,573.583313341936">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,44.5208250035845"
-              Start="0,0"
-              End="0,37.0208250035845">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,37.0208250035845" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-92.4551171875,12.6788695330422,184.910234375,11.6630859375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Populate Flights Fact\Flights_NDS">
+    design-time-name="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports">
     <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Airports]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Lookup DateKey in Dim_Date">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Date]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
@@ -2440,37 +2839,28 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Airlines]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports">
+    design-time-name="Package\Populate Flights Fact\Flights_NDS">
     <Properties>
       <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Populate Flights Fact\Lookup DateKey in Dim_Date">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -2480,7 +2870,43 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_TimeBuckets]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Airports]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

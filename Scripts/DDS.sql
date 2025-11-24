@@ -191,8 +191,8 @@ CREATE TABLE Fact_Flights (
     TimeBucketKey          INT NOT NULL REFERENCES Dim_TimeBuckets(TimeBucketKey),
 
     -- Degenerate attributes
-    FlightNumber           VARCHAR(10) NULL,
-    TailNumber             VARCHAR(10) NULL,
+    FlightNumber           NVARCHAR(10) NULL,
+    TailNumber             NVARCHAR(10) NULL,
 
     -- Distance
     Distance               INT NULL,
