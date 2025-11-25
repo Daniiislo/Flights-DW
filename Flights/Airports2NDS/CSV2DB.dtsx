@@ -17,14 +17,14 @@
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
     <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[airports.csv]"
+      DTS:refId="Package.ConnectionManagers[airport.csv]"
       DTS:CreationName="FLATFILE"
-      DTS:DTSID="{6B9FFC66-E255-41AD-A5AD-D9F4D5133803}"
-      DTS:ObjectName="airports.csv">
+      DTS:DTSID="{65FFEE6C-95B8-4FA9-8B3D-668F504663D0}"
+      DTS:ObjectName="airport.csv">
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
-          DTS:LocaleID="1033"
+          DTS:LocaleID="3072"
           DTS:HeaderRowDelimiter="_x000D__x000A_"
           DTS:ColumnNamesInFirstDataRow="True"
           DTS:RowDelimiter=""
@@ -35,7 +35,7 @@
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
               DTS:ColumnDelimiter="_x002C_"
-              DTS:MaximumWidth="3"
+              DTS:MaximumWidth="10"
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
@@ -87,7 +87,7 @@
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x000A_"
+              DTS:ColumnDelimiter="_x000D__x000A_"
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LONGITUDE"
@@ -143,7 +143,7 @@
                       refId="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column.Inputs[Derived Column Input].Columns[IATA_CODE]"
                       cachedCodepage="65001"
                       cachedDataType="str"
-                      cachedLength="3"
+                      cachedLength="10"
                       cachedName="IATA_CODE"
                       lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[IATA_CODE]" />
                     <inputColumn
@@ -246,7 +246,7 @@
               componentClassID="Microsoft.FlatFileSource"
               contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
               description="Flat File Source"
-              localeId="1033"
+              localeId="3072"
               name="Airport CSV"
               usesDispositions="true"
               version="1">
@@ -263,8 +263,8 @@
               <connections>
                 <connection
                   refId="Package\Load data from airports CSV file to database source\Airport CSV.Connections[FlatFileConnection]"
-                  connectionManagerID="Package.ConnectionManagers[airports.csv]"
-                  connectionManagerRefId="Package.ConnectionManagers[airports.csv]"
+                  connectionManagerID="Package.ConnectionManagers[airport.csv]"
+                  connectionManagerRefId="Package.ConnectionManagers[airport.csv]"
                   name="FlatFileConnection" />
               </connections>
               <outputs>
@@ -279,7 +279,7 @@
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].ExternalColumns[IATA_CODE]"
-                      length="3"
+                      length="10"
                       lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[IATA_CODE]"
                       name="IATA_CODE"
                       truncationRowDisposition="FailComponent">
@@ -426,7 +426,7 @@
                       refId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].ExternalColumns[IATA_CODE]"
                       codePage="65001"
                       dataType="str"
-                      length="3"
+                      length="10"
                       name="IATA_CODE" />
                     <externalMetadataColumn
                       refId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].ExternalColumns[AIRPORT]"
@@ -1341,28 +1341,6 @@ WHERE IATA_Code = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load data from airports CSV file to database source.Paths[Flat File Source Output]"
-          TopLeft="475.5,83.875">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,61.125"
-              Start="0,0"
-              End="0,53.625">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,53.625" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\Load data from airports CSV file to database source.Paths[Derived Column Output1]"
           TopLeft="483.5,275.166666666667">
           <EdgeLayout.Curve>
@@ -1398,6 +1376,32 @@ WHERE IATA_Code = ?</property>
                   Capacity="5">
                   <mssgle:LineSegment
                     End="0,38.6666666666666" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="133,42"
+          Id="Package\Load data from airports CSV file to database source\Airport CSV"
+          TopLeft="405,63" />
+        <EdgeLayout
+          Id="Package\Load data from airports CSV file to database source.Paths[Flat File Source Output]"
+          TopLeft="474.4375,105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40"
+              Start="0,0"
+              End="0,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
