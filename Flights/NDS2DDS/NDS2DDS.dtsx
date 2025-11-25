@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="NDS2DDS"
   DTS:PackageType="5"
-  DTS:VersionBuild="21"
-  DTS:VersionGUID="{E7FB6D6A-93C8-4985-94C4-781EC84DF545}">
+  DTS:VersionBuild="23"
+  DTS:VersionGUID="{5FC4BE0E-479E-4342-A374-0A3551CD0B37}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="NDS_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/25/2025 5:41:47 PM</DTS:VariableValue>
+        DTS:DataType="7">11/25/2025 11:02:55 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -1750,6 +1750,12 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
                       cachedName="CreatedAt"
                       externalMetadataColumnId="Package\Populate Airports Dimension\Insert into Dim_Airports.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
                       lineageId="Package\Populate Airports Dimension\Add Status, CreatedAt column.Outputs[Derived Column Output].Columns[CreatedAt]" />
+                    <inputColumn
+                      refId="Package\Populate Airports Dimension\Insert into Dim_Airports.Inputs[OLE DB Destination Input].Columns[AirportSK]"
+                      cachedDataType="i4"
+                      cachedName="AirportSK"
+                      externalMetadataColumnId="Package\Populate Airports Dimension\Insert into Dim_Airports.Inputs[OLE DB Destination Input].ExternalColumns[AirportSK_NDS]"
+                      lineageId="Package\Populate Airports Dimension\Airports_NDS.Outputs[OLE DB Source Output].Columns[AirportSK]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -4734,13 +4740,29 @@ where [refTable].[HourOfDay] = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="222.666666666667,42"
+          Size="223,42"
           Id="Package\Get LSET from Metadata"
           TopLeft="188.124994272367,135.300000557899" />
+        <NodeLayout
+          Size="209,42"
+          Id="Package\Populate Airlines Dimension"
+          TopLeft="58.125000083819,250.299999938011" />
+        <NodeLayout
+          Size="213,43"
+          Id="Package\Populate Airports Dimension"
+          TopLeft="350.62498700805,248.850019557475" />
+        <NodeLayout
+          Size="177,43"
+          Id="Package\Populate Flights Fact"
+          TopLeft="226.249992568046,336.666672245661" />
         <NodeLayout
           Size="176,42"
           Id="Package\Set CET to Metadata"
           TopLeft="210.124994272367,48.3000005578995" />
+        <NodeLayout
+          Size="181,43"
+          Id="Package\Set LSET to Metadata"
+          TopLeft="222.499992735684,419.183339873155" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="298.874994272367,90.3000005578995">
@@ -4763,10 +4785,6 @@ where [refTable].[HourOfDay] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="209.333333333334,42"
-          Id="Package\Populate Airlines Dimension"
-          TopLeft="58.125000083819,250.299999938011" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="263.680549827922,177.300000557899">
@@ -4801,74 +4819,6 @@ where [refTable].[HourOfDay] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="177.333333333334,42.6666666666667"
-          Id="Package\Populate Flights Fact"
-          TopLeft="226.249992568046,336.666672245661" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="162.791666750486,292.299999938011">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="123.902770262005,44.36667230765"
-              Start="0,0"
-              End="123.902770262005,36.86667230765">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,22.3819705674402" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,22.3819705674402"
-                    Point2="0,26.3819705674402"
-                    Point3="4,26.3819705674402" />
-                  <mssgle:LineSegment
-                    End="119.902770262005,26.3819705674402" />
-                  <mssgle:CubicBezierSegment
-                    Point1="119.902770262005,26.3819705674402"
-                    Point2="123.902770262005,26.3819705674402"
-                    Point3="123.902770262005,30.3819705674402" />
-                  <mssgle:LineSegment
-                    End="123.902770262005,36.86667230765" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="181.333333333334,42.6666666666667"
-          Id="Package\Set LSET to Metadata"
-          TopLeft="222.499992735684,419.183339873155" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="314.041659318532,379.333338912328">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,39.8500009608268"
-              Start="0,0"
-              End="0,32.3500009608268">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,32.3500009608268" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="213.333333333334,42.6666666666667"
-          Id="Package\Populate Airports Dimension"
-          TopLeft="350.62498700805,248.850019557475" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="335.236105383478,177.300000557899">
@@ -4895,6 +4845,40 @@ where [refTable].[HourOfDay] = ?</property>
                     Point3="122.05554829124,32.9262859213505" />
                   <mssgle:LineSegment
                     End="122.05554829124,64.0500189995759" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="162.791666750486,292.299999938011">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="123.902770262005,44.36667230765"
+              Start="0,0"
+              End="123.902770262005,36.86667230765">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.3819705674402" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.3819705674402"
+                    Point2="0,26.3819705674402"
+                    Point3="4,26.3819705674402" />
+                  <mssgle:LineSegment
+                    End="119.902770262005,26.3819705674402" />
+                  <mssgle:CubicBezierSegment
+                    Point1="119.902770262005,26.3819705674402"
+                    Point2="123.902770262005,26.3819705674402"
+                    Point3="123.902770262005,30.3819705674402" />
+                  <mssgle:LineSegment
+                    End="123.902770262005,36.86667230765" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4937,6 +4921,28 @@ where [refTable].[HourOfDay] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="314.041659318532,379.333338912328">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.8500009608268"
+              Start="0,0"
+              End="0,32.3500009608268">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.3500009608268" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -4950,11 +4956,11 @@ where [refTable].[HourOfDay] = ?</property>
           Id="Package\Populate Airlines Dimension\Update status to 1 (new row)"
           TopLeft="160,514.5" />
         <NodeLayout
-          Size="121.333333333334,42"
+          Size="121,42"
           Id="Package\Populate Airlines Dimension\Union All"
           TopLeft="205,414.5" />
         <NodeLayout
-          Size="138.666666666667,42"
+          Size="139,42"
           Id="Package\Populate Airlines Dimension\Airlines_NDS"
           TopLeft="184,5.5" />
         <NodeLayout
@@ -4962,7 +4968,7 @@ where [refTable].[HourOfDay] = ?</property>
           Id="Package\Populate Airlines Dimension\Update status to 0 (old row)"
           TopLeft="0.500000000000028,209.5" />
         <NodeLayout
-          Size="161.333333333334,42"
+          Size="161,42"
           Id="Package\Populate Airlines Dimension\Insert new airline"
           TopLeft="190,665.5" />
         <NodeLayout
@@ -4970,7 +4976,7 @@ where [refTable].[HourOfDay] = ?</property>
           Id="Package\Populate Airlines Dimension\Update airline"
           TopLeft="33.5,312.5" />
         <NodeLayout
-          Size="209.333333333334,42"
+          Size="209,42"
           Id="Package\Populate Airlines Dimension\Slowly Changing Dimension"
           TopLeft="149,107.5" />
         <NodeLayout
@@ -5193,48 +5199,292 @@ where [refTable].[HourOfDay] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
+    design-time-name="Package\Populate Airports Dimension">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="142,42"
+          Id="Package\Populate Airports Dimension\Airports_NDS"
+          TopLeft="272.679493919397,14.7307689556708" />
+        <NodeLayout
+          Size="208,42"
+          Id="Package\Populate Airports Dimension\Slowly Changing Dimension"
+          TopLeft="239.679493919397,116.730768955671" />
+        <NodeLayout
+          Size="193,43"
+          Id="Package\Populate Airports Dimension\Insert into Dim_Airports"
+          TopLeft="420.141026168298,317.961535229133" />
+        <NodeLayout
+          Size="177,43"
+          Id="Package\Populate Airports Dimension\Update Dim_Airports"
+          TopLeft="72.5000175833698,231.038460896565" />
+        <NodeLayout
+          Size="221,43"
+          Id="Package\Populate Airports Dimension\Add Status, CreatedAt column"
+          TopLeft="404.064096030516,232.115380901557" />
+        <EdgeLayout
+          Id="Package\Populate Airports Dimension.Paths[Changing Attribute Updates Output]"
+          TopLeft="310.346160586063,158.730768955671">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-149.179476336027,72.3076919408946"
+              Start="0,0"
+              End="-149.179476336027,64.8076919408946">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.2542570447894" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.2542570447894"
+                    Point2="0,29.2542570447894"
+                    Point3="-4,29.2542570447894" />
+                  <mssgle:LineSegment
+                    End="-145.179476336027,29.2542570447894" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-145.179476336027,29.2542570447894"
+                    Point2="-149.179476336027,29.2542570447894"
+                    Point3="-149.179476336027,33.2542570447894" />
+                  <mssgle:LineSegment
+                    End="-149.179476336027,64.8076919408946" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-153.123644418014,34.2542570447894,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Airports Dimension.Paths[OLE DB Source Output]"
+          TopLeft="343.679493919397,56.7307689556708">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Airports Dimension.Paths[New Output]"
+          TopLeft="377.01282725273,158.730768955671">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="137.717935444453,73.384611945886"
+              Start="0,0"
+              End="137.717935444453,65.884611945886">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6899575048241" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.6899575048241"
+                    Point2="0,29.6899575048241"
+                    Point3="4,29.6899575048241" />
+                  <mssgle:LineSegment
+                    End="133.717935444453,29.6899575048241" />
+                  <mssgle:CubicBezierSegment
+                    Point1="133.717935444453,29.6899575048241"
+                    Point2="137.717935444453,29.6899575048241"
+                    Point3="137.717935444453,33.6899575048241" />
+                  <mssgle:LineSegment
+                    End="137.717935444453,65.884611945886" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="41.7675810034765,34.6899575048241,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Airports Dimension.Paths[Derived Column Output]"
+          TopLeft="515.769227766074,274.782047568224">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.1794876609092"
+              Start="0,0"
+              End="0,35.6794876609092">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.6794876609092" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Airports Dimension\Insert into Dim_Airports">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Airports Dimension\Slowly Changing Dimension">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{816B102B-DB47-4CE3-9AA7-E30744BDFC10}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[Dim_Airports]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[AirportCode]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;AirportCode&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[AirportName]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;AirportName&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[City]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;City&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[Country]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Country&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[Latitude]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Latitude&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[Longitude]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Longitude&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[SourceID]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;SourceID&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[State]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;State&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;false&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn /&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent /&gt;
+  &lt;ValueExpired /&gt;
+  &lt;StartDateColumn /&gt;
+  &lt;EndDateColumn /&gt;
+  &lt;DateVariable /&gt;
+  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Airports Dimension\Airports_NDS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
     design-time-name="Package\Populate Flights Fact">
     <LayoutInfo>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="270.666666666667,42.6666666666667"
+          Size="271,43"
           Id="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports"
           TopLeft="121.590903655372,228.090898214687" />
         <NodeLayout
-          Size="168,42.6666666666667"
+          Size="168,43"
           Id="Package\Populate Flights Fact\Add Status column"
           TopLeft="169.977670972834,529.23807168234" />
         <NodeLayout
-          Size="217.333333333334,42.6666666666667"
+          Size="217,43"
           Id="Package\Populate Flights Fact\Lookup DateKey in Dim_Date"
           TopLeft="145.454538952221,73.8636328415439" />
         <NodeLayout
-          Size="237.333333333334,42.6666666666667"
+          Size="237,43"
           Id="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines"
           TopLeft="135.795448474925,151.863629122214" />
         <NodeLayout
-          Size="281.333333333334,42.6666666666667"
+          Size="281,43"
           Id="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition"
           TopLeft="114.508923452481,605.1547400537" />
         <NodeLayout
-          Size="136,42.6666666666667"
+          Size="136,43"
           Id="Package\Populate Flights Fact\Flights_NDS"
           TopLeft="179,5.5" />
         <NodeLayout
-          Size="288,42.6666666666667"
+          Size="288,43"
           Id="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets"
           TopLeft="114.508923452481,454.488075246698" />
         <NodeLayout
-          Size="294.666666666667,42.6666666666667"
+          Size="295,43"
           Id="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports"
           TopLeft="115.340903934769,304.909076369893" />
         <NodeLayout
-          Size="302.666666666667,42.6666666666667"
+          Size="303,43"
           Id="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets"
           TopLeft="106.517852381138,382.433320501645" />
         <NodeLayout
-          Size="188,42.6666666666667"
+          Size="188,43"
           Id="Package\Populate Flights Fact\Insert into Fact_Flights"
           TopLeft="157.477671531628,692.342231723952" />
         <EdgeLayout
@@ -5456,7 +5706,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -5466,7 +5716,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -5479,7 +5729,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -5489,7 +5739,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -5502,7 +5752,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -5512,7 +5762,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -5533,7 +5783,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -5543,7 +5793,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -5556,7 +5806,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -5566,7 +5816,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -5575,250 +5825,6 @@ where [refTable].[HourOfDay] = ?</property>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Populate Flights Fact\Insert into Fact_Flights">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Populate Airports Dimension">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="221.333333333334,42.6666666666667"
-          Id="Package\Populate Airports Dimension\Add Status, CreatedAt column"
-          TopLeft="404.064096030516,232.115380901557" />
-        <NodeLayout
-          Size="208,42"
-          Id="Package\Populate Airports Dimension\Slowly Changing Dimension"
-          TopLeft="239.679493919397,116.730768955671" />
-        <NodeLayout
-          Size="142,42"
-          Id="Package\Populate Airports Dimension\Airports_NDS"
-          TopLeft="272.679493919397,14.7307689556708" />
-        <EdgeLayout
-          Id="Package\Populate Airports Dimension.Paths[OLE DB Source Output]"
-          TopLeft="343.679493919397,56.7307689556708">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60"
-              Start="0,0"
-              End="0,52.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="193.333333333334,42.6666666666667"
-          Id="Package\Populate Airports Dimension\Insert into Dim_Airports"
-          TopLeft="420.141026168298,317.961535229133" />
-        <NodeLayout
-          Size="177.333333333334,42.6666666666667"
-          Id="Package\Populate Airports Dimension\Update Dim_Airports"
-          TopLeft="72.5000175833698,231.038460896565" />
-        <EdgeLayout
-          Id="Package\Populate Airports Dimension.Paths[Changing Attribute Updates Output]"
-          TopLeft="310.346160586063,158.730768955671">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-149.179476336027,72.3076919408946"
-              Start="0,0"
-              End="-149.179476336027,64.8076919408946">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.2542570447894" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,25.2542570447894"
-                    Point2="0,29.2542570447894"
-                    Point3="-4,29.2542570447894" />
-                  <mssgle:LineSegment
-                    End="-145.179476336027,29.2542570447894" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-145.179476336027,29.2542570447894"
-                    Point2="-149.179476336027,29.2542570447894"
-                    Point3="-149.179476336027,33.2542570447894" />
-                  <mssgle:LineSegment
-                    End="-149.179476336027,64.8076919408946" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-153.123644418014,34.2542570447894,157.0678125,11.6630859375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Populate Airports Dimension.Paths[New Output]"
-          TopLeft="377.01282725273,158.730768955671">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="137.717935444453,73.384611945886"
-              Start="0,0"
-              End="137.717935444453,65.884611945886">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.6899575048241" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,25.6899575048241"
-                    Point2="0,29.6899575048241"
-                    Point3="4,29.6899575048241" />
-                  <mssgle:LineSegment
-                    End="133.717935444453,29.6899575048241" />
-                  <mssgle:CubicBezierSegment
-                    Point1="133.717935444453,29.6899575048241"
-                    Point2="137.717935444453,29.6899575048241"
-                    Point3="137.717935444453,33.6899575048241" />
-                  <mssgle:LineSegment
-                    End="137.717935444453,65.884611945886" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="41.7675810034765,34.6899575048241,54.1827734375,11.43359375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Populate Airports Dimension.Paths[Derived Column Output]"
-          TopLeft="515.769227766074,274.782047568224">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,43.1794876609092"
-              Start="0,0"
-              End="0,35.6794876609092">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,35.6794876609092" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Populate Airports Dimension\Slowly Changing Dimension">
-    <Properties>
-      <Property>
-        <Name>SCDMetadata</Name>
-        <Value
-          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
-&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
-  &lt;ConnectionID&gt;{816B102B-DB47-4CE3-9AA7-E30744BDFC10}&lt;/ConnectionID&gt;
-  &lt;TableName&gt;[dbo].[Dim_Airports]&lt;/TableName&gt;
-  &lt;InputToColumnsCollection&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[AirportCode]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;AirportCode&lt;/ColumnName&gt;
-      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
-      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[AirportName]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;AirportName&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[City]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;City&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[Country]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Country&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[Latitude]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Latitude&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[Longitude]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Longitude&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[SourceID]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;SourceID&lt;/ColumnName&gt;
-      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
-      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;Airports_NDS.Outputs[OLE DB Source Output].Columns[State]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;State&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-  &lt;/InputToColumnsCollection&gt;
-  &lt;GeneratedComponentsIdentificationStrings&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
-  &lt;/GeneratedComponentsIdentificationStrings&gt;
-  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
-  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
-  &lt;UseStartEndDate&gt;false&lt;/UseStartEndDate&gt;
-  &lt;CurrentIndicatorColumn /&gt;
-  &lt;InferredIndicatorColumn /&gt;
-  &lt;ValueCurrent /&gt;
-  &lt;ValueExpired /&gt;
-  &lt;StartDateColumn /&gt;
-  &lt;EndDateColumn /&gt;
-  &lt;DateVariable /&gt;
-  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
-&lt;/SCDWizardMetadata&gt;</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Populate Airports Dimension\Airports_NDS">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Populate Airports Dimension\Insert into Dim_Airports">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

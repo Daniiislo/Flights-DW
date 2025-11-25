@@ -38,6 +38,16 @@ SELECT * from Airports_Source
 truncate table Airports_Source
 
 -------------------------------------------------------
+use FLIGHT_FLIGHTS
+GO
+
+
+select count(*) from Flights_Source
+
+truncate table Flights_Source
+
+
+-------------------------------------------------------
 use FLIGHT_NDS
 GO
 
