@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="76"
-  DTS:VersionGUID="{CB007B32-A684-4D4F-8FD7-52F51FF137D9}">
+  DTS:VersionBuild="77"
+  DTS:VersionGUID="{9915F155-57EC-4021-917E-A932DA264EE7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\airlines.csv">
+          DTS:ConnectionString="E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airlines.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{3B907A19-B321-4F90-B646-E086D11F636D}"
+              DTS:DTSID="{FC392491-D10A-46EF-91D7-9B6B86B4E048}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE"
-              DTS:DTSID="{A9EA5EE1-C322-49F6-B4A5-7FF0718BFDCF}"
+              DTS:DTSID="{95533C5D-04F4-4AE3-8FFD-27AEF15BB23F}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -855,7 +855,7 @@ WHERE IATA_Code = ?</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="283,42"
+          Size="282.666666666667,42"
           Id="Package\Load data from CSV file to database source"
           TopLeft="554,112.666666666667" />
       </GraphLayout>
@@ -879,15 +879,15 @@ WHERE IATA_Code = ?</property>
           Id="Package\Load data from CSV file to database source\airlines csv"
           TopLeft="676,136" />
         <NodeLayout
-          Size="251,42"
+          Size="250.666666666667,42"
           Id="Package\Load data from CSV file to database source\Insert new record to Airlines_Source"
           TopLeft="786,517" />
         <NodeLayout
-          Size="223,42"
+          Size="222.666666666667,42"
           Id="Package\Load data from CSV file to database source\Add IATA_CODE_ASNI column"
           TopLeft="623,305" />
         <NodeLayout
-          Size="249,42"
+          Size="249.333333333334,42"
           Id="Package\Load data from CSV file to database source\Update airline in the Airlines_Source"
           TopLeft="463,515" />
         <EdgeLayout

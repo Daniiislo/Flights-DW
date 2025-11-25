@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Source2Stage"
   DTS:PackageType="5"
-  DTS:VersionBuild="18"
-  DTS:VersionGUID="{8F01606D-BAE3-4234-B42D-9EDB2642FCF1}">
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{A8231392-9100-4AD0-BA46-7E1F876A5896}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -49,7 +49,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_STAGE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Source2Stage-{AD93B490-63C9-434E-809E-2B6B87A7A2C1}localhost.FLIGHT_STAGE;Auto Translate=False;" />
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=FLIGHT_STAGE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Source2Stage-{AD93B490-63C9-434E-809E-2B6B87A7A2C1}localhost.FLIGHT_STAGE;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="CET_Airports">
       <DTS:VariableValue
-        DTS:DataType="7">11/15/2025 12:38:23 AM</DTS:VariableValue>
+        DTS:DataType="7">11/25/2025 4:10:44 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -686,7 +686,7 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{AD93B490-63C9-434E-809E-2B6B87A7A2C1}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE Airports_Stage" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="TRUNCATE TABLE Airports_Stage;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -737,7 +737,7 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="194.5,42.5"
+          Size="194.666666666667,42.6666666666667"
           Id="Package\Get LSET from Metadata"
           TopLeft="96.8749983515591,216.71665932099" />
         <NodeLayout
@@ -745,15 +745,15 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
           Id="Package\Import Airports_Source to Airports_Stage"
           TopLeft="60,300.499988532066" />
         <NodeLayout
-          Size="176,42.5"
+          Size="176,42.6666666666667"
           Id="Package\Set CET to Metadata"
           TopLeft="108.124997848645,60" />
         <NodeLayout
-          Size="181.5,42.5"
+          Size="181.333333333334,42.6666666666667"
           Id="Package\Set LSET to Metadata"
           TopLeft="101.874998128042,382.39998462677" />
         <NodeLayout
-          Size="219.5,42"
+          Size="219.333333333334,42"
           Id="Package\Truncate table Airports_Stage"
           TopLeft="85.6249988544731,139.299996218681" />
         <EdgeLayout
@@ -857,7 +857,7 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
           Id="Package\Import Airports_Source to Airports_Stage\Airports_Stage"
           TopLeft="227.849696080223,185.040863723168" />
         <NodeLayout
-          Size="153.5,42"
+          Size="153.333333333334,42"
           Id="Package\Import Airports_Source to Airports_Stage\Airports_Source"
           TopLeft="227.499989829958,72.1833311947188" />
         <EdgeLayout

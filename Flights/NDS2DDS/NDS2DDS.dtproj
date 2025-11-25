@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-7517V61</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA+wxaNx4ALU2wm/0UN5lZwwAAAAACAAAAAAAQZgAAAAEAACAAAABmflYvfFHjjdwgTKeSaR9hAnJzWd2OgcjNr3Fo7bhSKwAAAAAOgAAAAAIAACAAAABaDTcQ0plWYajzOCiUxOk/MQmS7Xo6ctGc5u5AWRD3u5AAAABurX/p83OOuxOdhB4uyNKdpKens7leZPeqh9y/LQasYb2c8ezhun/gyMlOKID6J52dMmc/79F8fD6ltR5SIsTT+Xvuc6xn/0WL81Fqg25B8gIgCvsMQ470ChYFeFF8dlfIr3pTkBVARlYThc7xISM7aY98C+wFsciAnsHVGO6pQrJnC9syNJPkw1XSwEWtQ89AAAAA+WkBYSy9eIx5aX3y+NU95pJf/e0+ca2Bh5S9H9Y7+iS+vgQdUQEkVzs30kMd7MHV+GNuRm3fQ+bLKg5ohSY7JQ==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA+181MbEGy0+VXu3IFxwR2gAAAAACAAAAAAAQZgAAAAEAACAAAAAUSUm/9/f8Kfk77lD0sSKx1hl3O4Ds+anDlSBrZnkJrwAAAAAOgAAAAAIAACAAAABwXwlzhUgDZYJ10vhM9vDsK2WcrncYSBwwQhmDJP6VDJAAAAB45+7sWr8jCtlEXdUrvDsQ+uAEAxdzVDhAX3KPTHkIy9yO5XEM1Ftdo6EsSFZsTAy94kBf/l1j1lIY/g52ze8fYDlhLRBiFBDxQ3OQJNmO5BhgA4CF/3aP8e0GW4TsfoY/zwtldTlvbyOb4OHjzsf3hAMuY2RNyJRitgQ326MtK354mM8rD3fNOJQxyGDSr7VAAAAA+GRJJIiFHuBNxIcB2ZUjq8Rqq2x3tZZAZLqpc5rmKG3jYovTpX1seXkMvN92ncaGm+KgUoEAoPnJlyxhkaNAFA==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -44,10 +44,10 @@
                 <SSIS:Property SSIS:Name="Name">Dim_Airlines</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">10</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">12</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{6EB8433A-B9D5-4CD2-9FF8-D794B5E78522}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{064669F8-C43D-4A6A-A9AA-C0A6607AAF97}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>

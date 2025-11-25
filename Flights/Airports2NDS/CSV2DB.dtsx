@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="66"
-  DTS:VersionGUID="{8ED0A6B5-4A69-4EE3-90D5-0AD1DB4CD99E}">
+  DTS:VersionBuild="74"
+  DTS:VersionGUID="{AC52916D-014B-4201-8893-887674852DE5}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\airports.csv">
+          DTS:ConnectionString="E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airports.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{DAF6A741-4343-40F8-87CD-ED808B47AA6A}"
+              DTS:DTSID="{8FBE3733-8F96-48D5-A257-61273CD4386E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRPORT"
-              DTS:DTSID="{40D5BD1E-44A1-424A-952D-0D0BC671A76E}"
+              DTS:DTSID="{E72ECE2C-2A7E-4578-9FB3-D92944B39158}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="CITY"
-              DTS:DTSID="{ED7605F3-E03F-4405-A021-C1C8E276A625}"
+              DTS:DTSID="{BFAD6E9E-3DA6-479D-9932-2EC3A8A887CB}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,16 +66,16 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="STATE"
-              DTS:DTSID="{3CE6795E-8D74-4021-8611-302A2304DA4D}"
+              DTS:DTSID="{882428AD-F599-4538-A73C-C93E0EADFC04}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
               DTS:ColumnDelimiter="_x002C_"
-              DTS:MaximumWidth="255"
+              DTS:MaximumWidth="50"
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="COUNTRY"
-              DTS:DTSID="{CE0917C1-1327-4CB8-A317-23FFC6865113}"
+              DTS:DTSID="{FE6F1B6A-15A7-4A9C-BCA6-DFA9769840EE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -83,7 +83,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LATITUDE"
-              DTS:DTSID="{E071CABF-320D-4E9A-AF73-385FDA4B9EE8}"
+              DTS:DTSID="{330DD963-CABF-4DC8-BF22-70F79A50ADFF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -91,7 +91,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LONGITUDE"
-              DTS:DTSID="{0F2B510C-5F6C-4B74-8F46-083549CDEE10}"
+              DTS:DTSID="{A911C682-945C-480A-8C30-C655C7AFEC41}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -254,7 +254,7 @@
                 <property
                   dataType="System.Boolean"
                   description="Specifies whether zero-length columns are treated as null."
-                  name="RetainNulls">false</property>
+                  name="RetainNulls">true</property>
                 <property
                   dataType="System.String"
                   description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
@@ -364,7 +364,7 @@
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].ExternalColumns[COUNTRY]"
-                      length="255"
+                      length="50"
                       lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[COUNTRY]"
                       name="COUNTRY"
                       truncationRowDisposition="FailComponent">
@@ -447,7 +447,7 @@
                     <externalMetadataColumn
                       refId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].ExternalColumns[COUNTRY]"
                       dataType="wstr"
-                      length="255"
+                      length="50"
                       name="COUNTRY" />
                     <externalMetadataColumn
                       refId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].ExternalColumns[LATITUDE]"
@@ -672,7 +672,7 @@
                     <inputColumn
                       refId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].Columns[COUNTRY]"
                       cachedDataType="wstr"
-                      cachedLength="255"
+                      cachedLength="50"
                       cachedName="COUNTRY"
                       externalMetadataColumnId="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
                       lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[COUNTRY]" />
@@ -996,7 +996,7 @@ WHERE IATA_Code = ?</property>
                     <inputColumn
                       refId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].Columns[COUNTRY]"
                       cachedDataType="wstr"
-                      cachedLength="255"
+                      cachedLength="50"
                       cachedName="COUNTRY"
                       externalMetadataColumnId="Package\Load data from airports CSV file to database source\Update Airports_Source.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
                       lineageId="Package\Load data from airports CSV file to database source\Airport CSV.Outputs[Flat File Source Output].Columns[COUNTRY]" />
@@ -1245,27 +1245,27 @@ WHERE IATA_Code = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="133,42"
+          Size="133.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Airport CSV"
           TopLeft="406.875,41.875" />
         <NodeLayout
-          Size="277,42"
+          Size="277.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Lookup IATA_Code in the Airports_Source"
           TopLeft="336.041666666667,326" />
         <NodeLayout
-          Size="225,42"
+          Size="225.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Insert into AIRPORTS_SOURCE"
           TopLeft="511.833333333333,450.666666666667" />
         <NodeLayout
-          Size="251,42"
+          Size="250.666666666667,42"
           Id="Package\Load data from airports CSV file to database source\Insert CreatedAt, UpdatedAt Column"
           TopLeft="351.875,145" />
         <NodeLayout
-          Size="217,42"
+          Size="217.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Update Airports_Source"
           TopLeft="188,447" />
         <NodeLayout
-          Size="289,42"
+          Size="289.333333333334,42"
           Id="Package\Load data from airports CSV file to database source\Add IATA_CODE_ASNI, STATE_ASNI column"
           TopLeft="339.375,233.166666666667" />
         <EdgeLayout

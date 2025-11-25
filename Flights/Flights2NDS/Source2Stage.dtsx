@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="34"
-  DTS:VersionGUID="{CA4C90A9-3812-4101-BED0-C4EA2FD0F333}">
+  DTS:VersionBuild="36"
+  DTS:VersionGUID="{F3475785-9EEC-4E8C-84A7-7D1A815977F6}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="CET_Flights">
       <DTS:VariableValue
-        DTS:DataType="7">11/12/2025 12:11:02 PM</DTS:VariableValue>
+        DTS:DataType="7">11/25/2025 4:00:26 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -2128,6 +2128,28 @@
           Id="Package\Import Flights_Source to Flights_Stage\Add created_at_notnull and modified_at_notnull columns"
           TopLeft="117.745534708124,99.3255987693298" />
         <EdgeLayout
+          Id="Package\Import Flights_Source to Flights_Stage.Paths[Data Conversion Output]"
+          TopLeft="305.520824741883,218.149991600514">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.1416725091131"
+              Start="0,0"
+              End="0,26.6416725091131">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.6416725091131" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package\Import Flights_Source to Flights_Stage.Paths[OLE DB Source Output]"
           TopLeft="300.914428907768,64.1500002789498">
           <EdgeLayout.Curve>
@@ -2172,30 +2194,8 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Import Flights_Source to Flights_Stage.Paths[Data Conversion Output]"
-          TopLeft="305.520824741883,218.149991600514">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,34.1416725091131"
-              Start="0,0"
-              End="0,26.6416725091131">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,26.6416725091131" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\Import Flights_Source to Flights_Stage.Paths[Between LSET and CET]"
-          TopLeft="305.841509621757,294.958330776293">
+          TopLeft="305.841509621757,294.958330776294">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"

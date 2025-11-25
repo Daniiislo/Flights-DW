@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-7517V61</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAnPCe5q7/XU6PixSiY4HAvwAAAAACAAAAAAAQZgAAAAEAACAAAAAPu2+MxkWJ/Uv1NtsUSbBI0nSymw6CpiyIuWXZqdFt4gAAAAAOgAAAAAIAACAAAABM5LQQBBUERhezlNRFhLJnyfsjpzhCdWPl8N93auEh1JAAAAAg+6hdceFQv59NkkJfszbFBEHv8a4s6MYtvGRSXC2PIb/VJi8Uhh36ntJUQuUXhGA6ecioXCN7aeRh28pC9cQ+jOJPu21/1BN0OHtkt0r1cO17yoptmFZ95rcXVOpyLgafXaMGMG2UUhk3E7e6KtvoOW4FCyQLdcjy+YTVQR0sTJAAbIUcl2FzKk1z+qtwL8hAAAAABOFnk6QEQcV1vHma4JbId9xmju84ePbz2NpXvlYsu5wztY/67qybrYY5HwzQ4vlv+8T5XHFRnl4zVFbzAi1tnQ==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA+181MbEGy0+VXu3IFxwR2gAAAAACAAAAAAAQZgAAAAEAACAAAAAmKKQ5aCPvdFL86/WE14nr+FPID44lS7KhwApE8rUv9QAAAAAOgAAAAAIAACAAAAC1lJMDSdMsxgQiO8Z+76P4BYFRZH5j/CZZdODXk+EYNpAAAAA3k6+D7CG1iSahRIZhpwH8AqP8c7GVcxYktQJUC91y28YlbHbvObnWHVqjEvp4gzn7p9GN3JukZFUS26KEGnWIlCfkdweEjJpxg8kD5I1jCKMyYbyZFRJYkJPNIarSiYsoJ0wxQSi4RqeQGX6r7ZkJkJlVkm4TPk1EfS1uFElSXJZqOnXneO4nLxRhG7ThOrhAAAAAQmOBP8OvvmhhZTzLofHS7AD3XsBX4tnkpkvCWzApPh2Z92vLBcngm8hUxapMOuQwLwN+if9pI27IjX2Fro5FHw==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -838,10 +838,10 @@
                 <SSIS:Property SSIS:Name="Name">Package</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">71</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">80</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{9D223EEA-ADF2-4F5F-AD69-2E1AFA07505E}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{E6C5BD0E-E3E3-4DE6-AADC-8F2FB6A0C5F5}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -919,7 +919,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\flights_batch_1.csv</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\flights_batch_1.csv</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1116,7 +1116,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\flights_batch_2.csv</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\flights_batch_2.csv</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1313,7 +1313,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\flights_batch_3.csv</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\flights_batch_3.csv</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
