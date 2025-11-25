@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="66"
-  DTS:VersionGUID="{8ED0A6B5-4A69-4EE3-90D5-0AD1DB4CD99E}">
+  DTS:VersionBuild="68"
+  DTS:VersionGUID="{34207844-3BB1-4C92-AB65-C2EC06A5523D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{DAF6A741-4343-40F8-87CD-ED808B47AA6A}"
+              DTS:DTSID="{6EFE8ED5-7305-4B3B-B5FD-C9DAC55DB06C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRPORT"
-              DTS:DTSID="{40D5BD1E-44A1-424A-952D-0D0BC671A76E}"
+              DTS:DTSID="{D461F9DF-0A19-404E-BC42-CE7535115F8D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="CITY"
-              DTS:DTSID="{ED7605F3-E03F-4405-A021-C1C8E276A625}"
+              DTS:DTSID="{C344DC12-D28D-4787-AD13-A767251E777E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="STATE"
-              DTS:DTSID="{3CE6795E-8D74-4021-8611-302A2304DA4D}"
+              DTS:DTSID="{2475EBC4-C876-40D7-907E-E77057B15416}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="COUNTRY"
-              DTS:DTSID="{CE0917C1-1327-4CB8-A317-23FFC6865113}"
+              DTS:DTSID="{B0EE83FE-85BB-437F-AA0F-B1760AD47A87}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -83,7 +83,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LATITUDE"
-              DTS:DTSID="{E071CABF-320D-4E9A-AF73-385FDA4B9EE8}"
+              DTS:DTSID="{64B9A95C-6038-48BD-9C93-A07B38AFD557}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -91,7 +91,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LONGITUDE"
-              DTS:DTSID="{0F2B510C-5F6C-4B74-8F46-083549CDEE10}"
+              DTS:DTSID="{9AB6FB95-B845-4F23-8E19-755C433259E8}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -1415,7 +1415,7 @@ WHERE IATA_Code = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:string">false</Value>
+          type="q2:boolean">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
