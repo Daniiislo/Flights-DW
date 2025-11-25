@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Source2Stage"
   DTS:PackageType="5"
-  DTS:VersionBuild="21"
-  DTS:VersionGUID="{A8231392-9100-4AD0-BA46-7E1F876A5896}">
+  DTS:VersionBuild="22"
+  DTS:VersionGUID="{1DD2F700-CA99-4F64-80F5-1AC69A79911A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="CET_Airports">
       <DTS:VariableValue
-        DTS:DataType="7">11/25/2025 4:10:44 PM</DTS:VariableValue>
+        DTS:DataType="7">11/25/2025 5:04:21 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""

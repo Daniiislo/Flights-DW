@@ -17,6 +17,7 @@ go
 
 select * from Airlines_Stage
 select * from Airports_Stage
+select * from Flights_Stage
 
 truncate table airlines_stage
 
@@ -54,6 +55,6 @@ go
 
 select * from Dim_Airlines
 select * from Dim_Airports
-
+select * from Fact_Flights
 select * from Dim_Date
 select * from Dim_TimeBuckets

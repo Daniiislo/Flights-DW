@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="58"
-  DTS:VersionGUID="{E98E030F-C5D8-4CFB-B259-361DC687C761}">
+  DTS:VersionBuild="59"
+  DTS:VersionGUID="{879319B7-1569-476A-8BC2-6B16EE35B651}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -1119,13 +1119,13 @@
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">[LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},3,2) &lt;= 59 &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},3,2) &lt;= 59 &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},3,2) &lt;= 59 &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},3,2) &lt;= 59 &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},3,2) &lt;= 59 &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},3,2) &lt;= 59</property>
+                      name="Expression">![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},3,2) &lt;= 59</property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the friendly version of the expression. This expression version uses column names."
                       expressionType="Notify"
-                      name="FriendlyExpression">LEN(SCHEDULED_DEPARTURE) == 4 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,3,2) &lt;= 59 &amp;&amp; LEN(DEPARTURE_TIME) == 4 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,3,2) &lt;= 59 &amp;&amp; LEN(WHEELS_OFF) == 4 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,3,2) &lt;= 59 &amp;&amp; LEN(WHEELS_ON) == 4 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,3,2) &lt;= 59 &amp;&amp; LEN(SCHEDULED_ARRIVAL) == 4 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,3,2) &lt;= 59 &amp;&amp; LEN(ARRIVAL_TIME) == 4 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,3,2) &lt;= 59</property>
+                      name="FriendlyExpression">!ISNULL(SCHEDULED_DEPARTURE) &amp;&amp; LEN(SCHEDULED_DEPARTURE) == 4 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,3,2) &lt;= 59 &amp;&amp; !ISNULL(DEPARTURE_TIME) &amp;&amp; LEN(DEPARTURE_TIME) == 4 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,3,2) &lt;= 59 &amp;&amp; !ISNULL(WHEELS_OFF) &amp;&amp; LEN(WHEELS_OFF) == 4 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,3,2) &lt;= 59 &amp;&amp; !ISNULL(WHEELS_ON) &amp;&amp; LEN(WHEELS_ON) == 4 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,3,2) &lt;= 59 &amp;&amp; !ISNULL(SCHEDULED_ARRIVAL) &amp;&amp; LEN(SCHEDULED_ARRIVAL) == 4 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,3,2) &lt;= 59 &amp;&amp; !ISNULL(ARRIVAL_TIME) &amp;&amp; LEN(ARRIVAL_TIME) == 4 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,3,2) &lt;= 59</property>
                     <property
                       dataType="System.Int32"
                       description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
@@ -4322,65 +4322,91 @@ WHERE FlightSK = ?</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="150.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage"
-          TopLeft="256.454537811605,27.1818173717369" />
-        <NodeLayout
-          Size="202.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason"
-          TopLeft="249.999988824129,721.028562714713" />
-        <NodeLayout
-          Size="294.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS"
-          TopLeft="189.732900328425,482.884477356738" />
+          Size="226.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS"
+          TopLeft="231.688755604984,900.246748416551" />
         <NodeLayout
           Size="181.333333333334,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Convert into type INT"
           TopLeft="255.133917166053,646.052381581125" />
         <NodeLayout
-          Size="188,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Add SourceID column"
-          TopLeft="237.954538362948,98.6237344345211" />
+          Size="202.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason"
+          TopLeft="249.999988824129,721.028562714713" />
         <NodeLayout
           Size="266.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS"
           TopLeft="202.809823015626,403.653710487229" />
         <NodeLayout
-          Size="432.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT"
-          TopLeft="119.999996423721,167.777772777611" />
-        <NodeLayout
           Size="430.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns"
           TopLeft="118.694440907074,249.268514737763" />
+        <NodeLayout
+          Size="192.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column"
+          TopLeft="62.5978515533767,989.207784726343" />
+        <NodeLayout
+          Size="200.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM"
+          TopLeft="249.999988824129,813.541659305493" />
+        <NodeLayout
+          Size="233.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS"
+          TopLeft="216.886745673024,323.159537352133" />
+        <NodeLayout
+          Size="150.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage"
+          TopLeft="256.454537811605,27.1818173717369" />
+        <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS"
+          TopLeft="57.7926568913879,1081.11254897272" />
         <NodeLayout
           Size="160,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add INT columns"
           TopLeft="260.714274059449,564.190471585592" />
         <NodeLayout
-          Size="233.333333333334,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS"
-          TopLeft="216.886745673024,323.159537352133" />
+          Size="188,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Add SourceID column"
+          TopLeft="237.954538362948,98.6237344345211" />
+        <NodeLayout
+          Size="294.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS"
+          TopLeft="189.732900328425,482.884477356738" />
+        <NodeLayout
+          Size="432.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT"
+          TopLeft="119.999996423721,167.777772777611" />
+        <NodeLayout
+          Size="193.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS"
+          TopLeft="453.078359396669,1076.7792176702" />
+        <NodeLayout
+          Size="248,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Add CreatedAt, UpdatedAt columns"
+          TopLeft="426.169269289533,991.069256785207" />
         <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output]"
-          TopLeft="333.790593290049,291.935181404429">
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format]"
+          TopLeft="347.67770554789,856.20832597216">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,31.2243559477039"
+              EndConnector="0,44.0384224443904"
               Start="0,0"
-              End="0,23.7243559477039">
+              End="0,36.5384224443904">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,23.7243559477039" />
+                    End="0,36.5384224443904" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-39.0545703125,13.3702854409452,78.109140625,9.7978515625"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -4408,6 +4434,30 @@ WHERE FlightSK = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CancellationReason]"
+          TopLeft="350.833322157463,763.69522938138">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49.8464299241139"
+              Start="0,0"
+              End="0,42.3464299241139">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.3464299241139" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.6201171875,16.2987032433069,111.240234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[OLE DB Source Output]"
           TopLeft="331.871204753943,69.8484840384036">
           <EdgeLayout.Curve>
@@ -4429,164 +4479,6 @@ WHERE FlightSK = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output2]"
-          TopLeft="338.890253860604,525.551144023405">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,38.6393275621874"
-              Start="0,0"
-              End="0,31.1393275621874">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.1393275621874" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,9.76497628109371,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output1]"
-          TopLeft="336.604695005359,446.320377153896">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,36.5641002028416"
-              Start="0,0"
-              End="0,29.0641002028416">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,29.0641002028416" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,8.7273626014208,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output]"
-          TopLeft="334.848284344325,365.8262040188">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,37.8275064684293"
-              Start="0,0"
-              End="0,30.3275064684293">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,30.3275064684293" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,9.35906573421465,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output1]"
-          TopLeft="343.257428946085,606.857138252259">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,39.1952433288664"
-              Start="0,0"
-              End="0,31.6952433288664">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.6952433288664" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output]"
-          TopLeft="334.143934060001,141.290401101188">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,26.4873716764228"
-              Start="0,0"
-              End="0,18.9873716764228">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,18.9873716764228" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output1]"
-          TopLeft="348.566952995091,688.719048247792">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,32.3095144669213"
-              Start="0,0"
-              End="0,24.8095144669213">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.8095144669213" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="214.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS"
-          TopLeft="57.7926568913879,1081.11254897272" />
-        <NodeLayout
-          Size="248,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Add CreatedAt, UpdatedAt columns"
-          TopLeft="426.169269289533,991.069256785207" />
-        <NodeLayout
-          Size="226.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS"
-          TopLeft="231.688755604984,900.246748416551" />
-        <NodeLayout
-          Size="192.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column"
-          TopLeft="62.5978515533767,989.207784726343" />
-        <NodeLayout
-          Size="193.333333333334,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS"
-          TopLeft="453.078359396669,1076.7792176702" />
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup No Match Output]"
           TopLeft="381.466533382761,942.913415083217">
@@ -4660,25 +4552,75 @@ WHERE FlightSK = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output2]"
-          TopLeft="549.957147676434,1033.73592345187">
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output2]"
+          TopLeft="338.890253860604,525.551144023405">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,43.0432942183243"
+              EndConnector="0,38.6393275621874"
               Start="0,0"
-              End="0,35.5432942183243">
+              End="0,31.1393275621874">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.5432942183243" />
+                    End="0,31.1393275621874" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,9.7649762810937,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output1]"
+          TopLeft="336.604695005359,446.320377153896">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.5641002028416"
+              Start="0,0"
+              End="0,29.0641002028416">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.0641002028416" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,8.7273626014208,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output]"
+          TopLeft="334.848284344325,365.8262040188">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.8275064684293"
+              Start="0,0"
+              End="0,30.3275064684293">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.3275064684293" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,9.35906573421465,96.3827734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -4703,84 +4645,119 @@ WHERE FlightSK = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="200.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM"
-          TopLeft="249.999988824129,813.541659305493" />
         <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CancellationReason]"
-          TopLeft="350.833322157463,763.69522938138">
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output2]"
+          TopLeft="549.957147676434,1033.73592345187">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,49.8464299241139"
+              EndConnector="0,43.0432942183243"
               Start="0,0"
-              End="0,42.3464299241139">
+              End="0,35.5432942183243">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,42.3464299241139" />
+                    End="0,35.5432942183243" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-55.6201171875,16.2987032433069,111.240234375,9.7490234375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format]"
-          TopLeft="347.67770554789,856.20832597216">
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output1]"
+          TopLeft="343.257428946085,606.857138252259">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,44.0384224443904"
+              EndConnector="0,39.1952433288664"
               Start="0,0"
-              End="0,36.5384224443904">
+              End="0,31.6952433288664">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,36.5384224443904" />
+                    End="0,31.6952433288664" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-39.0545703125,13.3702854409452,78.109140625,9.7978515625"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output]"
+          TopLeft="334.143934060001,141.290401101188">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26.4873716764228"
+              Start="0,0"
+              End="0,18.9873716764228">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.9873716764228" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output1]"
+          TopLeft="348.566952995091,688.719048247792">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.3095144669213"
+              Start="0,0"
+              End="0,24.8095144669213">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.8095144669213" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output]"
+          TopLeft="333.790593290049,291.935181404429">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.2243559477039"
+              Start="0,0"
+              End="0,23.7243559477039">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.7243559477039" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:string">false</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS">
     <Properties>
@@ -4811,6 +4788,29 @@ WHERE FlightSK = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

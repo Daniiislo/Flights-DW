@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Stage2NDS"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{DBAB9F3E-B87C-49F1-9AC2-BA3C04FE0B23}">
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{4C076690-1415-4F91-B0EA-33884C4D09C1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -483,15 +483,6 @@
                       lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[UpdatedAt]"
                       name="UpdatedAt"
                       truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[ID]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[ID]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[ID]"
-                      name="ID"
-                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -499,7 +490,7 @@
                       refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="50"
+                      length="10"
                       name="IATA_Code" />
                     <externalMetadataColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Airport]"
@@ -515,7 +506,7 @@
                       refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[State]"
                       codePage="1252"
                       dataType="str"
-                      length="255"
+                      length="10"
                       name="State" />
                     <externalMetadataColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[Country]"
@@ -542,10 +533,6 @@
                       refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[UpdatedAt]"
                       dataType="dbTimeStamp"
                       name="UpdatedAt" />
-                    <externalMetadataColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].ExternalColumns[ID]"
-                      dataType="i4"
-                      name="ID" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -554,15 +541,10 @@
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[ID]"
-                      dataType="i4"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[ID]"
-                      name="ID" />
-                    <outputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       codePage="1252"
                       dataType="str"
-                      length="50"
+                      length="10"
                       lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[IATA_Code]"
                       name="IATA_Code" />
                     <outputColumn
@@ -581,7 +563,7 @@
                       refId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[State]"
                       codePage="1252"
                       dataType="str"
-                      length="255"
+                      length="10"
                       lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Error Output].Columns[State]"
                       name="State" />
                     <outputColumn
@@ -1393,13 +1375,13 @@ WHERE AirportCode = ? and SourceID=?</property>
           Id="Package\Load Airports_Stage to Airports_NDS\Lookup IATA_Code in Airports_NDS"
           TopLeft="215.555555555556,190.555555555556" />
         <NodeLayout
-          Size="172,42"
-          Id="Package\Load Airports_Stage to Airports_NDS\Add Update column"
-          TopLeft="82.7777777777778,303.333333333333" />
-        <NodeLayout
           Size="194,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS"
           TopLeft="431.57538355544,408.47088526891" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\Load Airports_Stage to Airports_NDS\Add Update column"
+          TopLeft="82.7777777777778,303.333333333333" />
         <NodeLayout
           Size="178,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS"

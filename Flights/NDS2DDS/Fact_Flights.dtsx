@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="27"
-  DTS:VersionGUID="{00DF9BD4-F8C4-49FE-AA25-61473AE998BB}">
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{AFC06550-A811-444F-879C-D7CEF86D9E34}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="Flights_NDS_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/25/2025 1:34:14 PM</DTS:VariableValue>
+        DTS:DataType="7">11/25/2025 5:18:36 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -2445,11 +2445,11 @@ where [refTable].[HourOfDay] = ?</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="223,42"
+          Size="222.666666666667,42"
           Id="Package\Get LSET from Metadata"
           TopLeft="65.897435897436,147" />
         <NodeLayout
-          Size="177,43"
+          Size="177.333333333334,42.6666666666667"
           Id="Package\Populate Flights Fact"
           TopLeft="86.4839735487234,233.661538523527" />
         <NodeLayout
@@ -2457,7 +2457,7 @@ where [refTable].[HourOfDay] = ?</property>
           Id="Package\Set CET to Metadata"
           TopLeft="87.897435897436,60" />
         <NodeLayout
-          Size="181,43"
+          Size="181.333333333334,42.6666666666667"
           Id="Package\Set LSET to Metadata"
           TopLeft="83.124998966232,330.324359005352" />
         <EdgeLayout
@@ -2535,43 +2535,43 @@ where [refTable].[HourOfDay] = ?</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="271,43"
+          Size="270.666666666667,42.6666666666667"
           Id="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports"
           TopLeft="121.590903655372,228.090898214687" />
         <NodeLayout
-          Size="168,43"
+          Size="168,42.6666666666667"
           Id="Package\Populate Flights Fact\Add Status column"
           TopLeft="169.977670972834,529.23807168234" />
         <NodeLayout
-          Size="217,43"
+          Size="217.333333333334,42.6666666666667"
           Id="Package\Populate Flights Fact\Lookup DateKey in Dim_Date"
           TopLeft="145.454538952221,73.8636328415439" />
         <NodeLayout
-          Size="237,43"
+          Size="237.333333333334,42.6666666666667"
           Id="Package\Populate Flights Fact\Lookup AirlineKey in Dim_Airlines"
           TopLeft="135.795448474925,151.863629122214" />
         <NodeLayout
-          Size="281,43"
+          Size="281.333333333334,42.6666666666667"
           Id="Package\Populate Flights Fact\Check CK_FactFlight_Elapsed_Composition"
           TopLeft="114.508923452481,605.1547400537" />
         <NodeLayout
-          Size="136,43"
+          Size="136,42.6666666666667"
           Id="Package\Populate Flights Fact\Flights_NDS"
           TopLeft="179,5.5" />
         <NodeLayout
-          Size="288,43"
+          Size="288,42.6666666666667"
           Id="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets"
           TopLeft="114.508923452481,454.488075246698" />
         <NodeLayout
-          Size="295,43"
+          Size="294.666666666667,42.6666666666667"
           Id="Package\Populate Flights Fact\Lookup DestinationAirportKey in Dim_Airports"
           TopLeft="115.340903934769,304.909076369893" />
         <NodeLayout
-          Size="303,43"
+          Size="302.666666666667,42.6666666666667"
           Id="Package\Populate Flights Fact\Add Hour column to lookup in Dim_TimBuckets"
           TopLeft="106.517852381138,382.433320501645" />
         <NodeLayout
-          Size="188,43"
+          Size="188,42.6666666666667"
           Id="Package\Populate Flights Fact\Insert into Fact_Flights"
           TopLeft="157.477671531628,692.342231723952" />
         <EdgeLayout
