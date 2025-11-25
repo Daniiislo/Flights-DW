@@ -7,12 +7,12 @@
   DTS:CreatorName="DANIIISLO\dangt"
   DTS:DTSID="{8DD6C626-D0CE-46AC-A969-7005923F819B}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1008.3"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="72"
-  DTS:VersionGUID="{BC2ED37C-08DC-4FE4-B7B1-91EA5B2430B2}">
+  DTS:VersionBuild="76"
+  DTS:VersionGUID="{CB007B32-A684-4D4F-8FD7-52F51FF137D9}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airlines.csv">
+          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\airlines.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{4635A787-84E3-45A0-A685-D8B3DB8B7029}"
+              DTS:DTSID="{3B907A19-B321-4F90-B646-E086D11F636D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE"
-              DTS:DTSID="{C3B85507-9BF1-4DA1-A70D-89DEE3D9AB2B}"
+              DTS:DTSID="{A9EA5EE1-C322-49F6-B4A5-7FF0718BFDCF}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -130,13 +130,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_STR,10,1252)#{Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].Columns[IATA_CODE]}</property>
+                          name="Expression">(DT_STR,10,1252)[TRIM](#{Package\Load data from CSV file to database source\airlines csv.Outputs[Flat File Source Output].Columns[IATA_CODE]})</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">(DT_STR,10,1252)IATA_CODE</property>
+                          name="FriendlyExpression">(DT_STR,10,1252)TRIM(IATA_CODE)</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -406,7 +406,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -485,7 +485,7 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Load data from CSV file to database source\Insert new record to Airlines_Source.Inputs[OLE DB Destination Input].ExternalColumns[IATA_Code]"
-                      codePage="1258"
+                      codePage="1252"
                       dataType="str"
                       length="10"
                       name="IATA_Code" />
@@ -544,13 +544,13 @@
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from [dbo].[Airlines_Source]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Airlines_Source]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select * from [dbo].[Airlines_Source]) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Airlines_Source]) [refTable]
 where [refTable].[IATA_Code] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -691,7 +691,7 @@ where [refTable].[IATA_Code] = ?</property>
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">UPDATE Airlines_Source
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE Airlines_Source
 SET Airline = ?, UpdatedAt = ?
 WHERE IATA_Code = ?</property>
                 <property
@@ -855,7 +855,7 @@ WHERE IATA_Code = ?</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="282.666666666667,42"
+          Size="283,42"
           Id="Package\Load data from CSV file to database source"
           TopLeft="554,112.666666666667" />
       </GraphLayout>
@@ -879,15 +879,15 @@ WHERE IATA_Code = ?</property>
           Id="Package\Load data from CSV file to database source\airlines csv"
           TopLeft="676,136" />
         <NodeLayout
-          Size="250.666666666667,42"
+          Size="251,42"
           Id="Package\Load data from CSV file to database source\Insert new record to Airlines_Source"
           TopLeft="786,517" />
         <NodeLayout
-          Size="222.666666666667,42"
+          Size="223,42"
           Id="Package\Load data from CSV file to database source\Add IATA_CODE_ASNI column"
           TopLeft="623,305" />
         <NodeLayout
-          Size="249.333333333334,42"
+          Size="249,42"
           Id="Package\Load data from CSV file to database source\Update airline in the Airlines_Source"
           TopLeft="463,515" />
         <EdgeLayout

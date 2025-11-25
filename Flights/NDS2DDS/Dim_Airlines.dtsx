@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Dim_Airlines"
   DTS:PackageType="5"
-  DTS:VersionBuild="8"
-  DTS:VersionGUID="{5CB897B5-C474-420C-972F-CC8940C52980}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{064669F8-C43D-4A6A-A9AA-C0A6607AAF97}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="Airlines_NDS_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/17/2025 9:44:21 AM</DTS:VariableValue>
+        DTS:DataType="7">11/25/2025 2:11:29 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -365,11 +365,11 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               </outputs>
             </component>
             <component
-              refId="Package\Populate Airlines Dimension\Insert Destination"
+              refId="Package\Populate Airlines Dimension\Insert new airline"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="Insert Destination"
+              name="Insert new airline"
               usesDispositions="true"
               version="4">
               <properties>
@@ -422,7 +422,7 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\Populate Airlines Dimension\Insert Destination.Connections[OleDbConnection]"
+                  refId="Package\Populate Airlines Dimension\Insert new airline.Connections[OleDbConnection]"
                   connectionManagerID="Package.ConnectionManagers[LocalHost.FLIGHT_DDS]"
                   connectionManagerRefId="Package.ConnectionManagers[LocalHost.FLIGHT_DDS]"
                   description="The OLE DB runtime connection used to access the database."
@@ -430,77 +430,87 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input]"
+                  refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].Columns[AirlineCode]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].Columns[AirlineCode]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="2"
                       cachedName="AirlineCode"
-                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineCode]"
+                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[AirlineCode]"
                       lineageId="Package\Populate Airlines Dimension\Union All.Outputs[Union All Output 1].Columns[AirlineCode]" />
                     <inputColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].Columns[AirlineName]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].Columns[AirlineName]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="AirlineName"
-                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineName]"
+                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[AirlineName]"
                       lineageId="Package\Populate Airlines Dimension\Union All.Outputs[Union All Output 1].Columns[AirlineName]" />
                     <inputColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].Columns[SourceID]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].Columns[SourceID]"
                       cachedDataType="i4"
                       cachedName="SourceID"
-                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceID]"
+                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[SourceID]"
                       lineageId="Package\Populate Airlines Dimension\Union All.Outputs[Union All Output 1].Columns[SourceID]" />
                     <inputColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].Columns[Status]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].Columns[Status]"
                       cachedDataType="i4"
                       cachedName="Status"
-                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
                       lineageId="Package\Populate Airlines Dimension\Update status to 1 (new row).Outputs[Derived Column Output].Columns[Status]" />
                     <inputColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].Columns[CreatedAt]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].Columns[AirlineSK]"
+                      cachedDataType="i4"
+                      cachedName="AirlineSK"
+                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[AirlineSK_NDS]"
+                      lineageId="Package\Populate Airlines Dimension\Union All.Outputs[Union All Output 1].Columns[AirlineSK]" />
+                    <inputColumn
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].Columns[CreatedAt]"
                       cachedDataType="dbTimeStamp"
                       cachedName="CreatedAt"
-                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
+                      externalMetadataColumnId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
                       lineageId="Package\Populate Airlines Dimension\Add CreatedAt column.Outputs[Derived Column Output].Columns[CreatedAt]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineKey]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[AirlineKey]"
                       dataType="i4"
                       name="AirlineKey" />
                     <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineCode]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[AirlineCode]"
                       codePage="1252"
                       dataType="str"
                       length="2"
                       name="AirlineCode" />
                     <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineName]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[AirlineSK_NDS]"
+                      dataType="i4"
+                      name="AirlineSK_NDS" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[AirlineName]"
                       dataType="wstr"
                       length="255"
                       name="AirlineName" />
                     <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceID]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[SourceID]"
                       dataType="i4"
                       name="SourceID" />
                     <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
                       dataType="i4"
                       name="Status" />
                     <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
                       dataType="dbTimeStamp"
                       name="CreatedAt" />
                     <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedAt]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedAt]"
                       dataType="dbTimeStamp"
                       name="UpdatedAt" />
                   </externalMetadataColumns>
@@ -508,157 +518,22 @@ OR (UpdatedAt &gt;= ? AND UpdatedAt &lt; ?)</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Populate Airlines Dimension\Insert Destination.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\Populate Airlines Dimension\Insert new airline.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Populate Airlines Dimension\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Populate Airlines Dimension\Insert new airline.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Populate Airlines Dimension\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\Populate Airlines Dimension\Insert new airline.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Populate Airlines Dimension\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\Populate Airlines Dimension\OLE DB Command"
-              componentClassID="Microsoft.OLEDBCommand"
-              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
-              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
-              name="OLE DB Command"
-              usesDispositions="true"
-              version="2">
-              <properties>
-                <property
-                  dataType="System.Int32"
-                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
-                  name="CommandTimeout">0</property>
-                <property
-                  dataType="System.String"
-                  description="The SQL command to be executed."
-                  expressionType="Notify"
-                  name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[Dim_Airlines]
-SET [Status] = ?, [UpdatedAt] = GETDATE()
-WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the column code page to use when code page information is unavailable from the data source."
-                  name="DefaultCodePage">1252</property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\Populate Airlines Dimension\OLE DB Command.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[LocalHost.FLIGHT_DDS]"
-                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.FLIGHT_DDS]"
-                  description="The OLE DB runtime connection used to access the database."
-                  name="OleDbConnection" />
-              </connections>
-              <inputs>
-                <input
-                  refId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input]"
-                  errorOrTruncationOperation="Command Execution"
-                  errorRowDisposition="FailComponent"
-                  hasSideEffects="true"
-                  name="OLE DB Command Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input].Columns[AirlineCode]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="2"
-                      cachedName="AirlineCode"
-                      externalMetadataColumnId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
-                      lineageId="Package\Populate Airlines Dimension\Airlines_NDS.Outputs[OLE DB Source Output].Columns[AirlineCode]" />
-                    <inputColumn
-                      refId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input].Columns[SourceID]"
-                      cachedDataType="i4"
-                      cachedName="SourceID"
-                      externalMetadataColumnId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
-                      lineageId="Package\Populate Airlines Dimension\Airlines_NDS.Outputs[OLE DB Source Output].Columns[SourceID]" />
-                    <inputColumn
-                      refId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input].Columns[Status]"
-                      cachedDataType="i4"
-                      cachedName="Status"
-                      externalMetadataColumnId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
-                      lineageId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Output].Columns[Status]" />
-                  </inputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
-                      dataType="i4"
-                      name="Param_0">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
-                          name="DBParamInfoFlags">81</property>
-                      </properties>
-                    </externalMetadataColumn>
-                    <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
-                      codePage="1252"
-                      dataType="str"
-                      length="2"
-                      name="Param_1">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
-                          name="DBParamInfoFlags">65</property>
-                      </properties>
-                    </externalMetadataColumn>
-                    <externalMetadataColumn
-                      refId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
-                      dataType="i4"
-                      name="Param_2">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
-                          name="DBParamInfoFlags">81</property>
-                      </properties>
-                    </externalMetadataColumn>
-                  </externalMetadataColumns>
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\Populate Airlines Dimension\OLE DB Command.Outputs[OLE DB Command Output]"
-                  exclusionGroup="1"
-                  name="OLE DB Command Output"
-                  synchronousInputId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input]">
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\Populate Airlines Dimension\OLE DB Command.Outputs[OLE DB Command Error Output]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="OLE DB Command Error Output"
-                  synchronousInputId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\Populate Airlines Dimension\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\Populate Airlines Dimension\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\Populate Airlines Dimension\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\Populate Airlines Dimension\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Populate Airlines Dimension\Insert new airline.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -779,9 +654,8 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
                       name="AirlineCode" />
                     <externalMetadataColumn
                       refId="Package\Populate Airlines Dimension\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[AirlineName]"
-                      codePage="1252"
-                      dataType="str"
-                      length="200"
+                      dataType="wstr"
+                      length="255"
                       name="AirlineName" />
                     <externalMetadataColumn
                       refId="Package\Populate Airlines Dimension\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[SourceID]"
@@ -1020,15 +894,150 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
               </outputs>
             </component>
             <component
-              refId="Package\Populate Airlines Dimension\Update status to 0 (old)"
+              refId="Package\Populate Airlines Dimension\Update airline"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update airline"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[Dim_Airlines]
+SET [Status] = ?, [UpdatedAt] = GETDATE()
+WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Airlines Dimension\Update airline.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.FLIGHT_DDS]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.FLIGHT_DDS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input].Columns[AirlineCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="AirlineCode"
+                      externalMetadataColumnId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Populate Airlines Dimension\Airlines_NDS.Outputs[OLE DB Source Output].Columns[AirlineCode]" />
+                    <inputColumn
+                      refId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input].Columns[SourceID]"
+                      cachedDataType="i4"
+                      cachedName="SourceID"
+                      externalMetadataColumnId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Populate Airlines Dimension\Airlines_NDS.Outputs[OLE DB Source Output].Columns[SourceID]" />
+                    <inputColumn
+                      refId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input].Columns[Status]"
+                      cachedDataType="i4"
+                      cachedName="Status"
+                      externalMetadataColumnId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Output].Columns[Status]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="i4"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="i4"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Airlines Dimension\Update airline.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Airlines Dimension\Update airline.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Airlines Dimension\Update airline.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Airlines Dimension\Update airline.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Airlines Dimension\Update airline.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Airlines Dimension\Update airline.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Airlines Dimension\Update status to 0 (old row)"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Update status to 0 (old)"
+              name="Update status to 0 (old row)"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Populate Airlines Dimension\Update status to 0 (old).Inputs[Derived Column Input]"
+                  refId="Package\Populate Airlines Dimension\Update status to 0 (old row).Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <externalMetadataColumns />
@@ -1036,19 +1045,18 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Output]"
+                  refId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\Populate Airlines Dimension\Update status to 0 (old).Inputs[Derived Column Input]">
+                  synchronousInputId="Package\Populate Airlines Dimension\Update status to 0 (old row).Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Output].Columns[Status]"
+                      refId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Output].Columns[Status]"
                       dataType="i4"
-                      description="Status"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Output].Columns[Status]"
+                      lineageId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Output].Columns[Status]"
                       name="Status"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1069,23 +1077,23 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Error Output]"
+                  refId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\Populate Airlines Dimension\Update status to 0 (old).Inputs[Derived Column Input]">
+                  synchronousInputId="Package\Populate Airlines Dimension\Update status to 0 (old row).Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1119,7 +1127,6 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
                     <outputColumn
                       refId="Package\Populate Airlines Dimension\Update status to 1 (new row).Outputs[Derived Column Output].Columns[Status]"
                       dataType="i4"
-                      description="Status"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       lineageId="Package\Populate Airlines Dimension\Update status to 1 (new row).Outputs[Derived Column Output].Columns[Status]"
@@ -1171,9 +1178,9 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
           <paths>
             <path
               refId="Package\Populate Airlines Dimension.Paths[Derived Column Output]"
-              endId="Package\Populate Airlines Dimension\OLE DB Command.Inputs[OLE DB Command Input]"
+              endId="Package\Populate Airlines Dimension\Update airline.Inputs[OLE DB Command Input]"
               name="Derived Column Output"
-              startId="Package\Populate Airlines Dimension\Update status to 0 (old).Outputs[Derived Column Output]" />
+              startId="Package\Populate Airlines Dimension\Update status to 0 (old row).Outputs[Derived Column Output]" />
             <path
               refId="Package\Populate Airlines Dimension.Paths[Derived Column Output1]"
               endId="Package\Populate Airlines Dimension\Add CreatedAt column.Inputs[Derived Column Input]"
@@ -1181,12 +1188,12 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
               startId="Package\Populate Airlines Dimension\Update status to 1 (new row).Outputs[Derived Column Output]" />
             <path
               refId="Package\Populate Airlines Dimension.Paths[Derived Column Output2]"
-              endId="Package\Populate Airlines Dimension\Insert Destination.Inputs[OLE DB Destination Input]"
+              endId="Package\Populate Airlines Dimension\Insert new airline.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
               startId="Package\Populate Airlines Dimension\Add CreatedAt column.Outputs[Derived Column Output]" />
             <path
               refId="Package\Populate Airlines Dimension.Paths[Historical Attribute Inserts Output]"
-              endId="Package\Populate Airlines Dimension\Update status to 0 (old).Inputs[Derived Column Input]"
+              endId="Package\Populate Airlines Dimension\Update status to 0 (old row).Inputs[Derived Column Input]"
               name="Historical Attribute Inserts Output"
               startId="Package\Populate Airlines Dimension\Slowly Changing Dimension.Outputs[Historical Attribute Inserts Output]" />
             <path
@@ -1198,7 +1205,7 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
               refId="Package\Populate Airlines Dimension.Paths[OLE DB Command Output]"
               endId="Package\Populate Airlines Dimension\Union All.Inputs[Union All Input 2]"
               name="OLE DB Command Output"
-              startId="Package\Populate Airlines Dimension\OLE DB Command.Outputs[OLE DB Command Output]" />
+              startId="Package\Populate Airlines Dimension\Update airline.Outputs[OLE DB Command Output]" />
             <path
               refId="Package\Populate Airlines Dimension.Paths[OLE DB Source Output]"
               endId="Package\Populate Airlines Dimension\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
@@ -1384,14 +1391,14 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
         <NodeLayout
           Size="139,42"
           Id="Package\Populate Airlines Dimension\Airlines_NDS"
-          TopLeft="179,5.5" />
+          TopLeft="184,5.5" />
         <NodeLayout
           Size="209,42"
           Id="Package\Populate Airlines Dimension\Slowly Changing Dimension"
-          TopLeft="144,107.5" />
+          TopLeft="149,107.5" />
         <EdgeLayout
           Id="Package\Populate Airlines Dimension.Paths[OLE DB Source Output]"
-          TopLeft="248.5,47.5">
+          TopLeft="253.5,47.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1412,52 +1419,52 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="192,42"
-          Id="Package\Populate Airlines Dimension\Update status to 0 (old)"
-          TopLeft="13.5,208.5" />
+          Size="212,42"
+          Id="Package\Populate Airlines Dimension\Update status to 0 (old row)"
+          TopLeft="0.500000000000028,209.5" />
         <EdgeLayout
           Id="Package\Populate Airlines Dimension.Paths[Historical Attribute Inserts Output]"
-          TopLeft="215,149.5">
+          TopLeft="220,149.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-105.5,59"
+              EndConnector="-113.5,60"
               Start="0,0"
-              End="-105.5,51.5">
+              End="-113.5,52.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,19.8689458689459" />
+                    End="0,20.2735042735043" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,19.8689458689459"
-                    Point2="0,23.8689458689459"
-                    Point3="-4,23.8689458689459" />
+                    Point1="0,20.2735042735043"
+                    Point2="0,24.2735042735043"
+                    Point3="-4,24.2735042735043" />
                   <mssgle:LineSegment
-                    End="-101.5,23.8689458689459" />
+                    End="-109.5,24.2735042735043" />
                   <mssgle:CubicBezierSegment
-                    Point1="-101.5,23.8689458689459"
-                    Point2="-105.5,23.8689458689459"
-                    Point3="-105.5,27.8689458689459" />
+                    Point1="-109.5,24.2735042735043"
+                    Point2="-113.5,24.2735042735043"
+                    Point3="-113.5,28.2735042735043" />
                   <mssgle:LineSegment
-                    End="-105.5,51.5" />
+                    End="-113.5,52.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-127.80638671875,28.8689458689459,150.1127734375,11.609375"
+              BoundingBox="-131.80638671875,29.2735042735043,150.1127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="166,42"
-          Id="Package\Populate Airlines Dimension\OLE DB Command"
-          TopLeft="21.5,311.5" />
+          Size="144,42"
+          Id="Package\Populate Airlines Dimension\Update airline"
+          TopLeft="33.5,312.5" />
         <EdgeLayout
           Id="Package\Populate Airlines Dimension.Paths[Derived Column Output]"
-          TopLeft="107,250.5">
+          TopLeft="106,251.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1480,57 +1487,57 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
         <NodeLayout
           Size="121,42"
           Id="Package\Populate Airlines Dimension\Union All"
-          TopLeft="196,410.5" />
+          TopLeft="205,414.5" />
         <EdgeLayout
           Id="Package\Populate Airlines Dimension.Paths[New Output]"
-          TopLeft="278.666666666667,149.5">
+          TopLeft="285.666666666667,149.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,261"
+              EndConnector="0,265"
               Start="0,0"
-              End="0,253.5">
+              End="0,257.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,253.5" />
+                    End="0,257.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-27.09138671875,121.033203125,54.1827734375,11.43359375"
+              BoundingBox="-27.09138671875,123.033203125,54.1827734375,11.43359375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Populate Airlines Dimension.Paths[OLE DB Command Output]"
-          TopLeft="104.5,353.5">
+          TopLeft="105.5,354.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="133.166666666667,57"
+              EndConnector="141.166666666667,60"
               Start="0,0"
-              End="133.166666666667,49.5">
+              End="141.166666666667,52.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,29.7536704730832" />
+                    End="0,31.5301794453507" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,29.7536704730832"
-                    Point2="0,33.7536704730832"
-                    Point3="4,33.7536704730832" />
+                    Point1="0,31.5301794453507"
+                    Point2="0,35.5301794453507"
+                    Point3="4,35.5301794453507" />
                   <mssgle:LineSegment
-                    End="129.166666666667,33.7536704730832" />
+                    End="137.166666666667,35.5301794453507" />
                   <mssgle:CubicBezierSegment
-                    Point1="129.166666666667,33.7536704730832"
-                    Point2="133.166666666667,33.7536704730832"
-                    Point3="133.166666666667,37.7536704730832" />
+                    Point1="137.166666666667,35.5301794453507"
+                    Point2="141.166666666667,35.5301794453507"
+                    Point3="141.166666666667,39.5301794453507" />
                   <mssgle:LineSegment
-                    End="133.166666666667,49.5" />
+                    End="141.166666666667,52.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1542,21 +1549,21 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
         <NodeLayout
           Size="218,42"
           Id="Package\Populate Airlines Dimension\Update status to 1 (new row)"
-          TopLeft="154,505.5" />
+          TopLeft="160,514.5" />
         <EdgeLayout
           Id="Package\Populate Airlines Dimension.Paths[Union All Output 1]"
-          TopLeft="259.75,452.5">
+          TopLeft="267.25,456.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,53"
+              EndConnector="0,58"
               Start="0,0"
-              End="0,45.5">
+              End="0,50.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,45.5" />
+                    End="0,50.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1566,27 +1573,27 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="163,42"
-          Id="Package\Populate Airlines Dimension\Insert Destination"
-          TopLeft="175,691.5" />
+          Size="161,42"
+          Id="Package\Populate Airlines Dimension\Insert new airline"
+          TopLeft="190,665.5" />
         <NodeLayout
           Size="184,42"
           Id="Package\Populate Airlines Dimension\Add CreatedAt column"
-          TopLeft="170,596" />
+          TopLeft="178,589" />
         <EdgeLayout
           Id="Package\Populate Airlines Dimension.Paths[Derived Column Output1]"
-          TopLeft="262.5,547.5">
+          TopLeft="269.5,556.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,48.5"
+              EndConnector="0,32.5"
               Start="0,0"
-              End="0,41">
+              End="0,25">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,41" />
+                    End="0,25" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1597,18 +1604,18 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Populate Airlines Dimension.Paths[Derived Column Output2]"
-          TopLeft="259.25,638">
+          TopLeft="270.25,631">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,53.5"
+              EndConnector="0,34.5"
               Start="0,0"
-              End="0,46">
+              End="0,27">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,46" />
+                    End="0,27" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1681,7 +1688,7 @@ WHERE [AirlineCode] = ? AND [SourceID] = ? AND [Status] = '1'</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Populate Airlines Dimension\Insert Destination">
+    design-time-name="Package\Populate Airlines Dimension\Insert new airline">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

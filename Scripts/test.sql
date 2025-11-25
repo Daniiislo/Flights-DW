@@ -16,6 +16,7 @@ use FLIGHT_STAGE
 go
 
 select * from Airlines_Stage
+select * from Airports_Stage
 
 truncate table airlines_stage
 
@@ -28,10 +29,20 @@ SELECT * from Airlines_Source
 truncate table airlines_source
 
 -------------------------------------------------------
+use FLIGHT_AIRPORTS
+GO
+
+SELECT * from Airports_Source
+
+truncate table Airports_Source
+
+-------------------------------------------------------
 use FLIGHT_NDS
 GO
 
 SELECT * FROM Airlines_NDS
+SELECT * FROM Airports_NDS
+SELECT * FROM Flights_NDS
 
 update Airlines_NDS
 set UpdatedAt = GETDATE(), AirlineName = 'American Airlines Inc.' 
@@ -42,5 +53,7 @@ use FLIGHT_DDS
 go
 
 select * from Dim_Airlines
+select * from Dim_Airports
+
 select * from Dim_Date
 select * from Dim_TimeBuckets
