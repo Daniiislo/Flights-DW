@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">LAPTOP-83JB2GVQ</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA+181MbEGy0+VXu3IFxwR2gAAAAACAAAAAAAQZgAAAAEAACAAAACHzCoExlpDjlU39K2stu2B7iidapsKjTvA5cQ3uDJGZwAAAAAOgAAAAAIAACAAAACSaOugd2En06BVZ81JyUIK9M1hqoczzxgNi13mNGnfz5AAAAA/TyVVql4gcu3mpzVH+lCUNsvLqVEHHAI246Mx7xqy0tF5gQjDa3LMywVgmYGMIhqzvDfxs9z5disu2i3J/7R/m8cnefCXz0aJoUey0KzmbQXAZSNj2r3L1ky7ibCLv6RwFxxeLqU52cG1qSEtvthR2IhipXUGsNhyFwFEE51N0PlJNtl382bJ2lzr2MSMaC5AAAAAqlzWzTMwDIYA3FbCmPqHYkErUSZeZ+0G7jBpTAFt87nE8gCEka475KvofHqJMkJiw3R1MzCSwRO4V/LYXG/Hhg==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA+wxaNx4ALU2wm/0UN5lZwwAAAAACAAAAAAAQZgAAAAEAACAAAAA6Vlbn1m+y2CmkHz1+B/JswDABjNhGaFIiS933hYOZQQAAAAAOgAAAAAIAACAAAADZ8fk3N+je2m+bNAEqnGcQRsUqIjGeg2QKgrB4xlM+f5AAAAAdRkip+oV6A3upL9fLrLh90L5AUWFQKCnyD7jztYTpWiZNBjXLfN7hpnQ1WwT7/+4ta3k/3HtDJfULVpiPKFCwOMOHnedA4qA0+y0gSlIYYtwuDlhNpGtH7t51Fx6L+oxLpe7vAbYgKBOWnVIXWTOtSijro7KTQD5dTwBryHPJCzWoPn2EYUPgSKcQYY4eGAhAAAAAEE0jqxVMS2dZKxI2wTzrrBWlK1AwRjfjJYPLS0xwPefsQVC6jewNI8RwAUZQvoOwgLue73lqR6pPv57rjjLJzg==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -45,17 +45,17 @@
                 <SSIS:Property SSIS:Name="Name">Package</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">74</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">76</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{AC52916D-014B-4201-8893-887674852DE5}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{FF43C2B7-AEF7-4232-B142-89F9B69EA577}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
               </SSIS:Properties>
               <SSIS:Parameters>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.AlwaysCheckForRowDelimiters">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.AlwaysCheckForRowDelimiters">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -70,7 +70,7 @@
                     <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.CodePage">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.CodePage">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -85,7 +85,7 @@
                     <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.ColumnNamesInFirstDataRow">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.ColumnNamesInFirstDataRow">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -100,7 +100,7 @@
                     <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.ConnectByProxy">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.ConnectByProxy">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -115,7 +115,7 @@
                     <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.ConnectionString">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.ConnectionString">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -126,11 +126,11 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airports.csv</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">D:\2025-2026\BI-2526\Flights-ETL\data\airports.csv</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.DataRowsToSkip">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.DataRowsToSkip">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -145,7 +145,7 @@
                     <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.Format">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.Format">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -160,7 +160,7 @@
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.HeaderRowDelimiter">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.HeaderRowDelimiter">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -176,7 +176,7 @@
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.HeaderRowsToSkip">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.HeaderRowsToSkip">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -191,7 +191,7 @@
                     <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.LocaleID">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.LocaleID">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -206,7 +206,7 @@
                     <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.RowDelimiter">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.RowDelimiter">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -217,10 +217,12 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">
+                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.TextQualifier">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.TextQualifier">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -235,7 +237,7 @@
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.airport.csv.Unicode">
+                <SSIS:Parameter SSIS:Name="CM.airports.csv.Unicode">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -867,10 +869,10 @@
                 <SSIS:Property SSIS:Name="Name">Stage2NDS</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">16</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">19</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{DBAB9F3E-B87C-49F1-9AC2-BA3C04FE0B23}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{41B51BFC-DD41-42CF-93CC-7BEE89D8BF52}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
