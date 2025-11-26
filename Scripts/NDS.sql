@@ -101,9 +101,9 @@ CREATE TABLE dbo.Flights_NDS (
     ArrivalTime           VARCHAR(4) NULL,    -- HHMM
     ArrivalDelay          INT NULL,    -- minutes
 
-    -- Status & reason (raw)
-    Diverted              BIT NULL,
-    Cancelled             BIT NULL,
+    -- Single status set by ETL: 'OTP' | 'Delayed' | 'Cancelled' | 'Diverted'
+    Status VARCHAR(10) NOT NULL,
+
     CancellationReason    CHAR(1) NULL,   -- A/B/C
 
     -- Delay causes (raw minutes)
@@ -118,12 +118,6 @@ CREATE TABLE dbo.Flights_NDS (
     CreatedAt             DATETIME  NULL,
     UpdatedAt             DATETIME  NULL,
 
-    -- Data quality checks
-    CONSTRAINT CK_Flight_NDS_CancelReason CHECK (
-        (Cancelled = 1 AND CancellationReason IN ('A','B','C')) OR
-        (Cancelled = 0 AND CancellationReason IS NULL)
-    ),
-
     -- Foreign Keys
     CONSTRAINT FK_Flight_NDS_Airline FOREIGN KEY (AirlineSK) REFERENCES dbo.Airlines_NDS (AirlineSK),
     CONSTRAINT FK_Flight_NDS_OriginAirport FOREIGN KEY (OriginAirportSK) REFERENCES dbo.Airports_NDS (AirportSK),
@@ -132,6 +126,50 @@ CREATE TABLE dbo.Flights_NDS (
 
     -- Natural key uniqueness (single-column)
     CONSTRAINT UQ_Flight_NDS_FlightNK UNIQUE (FlightNK, SourceID)
+);
+
+-- 1) Restrict allowed Status values
+ALTER TABLE Flights_NDS
+ADD CONSTRAINT CK_Flights_NDS_Status_Enum
+CHECK (Status IN ('OTP','Delayed','Cancelled','Diverted'));
+
+-- 2) Cancellation reason only when Cancelled; otherwise must be NULL
+ALTER TABLE Flights_NDS
+ADD CONSTRAINT CK_Flights_NDS_CancelReason_OnlyWhenCancelled
+CHECK (
+    (Status = 'Cancelled' AND CancellationReason IN ('A','B','C')) OR
+    (Status <> 'Cancelled' AND CancellationReason IS NULL)
+);
+
+-- 3) ArrivalDelay must align with Status semantic (OTP <= 15, Delayed > 15)
+--    Cancelled/Diverted must not carry ArrivalDelay
+ALTER TABLE Flights_NDS
+ADD CONSTRAINT CK_Flights_NDS_ArrivalDelay_ByStatus
+CHECK (
+    (Status = 'OTP'      AND ArrivalDelay IS NOT NULL AND ArrivalDelay <= 15)
+ OR (Status = 'Delayed'  AND ArrivalDelay IS NOT NULL AND ArrivalDelay > 15)
+ OR (Status IN ('Cancelled','Diverted') AND ArrivalDelay IS NULL)
+);
+
+-- 4) ElapsedTime composition:
+--    For OTP/Delayed: require all three components present and ElapsedTime = TaxiOut + AirTime + TaxiIn
+--    For Cancelled/Diverted: force all to NULL (no actual gate-to-gate timing)
+ALTER TABLE Flights_NDS
+ADD CONSTRAINT CK_Flights_NDS_Elapsed_Composition
+CHECK (
+    (Status IN ('OTP','Delayed')
+        AND ElapsedTime IS NOT NULL
+        AND TaxiOut   IS NOT NULL
+        AND AirTime   IS NOT NULL
+        AND TaxiIn    IS NOT NULL
+        AND ElapsedTime = TaxiOut + AirTime + TaxiIn
+    )
+ OR (Status IN ('Cancelled','Diverted')
+        AND ElapsedTime IS NULL
+        AND TaxiOut   IS NULL
+        AND AirTime   IS NULL
+        AND TaxiIn    IS NULL
+    )
 );
 GO
 

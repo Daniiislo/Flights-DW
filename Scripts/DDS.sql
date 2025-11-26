@@ -232,49 +232,5 @@ CREATE TABLE Fact_Flights (
 );
 GO
 
--- 1) Restrict allowed Status values
-ALTER TABLE Fact_Flights
-ADD CONSTRAINT CK_FactFlight_Status_Enum
-CHECK (Status IN ('OTP','Delayed','Cancelled','Diverted'));
-
--- 2) Cancellation reason only when Cancelled; otherwise must be NULL
-ALTER TABLE Fact_Flights
-ADD CONSTRAINT CK_FactFlight_CancelReason_OnlyWhenCancelled
-CHECK (
-    (Status = 'Cancelled' AND CancellationReason IN ('A','B','C')) OR
-    (Status <> 'Cancelled' AND CancellationReason IS NULL)
-);
-
--- 3) ArrivalDelay must align with Status semantic (OTP <= 15, Delayed > 15)
---    Cancelled/Diverted must not carry ArrivalDelay
-ALTER TABLE Fact_Flights
-ADD CONSTRAINT CK_FactFlight_ArrivalDelay_ByStatus
-CHECK (
-    (Status = 'OTP'      AND ArrivalDelay IS NOT NULL AND ArrivalDelay <= 15)
- OR (Status = 'Delayed'  AND ArrivalDelay IS NOT NULL AND ArrivalDelay > 15)
- OR (Status IN ('Cancelled','Diverted') AND ArrivalDelay IS NULL)
-);
-
--- 4) ElapsedTime composition:
---    For OTP/Delayed: require all three components present and ElapsedTime = TaxiOut + AirTime + TaxiIn
---    For Cancelled/Diverted: force all to NULL (no actual gate-to-gate timing)
-ALTER TABLE Fact_Flights
-ADD CONSTRAINT CK_FactFlight_Elapsed_Composition
-CHECK (
-    (Status IN ('OTP','Delayed')
-        AND ElapsedTime IS NOT NULL
-        AND TaxiOut   IS NOT NULL
-        AND AirTime   IS NOT NULL
-        AND TaxiIn    IS NOT NULL
-        AND ElapsedTime = TaxiOut + AirTime + TaxiIn
-    )
- OR (Status IN ('Cancelled','Diverted')
-        AND ElapsedTime IS NULL
-        AND TaxiOut   IS NULL
-        AND AirTime   IS NULL
-        AND TaxiIn    IS NULL
-    )
-);
-
 USE MASTER;
 GO

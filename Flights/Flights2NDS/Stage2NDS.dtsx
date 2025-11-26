@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="59"
-  DTS:VersionGUID="{879319B7-1569-476A-8BC2-6B16EE35B651}">
+  DTS:VersionBuild="72"
+  DTS:VersionGUID="{6337177E-BC74-477E-AA7A-90BD99156D12}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -775,6 +775,98 @@
               </outputs>
             </component>
             <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add Status column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Inputs[Derived Column Input].Columns[ARRIVAL_DELAY_INT]"
+                      cachedDataType="i4"
+                      cachedName="ARRIVAL_DELAY_INT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ARRIVAL_DELAY_INT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Inputs[Derived Column Input].Columns[DIVERTED_BIT]"
+                      cachedDataType="bool"
+                      cachedName="DIVERTED_BIT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[DIVERTED_BIT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Inputs[Derived Column Input].Columns[CANCELLED_BIT]"
+                      cachedDataType="bool"
+                      cachedName="CANCELLED_BIT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[CANCELLED_BIT]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]"
+                      name="Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,10,1252)(#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[CANCELLED_BIT]} ==  TRUE  ? ([ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ARRIVAL_DELAY_INT]}) ? "Cancelled" : "Invalid") : #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[DIVERTED_BIT]} ==  TRUE  ? ([ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ARRIVAL_DELAY_INT]}) ? "Diverted" : "Invalid") : (![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ARRIVAL_DELAY_INT]}) &amp;&amp; #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ARRIVAL_DELAY_INT]} &lt;= 15) ? "OTP" : (![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ARRIVAL_DELAY_INT]}) &amp;&amp; #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ARRIVAL_DELAY_INT]} &gt; 15) ? "Delayed" : "Invalid")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,10,1252)(CANCELLED_BIT ==  TRUE  ? (ISNULL(ARRIVAL_DELAY_INT) ? "Cancelled" : "Invalid") : DIVERTED_BIT ==  TRUE  ? (ISNULL(ARRIVAL_DELAY_INT) ? "Diverted" : "Invalid") : (!ISNULL(ARRIVAL_DELAY_INT) &amp;&amp; ARRIVAL_DELAY_INT &lt;= 15) ? "OTP" : (!ISNULL(ARRIVAL_DELAY_INT) &amp;&amp; ARRIVAL_DELAY_INT &gt; 15) ? "Delayed" : "Invalid")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
@@ -936,6 +1028,208 @@
                       refId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check CK_FactFlight_Elapsed_Composition"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[TAXI_OUT_INT]"
+                      cachedDataType="i4"
+                      cachedName="TAXI_OUT_INT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[ELAPSED_TIME_INT]"
+                      cachedDataType="i4"
+                      cachedName="ELAPSED_TIME_INT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[AIR_TIME_INT]"
+                      cachedDataType="i4"
+                      cachedName="AIR_TIME_INT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[TAXI_IN_INT]"
+                      cachedDataType="i4"
+                      cachedName="TAXI_IN_INT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input].Columns[Status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Status"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Outputs[Valid CK_FactFlight_Elapsed_Composition]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid CK_FactFlight_Elapsed_Composition"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">(#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "OTP" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Delayed") ? (![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]}) &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]}) &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]}) &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]}) &amp;&amp; #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]} == #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]} + #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]} + #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]}) : (#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Cancelled" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Diverted") ? [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]}) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]}) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]}) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]}) :  FALSE </property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">(Status == "OTP" || Status == "Delayed") ? (!ISNULL(ELAPSED_TIME_INT) &amp;&amp; !ISNULL(TAXI_OUT_INT) &amp;&amp; !ISNULL(AIR_TIME_INT) &amp;&amp; !ISNULL(TAXI_IN_INT) &amp;&amp; ELAPSED_TIME_INT == TAXI_OUT_INT + AIR_TIME_INT + TAXI_IN_INT) : (Status == "Cancelled" || Status == "Diverted") ? ISNULL(ELAPSED_TIME_INT) &amp;&amp; ISNULL(TAXI_OUT_INT) &amp;&amp; ISNULL(AIR_TIME_INT) &amp;&amp; ISNULL(TAXI_IN_INT) :  FALSE </property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Outputs[Invalid CK_FactFlight_Elapsed_Composition]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid CK_FactFlight_Elapsed_Composition"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check CK_Flights_NDS_Status_Enum"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input].Columns[Status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Status"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Valid status]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid status"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "OTP" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Delayed" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Cancelled" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Diverted"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">Status == "OTP" || Status == "Delayed" || Status == "Cancelled" || Status == "Diverted"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Invalid status]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid status"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -2568,18 +2862,6 @@
                       externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[ArrivalDelay]"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ARRIVAL_DELAY_INT]" />
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[DIVERTED_BIT]"
-                      cachedDataType="bool"
-                      cachedName="DIVERTED_BIT"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[Diverted]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[DIVERTED_BIT]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[CANCELLED_BIT]"
-                      cachedDataType="bool"
-                      cachedName="CANCELLED_BIT"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[Cancelled]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[CANCELLED_BIT]" />
-                    <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[AIR_SYSTEM_DELAY_INT]"
                       cachedDataType="i4"
                       cachedName="AIR_SYSTEM_DELAY_INT"
@@ -2617,6 +2899,14 @@
                       cachedName="CANCELLATION_REASON"
                       externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[CancellationReason]"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].Columns[Status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Status"
+                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -2735,14 +3025,6 @@
                       dataType="i4"
                       name="ArrivalDelay" />
                     <externalMetadataColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[Diverted]"
-                      dataType="bool"
-                      name="Diverted" />
-                    <externalMetadataColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[Cancelled]"
-                      dataType="bool"
-                      name="Cancelled" />
-                    <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[CancellationReason]"
                       codePage="1252"
                       dataType="str"
@@ -2780,6 +3062,12 @@
                       refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedAt]"
                       dataType="dbTimeStamp"
                       name="UpdatedAt" />
+                    <externalMetadataColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Status" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -3525,7 +3813,7 @@ where [refTable].[SourceID] = ? and [refTable].[AirportCode] = ?</property>
                   expressionType="Notify"
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE Flights_NDS
-SET AirlineSK = ?, OriginAirportSK = ?, DestinationAirportSK = ?, [Year] = ?, [Month] = ?, [Day] = ?, [DayOfWeek] = ?, FlightNumber = ?, TailNumber = ?, ScheduledDeparture = ?, DepartureTime = ?, DepartureDelay = ?, TaxiOut = ?, WheelsOff = ?, ScheduledTime = ?, ElapsedTime = ?, AirTime = ?, Distance = ?, WheelsOn = ?, TaxiIn = ?, ScheduledArrival = ?, ArrivalTime = ?, ArrivalDelay = ?, Diverted = ?, Cancelled = ?, CancellationReason = ?, AirSystemDelay = ?, SecurityDelay = ?, AirlineDelay = ?, LateAircraftDelay = ?, WeatherDelay = ?, UpdatedAt = ?
+SET AirlineSK = ?, OriginAirportSK = ?, DestinationAirportSK = ?, [Year] = ?, [Month] = ?, [Day] = ?, [DayOfWeek] = ?, FlightNumber = ?, TailNumber = ?, ScheduledDeparture = ?, DepartureTime = ?, DepartureDelay = ?, TaxiOut = ?, WheelsOff = ?, ScheduledTime = ?, ElapsedTime = ?, AirTime = ?, Distance = ?, WheelsOn = ?, TaxiIn = ?, ScheduledArrival = ?, ArrivalTime = ?, ArrivalDelay = ?, CancellationReason = ?, AirSystemDelay = ?, SecurityDelay = ?, AirlineDelay = ?, LateAircraftDelay = ?, WeatherDelay = ?, UpdatedAt = ?
 WHERE FlightSK = ?</property>
                 <property
                   dataType="System.Int32"
@@ -3665,36 +3953,6 @@ WHERE FlightSK = ?</property>
                       externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_17]"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[DISTANCE_INT]" />
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[UpdatedAt]"
-                      cachedDataType="dbTimeStamp"
-                      cachedName="UpdatedAt"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_31]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column.Outputs[Derived Column Output].Columns[UpdatedAt]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[FlightSK]"
-                      cachedDataType="i8"
-                      cachedName="FlightSK"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_32]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS.Outputs[Lookup Match Output].Columns[FlightSK]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[WEATHER_DELAY_INT]"
-                      cachedDataType="i4"
-                      cachedName="WEATHER_DELAY_INT"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_30]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[WEATHER_DELAY_INT]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[LATE_AIRCRAFT_DELAY_INT]"
-                      cachedDataType="i4"
-                      cachedName="LATE_AIRCRAFT_DELAY_INT"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_29]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[LATE_AIRCRAFT_DELAY_INT]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[AIRLINE_DELAY_INT]"
-                      cachedDataType="i4"
-                      cachedName="AIRLINE_DELAY_INT"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_28]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIRLINE_DELAY_INT]" />
-                    <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[WHEELS_ON]"
                       cachedCodepage="1252"
                       cachedDataType="str"
@@ -3731,36 +3989,54 @@ WHERE FlightSK = ?</property>
                       externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_22]"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ARRIVAL_DELAY_INT]" />
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[DIVERTED_BIT]"
-                      cachedDataType="bool"
-                      cachedName="DIVERTED_BIT"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_23]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[DIVERTED_BIT]" />
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[FlightSK]"
+                      cachedDataType="i8"
+                      cachedName="FlightSK"
+                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_30]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS.Outputs[Lookup Match Output].Columns[FlightSK]" />
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[CANCELLED_BIT]"
-                      cachedDataType="bool"
-                      cachedName="CANCELLED_BIT"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_24]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[CANCELLED_BIT]" />
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[UpdatedAt]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="UpdatedAt"
+                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_29]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column.Outputs[Derived Column Output].Columns[UpdatedAt]" />
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[AIR_SYSTEM_DELAY_INT]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[WEATHER_DELAY_INT]"
                       cachedDataType="i4"
-                      cachedName="AIR_SYSTEM_DELAY_INT"
+                      cachedName="WEATHER_DELAY_INT"
+                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_28]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[WEATHER_DELAY_INT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[LATE_AIRCRAFT_DELAY_INT]"
+                      cachedDataType="i4"
+                      cachedName="LATE_AIRCRAFT_DELAY_INT"
+                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_27]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[LATE_AIRCRAFT_DELAY_INT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[AIRLINE_DELAY_INT]"
+                      cachedDataType="i4"
+                      cachedName="AIRLINE_DELAY_INT"
                       externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_26]"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_SYSTEM_DELAY_INT]" />
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIRLINE_DELAY_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[SECURITY_DELAY_INT]"
                       cachedDataType="i4"
                       cachedName="SECURITY_DELAY_INT"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_27]"
+                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_25]"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[SECURITY_DELAY_INT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[AIR_SYSTEM_DELAY_INT]"
+                      cachedDataType="i4"
+                      cachedName="AIR_SYSTEM_DELAY_INT"
+                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_24]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_SYSTEM_DELAY_INT]" />
                     <inputColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].Columns[CANCELLATION_REASON]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="1"
                       cachedName="CANCELLATION_REASON"
-                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_25]"
+                      externalMetadataColumnId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_23]"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]" />
                   </inputColumns>
                   <externalMetadataColumns
@@ -4034,7 +4310,9 @@ WHERE FlightSK = ?</property>
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_23]"
-                      dataType="bool"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
                       name="Param_23">
                       <properties>
                         <property
@@ -4045,7 +4323,7 @@ WHERE FlightSK = ?</property>
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_24]"
-                      dataType="bool"
+                      dataType="i4"
                       name="Param_24">
                       <properties>
                         <property
@@ -4056,9 +4334,7 @@ WHERE FlightSK = ?</property>
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_25]"
-                      codePage="1252"
-                      dataType="str"
-                      length="1"
+                      dataType="i4"
                       name="Param_25">
                       <properties>
                         <property
@@ -4102,7 +4378,7 @@ WHERE FlightSK = ?</property>
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_29]"
-                      dataType="i4"
+                      dataType="dbTimeStamp"
                       name="Param_29">
                       <properties>
                         <property
@@ -4113,30 +4389,8 @@ WHERE FlightSK = ?</property>
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_30]"
-                      dataType="i4"
-                      name="Param_30">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
-                          name="DBParamInfoFlags">81</property>
-                      </properties>
-                    </externalMetadataColumn>
-                    <externalMetadataColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_31]"
-                      dataType="dbTimeStamp"
-                      name="Param_31">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
-                          name="DBParamInfoFlags">65</property>
-                      </properties>
-                    </externalMetadataColumn>
-                    <externalMetadataColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS.Inputs[OLE DB Command Input].ExternalColumns[Param_32]"
                       dataType="i8"
-                      name="Param_32">
+                      name="Param_30">
                       <properties>
                         <property
                           dataType="System.Int32"
@@ -4188,7 +4442,7 @@ WHERE FlightSK = ?</property>
               startId="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns.Outputs[Data Conversion Output]" />
             <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output1]"
-              endId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Inputs[Conditional Split Input]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Inputs[Derived Column Input]"
               name="Data Conversion Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Convert into type INT.Outputs[Data Conversion Output]" />
             <path
@@ -4212,25 +4466,30 @@ WHERE FlightSK = ?</property>
               name="Derived Column Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output]"
-              endId="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS.Inputs[Lookup Input]"
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output4]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]"
+              name="Derived Column Output"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output3]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column.Inputs[Derived Column Input]"
               name="Lookup Match Output"
-              startId="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS.Outputs[Lookup Match Output]" />
+              startId="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output1]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS.Outputs[Lookup Match Output]" />
             <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS.Outputs[Lookup Match Output]" />
+            <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output2]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output3]"
-              endId="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column.Inputs[Derived Column Input]"
-              name="Lookup Match Output"
-              startId="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup No Match Output]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Add CreatedAt, UpdatedAt columns.Inputs[Derived Column Input]"
@@ -4247,10 +4506,20 @@ WHERE FlightSK = ?</property>
               name="Valid CancellationReason"
               startId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Outputs[Valid CancellationReason]" />
             <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CK_FactFlight_Elapsed_Composition]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Inputs[Conditional Split Input]"
+              name="Valid CK_FactFlight_Elapsed_Composition"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Outputs[Valid CK_FactFlight_Elapsed_Composition]" />
+            <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns.Inputs[Data Conversion Input]"
               name="Valid length"
               startId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Outputs[Valid length]" />
+            <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid status]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]"
+              name="Valid status"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Valid status]" />
             <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS.Inputs[Lookup Input]"
@@ -4320,98 +4589,98 @@ WHERE FlightSK = ?</property>
     design-time-name="Package\Load Filghts_Stage to Flights_NDS">
     <LayoutInfo>
       <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="226.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS"
-          TopLeft="231.688755604984,900.246748416551" />
+          TopLeft="604.010167532348,254.889636332434" />
         <NodeLayout
           Size="181.333333333334,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Convert into type INT"
-          TopLeft="255.133917166053,646.052381581125" />
+          TopLeft="154.241064533458,635.838096353894" />
         <NodeLayout
           Size="202.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason"
-          TopLeft="249.999988824129,721.028562714713" />
+          TopLeft="617.857115236777,407.171434823444" />
         <NodeLayout
           Size="266.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS"
-          TopLeft="202.809823015626,403.653710487229" />
+          TopLeft="104.893160726175,401.487043923877" />
         <NodeLayout
           Size="430.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns"
-          TopLeft="118.694440907074,249.268514737763" />
+          TopLeft="20.7777786176233,247.101848174411" />
         <NodeLayout
           Size="192.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column"
-          TopLeft="62.5978515533767,989.207784726343" />
+          TopLeft="506.526412205216,163.445918840289" />
         <NodeLayout
           Size="200.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM"
-          TopLeft="249.999988824129,813.541659305493" />
+          TopLeft="624.10711495738,332.541682241359" />
         <NodeLayout
           Size="233.333333333334,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS"
-          TopLeft="216.886745673024,323.159537352133" />
+          TopLeft="118.970083383573,320.992870788781" />
         <NodeLayout
           Size="150.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage"
-          TopLeft="256.454537811605,27.1818173717369" />
+          TopLeft="158.537875522154,25.0151508083849" />
         <NodeLayout
           Size="214.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS"
-          TopLeft="57.7926568913879,1081.11254897272" />
+          TopLeft="497.25693202851,69.6364062279267" />
         <NodeLayout
           Size="160,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add INT columns"
-          TopLeft="260.714274059449,564.190471585592" />
+          TopLeft="166.9642782504,557.690471895536" />
         <NodeLayout
           Size="188,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add SourceID column"
-          TopLeft="237.954538362948,98.6237344345211" />
+          TopLeft="140.037876073497,96.4570678711691" />
         <NodeLayout
           Size="294.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS"
-          TopLeft="189.732900328425,482.884477356738" />
+          TopLeft="91.8162380389744,480.717810793386" />
         <NodeLayout
           Size="432.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT"
-          TopLeft="119.999996423721,167.777772777611" />
+          TopLeft="22.0833341342704,165.611106214259" />
         <NodeLayout
           Size="193.333333333334,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS"
-          TopLeft="453.078359396669,1076.7792176702" />
+          TopLeft="757.721211989351,70.8745032311688" />
         <NodeLayout
           Size="248,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add CreatedAt, UpdatedAt columns"
-          TopLeft="426.169269289533,991.069256785207" />
+          TopLeft="729.919264779271,162.521676746272" />
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format]"
-          TopLeft="347.67770554789,856.20832597216">
+          TopLeft="720.891974578197,332.541682241359">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,44.0384224443904"
+              EndConnector="0,-34.985379242259"
               Start="0,0"
-              End="0,36.5384224443904">
+              End="0,-27.485379242259">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,36.5384224443904" />
+                    End="0,-27.485379242259" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-39.0545703125,13.3702854409452,78.109140625,9.7978515625"
+              BoundingBox="-39.0545703125,-18.6416154023795,78.109140625,9.7978515625"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length]"
-          TopLeft="335.180551998731,210.444439444277">
+          TopLeft="237.26388970928,208.277772880925">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4435,31 +4704,31 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CancellationReason]"
-          TopLeft="350.833322157463,763.69522938138">
+          TopLeft="721.815448430411,407.171434823444">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,49.8464299241139"
+              EndConnector="0,-31.9630859154183"
               Start="0,0"
-              End="0,42.3464299241139">
+              End="0,-24.4630859154183">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,42.3464299241139" />
+                    End="0,-24.4630859154183" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.6201171875,16.2987032433069,111.240234375,9.7490234375"
+              BoundingBox="-55.6201171875,-17.1060546764591,111.240234375,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[OLE DB Source Output]"
-          TopLeft="331.871204753943,69.8484840384036">
+          TopLeft="233.954542464492,67.6818174750516">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4481,103 +4750,103 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup No Match Output]"
-          TopLeft="381.466533382761,942.913415083217">
+          TopLeft="753.787945310126,254.889636332434">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="168.70273590677,48.1558417019905"
+              EndConnector="100.131319469145,-49.7012929194948"
               Start="0,0"
-              End="168.70273590677,40.6558417019905">
+              End="100.131319469145,-42.2012929194948">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,15.4648612487017" />
+                    End="0,-16.0895412968986" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,15.4648612487017"
-                    Point2="0,19.4648612487017"
-                    Point3="4,19.4648612487017" />
+                    Point1="0,-16.0895412968986"
+                    Point2="0,-20.0895412968986"
+                    Point3="4,-20.0895412968986" />
                   <mssgle:LineSegment
-                    End="164.70273590677,19.4648612487017" />
+                    End="96.1313194691451,-20.0895412968986" />
                   <mssgle:CubicBezierSegment
-                    Point1="164.70273590677,19.4648612487017"
-                    Point2="168.70273590677,19.4648612487017"
-                    Point3="168.70273590677,23.4648612487017" />
+                    Point1="96.1313194691451,-20.0895412968986"
+                    Point2="100.131319469145,-20.0895412968986"
+                    Point3="100.131319469145,-24.0895412968986" />
                   <mssgle:LineSegment
-                    End="168.70273590677,40.6558417019905" />
+                    End="100.131319469145,-42.2012929194948" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="28.544981234635,24.4648612487017,111.6127734375,11.609375"
+              BoundingBox="-5.74072698417746,-15.0895412968986,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output3]"
-          TopLeft="345.022088938317,942.913415083217">
+          TopLeft="680.899056421237,254.889636332434">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-186.090904051608,46.2943696431266"
+              EndConnector="-78.0393108826883,-48.7770508254778"
               Start="0,0"
-              End="-186.090904051608,38.7943696431266">
+              End="-78.0393108826883,-41.2770508254778">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,19.1471848215633" />
+                    End="0,-15.715957459831" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,19.1471848215633"
-                    Point2="0,23.1471848215633"
-                    Point3="-4,23.1471848215633" />
+                    Point1="0,-15.715957459831"
+                    Point2="0,-19.715957459831"
+                    Point3="-4,-19.715957459831" />
                   <mssgle:LineSegment
-                    End="-182.090904051608,23.1471848215633" />
+                    End="-74.0393108826883,-19.715957459831" />
                   <mssgle:CubicBezierSegment
-                    Point1="-182.090904051608,23.1471848215633"
-                    Point2="-186.090904051608,23.1471848215633"
-                    Point3="-186.090904051608,27.1471848215633" />
+                    Point1="-74.0393108826883,-19.715957459831"
+                    Point2="-78.0393108826883,-19.715957459831"
+                    Point3="-78.0393108826883,-23.715957459831" />
                   <mssgle:LineSegment
-                    End="-186.090904051608,38.7943696431266" />
+                    End="-78.0393108826883,-41.2770508254778" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-141.236838744554,28.1471848215633,96.3827734375,11.609375"
+              BoundingBox="-87.2110421600941,-14.715957459831,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output2]"
-          TopLeft="338.890253860604,525.551144023405">
+          TopLeft="243.056924811354,523.384477460053">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,38.6393275621874"
+              EndConnector="0,34.3059944354835"
               Start="0,0"
-              End="0,31.1393275621874">
+              End="0,26.8059944354835">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.1393275621874" />
+                    End="0,26.8059944354835" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,9.7649762810937,96.3827734375,11.609375"
+              BoundingBox="-48.19138671875,7.59830971774176,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output1]"
-          TopLeft="336.604695005359,446.320377153896">
+          TopLeft="238.688032715908,444.153710590544">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4595,13 +4864,13 @@ WHERE FlightSK = ?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,8.7273626014208,96.3827734375,11.609375"
+              BoundingBox="-48.19138671875,8.72736260142079,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output]"
-          TopLeft="334.848284344325,365.8262040188">
+          TopLeft="236.931622054874,363.659537455448">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4625,18 +4894,18 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output3]"
-          TopLeft="162.028587555716,1031.87445139301">
+          TopLeft="603.725005450196,163.445918840289">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,49.2380975797064"
+              EndConnector="0,-51.1428459456957"
               Start="0,0"
-              End="0,41.7380975797064">
+              End="0,-43.6428459456957">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,41.7380975797064" />
+                    End="0,-43.6428459456957" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4647,18 +4916,18 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output2]"
-          TopLeft="549.957147676434,1033.73592345187">
+          TopLeft="854.153571717644,162.521676746272">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,43.0432942183243"
+              EndConnector="0,-48.9805068484366"
               Start="0,0"
-              End="0,35.5432942183243">
+              End="0,-41.4805068484366">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.5432942183243" />
+                    End="0,-41.4805068484366" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4669,18 +4938,18 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output1]"
-          TopLeft="343.257428946085,606.857138252259">
+          TopLeft="245.936004725262,600.357138562203">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,39.1952433288664"
+              EndConnector="0,35.4809577916916"
               Start="0,0"
-              End="0,31.6952433288664">
+              End="0,27.9809577916916">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.6952433288664" />
+                    End="0,27.9809577916916" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4691,7 +4960,7 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output]"
-          TopLeft="334.143934060001,141.290401101188">
+          TopLeft="236.22727177055,139.123734537836">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4712,30 +4981,8 @@ WHERE FlightSK = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output1]"
-          TopLeft="348.566952995091,688.719048247792">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,32.3095144669213"
-              Start="0,0"
-              End="0,24.8095144669213">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.8095144669213" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output]"
-          TopLeft="333.790593290049,291.935181404429">
+          TopLeft="235.873931000598,289.768514841077">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4753,6 +5000,110 @@ WHERE FlightSK = ?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Add Status column"
+          TopLeft="636.922095287998,636.231622700872" />
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output1]"
+          TopLeft="335.574397866791,657.368192860717">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="301.347697421206,0"
+              Start="0,0"
+              End="293.847697421206,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="293.847697421206,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="281.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition"
+          TopLeft="573.452356125982,487.809502910433" />
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CK_FactFlight_Elapsed_Composition]"
+          TopLeft="716.65473568138,487.809502910433">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-37.9714014203222"
+              Start="0,0"
+              End="0,-30.4714014203222">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-30.4714014203222" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-92.4551171875,-21.0672436789111,184.910234375,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="254.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum"
+          TopLeft="591.964259251421,563.30949808416" />
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output4]"
+          TopLeft="720.109843936376,636.231622700872">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-30.2554579500451"
+              Start="0,0"
+              End="0,-22.7554579500451">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-22.7554579500451" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid status]"
+          TopLeft="716.708307688702,563.30949808416">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-32.8333285070604"
+              Start="0,0"
+              End="0,-25.3333285070604">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-25.3333285070604" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-26.37076171875,-17.5411759722802,52.7415234375,9.7490234375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -4811,6 +5162,19 @@ WHERE FlightSK = ?</property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
           type="q2:string">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
