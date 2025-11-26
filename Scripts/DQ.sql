@@ -13,10 +13,10 @@ GO
 CREATE TABLE DQ_Rules (
     RuleID INT IDENTITY PRIMARY KEY,
     RuleCode VARCHAR(50) NOT NULL,        -- BR001, BR002...
-    TableName VARCHAR(200) NOT NULL,      -- Customer_Stage (là giá trị bảng nơi mà dữ liệu đang ở, vd trong của mình là bảng ở stage)
-    ColumnName VARCHAR(200) NULL,         -- Phone, Name...
-    RuleDescription VARCHAR(500),         -- Mô tả rule
-    RuleExpression VARCHAR(1000),         -- Công thức check
+    TableName NVARCHAR(200) NOT NULL,      -- Customer_Stage (là giá trị bảng nơi mà dữ liệu đang ở, vd trong của mình là bảng ở stage)
+    ColumnName NVARCHAR(200) NULL,         -- Phone, Name...
+    RuleDescription NVARCHAR(500),         -- Mô tả rule
+    RuleExpression NVARCHAR(1000),         -- Công thức check
     Severity VARCHAR(50) DEFAULT 'ERROR', -- ERROR / WARNING
     IsActive BIT DEFAULT 1,               -- 1=áp dụng, 0=bỏ
     CreatedAt DATETIME DEFAULT GETDATE()
@@ -29,7 +29,8 @@ CREATE TABLE DQ_Rules (
 INSERT INTO DQ_Rules (RuleCode, TableName, ColumnName, RuleDescription, RuleExpression, Severity)
 VALUES
 ('BR001', 'Airlines_Stage', 'IATA_Code', 'IATA Code for Airline must be 2 characters', 'LEN(IATACode) <> 2', 'ERROR'),
-('BR002', 'Airlines_Stage', 'IATA_Code', 'IATA Code for Airport must be 3 characters', 'LEN(IATACode) <> 3', 'ERROR'),
+('BR002', 'Airlines_Stage', '', 'Null column', '', 'ERROR'),
+('BR003', 'Airlines_Stage', 'IATA_Code', 'IATA Code for Airport must be 3 characters', 'LEN(IATACode) <> 3', 'ERROR'),
 ('BR003', 'Flights_Stage', 'AIRLINE', 'AIRLINE must be 2 characters', 'LEN(AIRLINE) <> 2', 'ERROR'),
 ('BR004', 'Flights_Stage', 'ORIGIN_AIRPORT', 'ORIGIN_AIRPORT must be 3 characters', 'LEN(ORIGIN_AIRPORT) <> 3', 'ERROR'),
 ('BR005', 'Flights_Stage', 'DESTINATION_AIRPORT', 'DESTINATION_AIRPORT must be 2 characters', 'LEN(DESTINATION_AIRPORT) <> 3', 'ERROR'),
@@ -52,13 +53,12 @@ VALUES
 CREATE TABLE DQ_RowRejected (
     RejectID INT IDENTITY PRIMARY KEY,
     BatchID INT NOT NULL,
-    PackageName VARCHAR(200),            -- System::PackageName
+    PackageName NVARCHAR(200),           -- System::PackageName
     ExecutionID UNIQUEIDENTIFIER,        -- System::ExecutionInstanceGUID
-    SourceTable VARCHAR(200),
-    TargetTable VARCHAR(200),
+    SourceTable NVARCHAR(200),
+    TargetTable NVARCHAR(200),
     ErrorCode VARCHAR(50),
-    ErrorMessage VARCHAR(500),
-    ColumnName VARCHAR(200),
+    ErrorMessage NVARCHAR(500),
     RowData NVARCHAR(MAX),               -- Tạo JSON hoặc CSV để lưu lại data lỗi
     CreatedAt DATETIME DEFAULT GETDATE()
 );
@@ -75,9 +75,9 @@ Cách tính BatchID: (DT_I4)(DT_I8)DATEDIFF("s", (DT_DBTIMESTAMP)"2000-01-01", G
 CREATE TABLE DQ_ErrorLog (
     ErrorLogID INT IDENTITY PRIMARY KEY,
     BatchID INT,
-    PackageName VARCHAR(200),
-    SourceTable VARCHAR(200),
-    TargetTable VARCHAR(200),
+    PackageName NVARCHAR(200),
+    SourceTable NVARCHAR(200),
+    TargetTable NVARCHAR(200),
     ErrorCount INT,
     LoadDate DATETIME DEFAULT GETDATE()
 );

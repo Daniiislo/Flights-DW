@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="77"
-  DTS:VersionGUID="{9915F155-57EC-4021-917E-A932DA264EE7}">
+  DTS:VersionBuild="85"
+  DTS:VersionGUID="{481ACA23-B2FA-4000-9F2F-27E58D21E38D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="E:\Hoc ki 1 2025-2026\BI\Flights-ETL\data\airlines.csv">
+          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\airlines.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{FC392491-D10A-46EF-91D7-9B6B86B4E048}"
+              DTS:DTSID="{BB814C37-875D-46A7-B580-028DFF4BE01A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE"
-              DTS:DTSID="{95533C5D-04F4-4AE3-8FFD-27AEF15BB23F}"
+              DTS:DTSID="{DF1E0898-4476-4383-A70D-1DF924AACEC2}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -275,7 +275,7 @@
                 <property
                   dataType="System.Boolean"
                   description="Specifies whether zero-length columns are treated as null."
-                  name="RetainNulls">false</property>
+                  name="RetainNulls">true</property>
                 <property
                   dataType="System.String"
                   description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
@@ -855,7 +855,7 @@ WHERE IATA_Code = ?</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="282.666666666667,42"
+          Size="283,42"
           Id="Package\Load data from CSV file to database source"
           TopLeft="554,112.666666666667" />
       </GraphLayout>
@@ -869,7 +869,7 @@ WHERE IATA_Code = ?</property>
         <NodeLayout
           Size="274,42"
           Id="Package\Load data from CSV file to database source\Lookup IATA_Code in the Airlines_Source"
-          TopLeft="593,389" />
+          TopLeft="596,378" />
         <NodeLayout
           Size="150,42"
           Id="Package\Load data from CSV file to database source\Add timestamp"
@@ -879,86 +879,86 @@ WHERE IATA_Code = ?</property>
           Id="Package\Load data from CSV file to database source\airlines csv"
           TopLeft="676,136" />
         <NodeLayout
-          Size="250.666666666667,42"
+          Size="251,42"
           Id="Package\Load data from CSV file to database source\Insert new record to Airlines_Source"
-          TopLeft="786,517" />
+          TopLeft="764,510" />
         <NodeLayout
-          Size="222.666666666667,42"
+          Size="223,42"
           Id="Package\Load data from CSV file to database source\Add IATA_CODE_ASNI column"
           TopLeft="623,305" />
         <NodeLayout
-          Size="249.333333333334,42"
+          Size="249,42"
           Id="Package\Load data from CSV file to database source\Update airline in the Airlines_Source"
-          TopLeft="463,515" />
+          TopLeft="448,515" />
         <EdgeLayout
           Id="Package\Load data from CSV file to database source.Paths[Lookup No Match Output]"
-          TopLeft="774.333333333333,431">
+          TopLeft="777.333333333333,420">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="137.166666666667,86"
+              EndConnector="112.166666666667,90"
               Start="0,0"
-              End="137.166666666667,78.5">
+              End="112.166666666667,82.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.6995645863571" />
+                    End="0,32.3134978229318" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,30.6995645863571"
-                    Point2="0,34.6995645863571"
-                    Point3="4,34.6995645863571" />
+                    Point1="0,32.3134978229318"
+                    Point2="0,36.3134978229318"
+                    Point3="4,36.3134978229318" />
                   <mssgle:LineSegment
-                    End="133.166666666667,34.6995645863571" />
+                    End="108.166666666667,36.3134978229318" />
                   <mssgle:CubicBezierSegment
-                    Point1="133.166666666667,34.6995645863571"
-                    Point2="137.166666666667,34.6995645863571"
-                    Point3="137.166666666667,38.6995645863571" />
+                    Point1="108.166666666667,36.3134978229318"
+                    Point2="112.166666666667,36.3134978229318"
+                    Point3="112.166666666667,40.3134978229318" />
                   <mssgle:LineSegment
-                    End="137.166666666667,78.5" />
+                    End="112.166666666667,82.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="12.7769466145834,39.6995645863571,111.6127734375,11.609375"
+              BoundingBox="0.276946614583373,41.3134978229318,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load data from CSV file to database source.Paths[Lookup Match Output]"
-          TopLeft="685.666666666667,431">
+          TopLeft="688.666666666667,420">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-98.1666666666666,84"
+              EndConnector="-116.166666666667,95"
               Start="0,0"
-              End="-98.1666666666666,76.5">
+              End="-116.166666666667,87.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,29.8925979680697" />
+                    End="0,34.3309143686502" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,29.8925979680697"
-                    Point2="0,33.8925979680697"
-                    Point3="-4,33.8925979680697" />
+                    Point1="0,34.3309143686502"
+                    Point2="0,38.3309143686502"
+                    Point3="-4,38.3309143686502" />
                   <mssgle:LineSegment
-                    End="-94.1666666666666,33.8925979680697" />
+                    End="-112.166666666667,38.3309143686502" />
                   <mssgle:CubicBezierSegment
-                    Point1="-94.1666666666666,33.8925979680697"
-                    Point2="-98.1666666666666,33.8925979680697"
-                    Point3="-98.1666666666666,37.8925979680697" />
+                    Point1="-112.166666666667,38.3309143686502"
+                    Point2="-116.166666666667,38.3309143686502"
+                    Point3="-116.166666666667,42.3309143686502" />
                   <mssgle:LineSegment
-                    End="-98.1666666666666,76.5" />
+                    End="-116.166666666667,87.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-97.2747200520833,38.8925979680697,96.3827734375,11.609375"
+              BoundingBox="-106.274720052083,43.3309143686502,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -986,18 +986,18 @@ WHERE IATA_Code = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load data from CSV file to database source.Paths[Derived Column Output1]"
-          TopLeft="732.25,347">
+          TopLeft="733.75,347">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,42"
+              EndConnector="0,31"
               Start="0,0"
-              End="0,34.5">
+              End="0,23.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,34.5" />
+                    End="0,23.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

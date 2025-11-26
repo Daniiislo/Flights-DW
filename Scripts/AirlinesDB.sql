@@ -12,7 +12,7 @@ GO
 
 CREATE TABLE Airlines_Source (
     IATA_Code VARCHAR(10) PRIMARY KEY,
-    Airline NVARCHAR(255) NOT NULL,
+    Airline NVARCHAR(255),
     CreatedAt DATETIME,
     UpdatedAt DATETIME
 );
