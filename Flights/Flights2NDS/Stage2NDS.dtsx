@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="72"
-  DTS:VersionGUID="{6337177E-BC74-477E-AA7A-90BD99156D12}">
+  DTS:VersionBuild="82"
+  DTS:VersionGUID="{FB1A1E4E-63B9-4CD2-BC3A-2BF76D4DD82C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -960,10 +960,12 @@
                       cachedName="CANCELLATION_REASON"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]" />
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Inputs[Conditional Split Input].Columns[CANCELLED_BIT]"
-                      cachedDataType="bool"
-                      cachedName="CANCELLED_BIT"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[CANCELLED_BIT]" />
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Inputs[Conditional Split Input].Columns[Status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Status"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -983,13 +985,13 @@
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">(#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[CANCELLED_BIT]} ==  TRUE  &amp;&amp; (#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "A" || #{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "B" || #{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "C")) || (#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[CANCELLED_BIT]} ==  FALSE  &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]}))</property>
+                      name="Expression">(#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Cancelled" &amp;&amp; (#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "A" || #{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "B" || #{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]} == "C")) || (#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} != "Cancelled" &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[CANCELLATION_REASON]}))</property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the friendly version of the expression. This expression version uses column names."
                       expressionType="Notify"
-                      name="FriendlyExpression">(CANCELLED_BIT ==  TRUE  &amp;&amp; (CANCELLATION_REASON == "A" || CANCELLATION_REASON == "B" || CANCELLATION_REASON == "C")) || (CANCELLED_BIT ==  FALSE  &amp;&amp; ISNULL(CANCELLATION_REASON))</property>
+                      name="FriendlyExpression">(Status == "Cancelled" &amp;&amp; (CANCELLATION_REASON == "A" || CANCELLATION_REASON == "B" || CANCELLATION_REASON == "C")) || (Status != "Cancelled" &amp;&amp; ISNULL(CANCELLATION_REASON))</property>
                     <property
                       dataType="System.Int32"
                       description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
@@ -1094,13 +1096,13 @@
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">(#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "OTP" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Delayed") ? (![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]}) &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]}) &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]}) &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]}) &amp;&amp; #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]} == #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]} + #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]} + #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]}) : (#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Cancelled" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Diverted") ? [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]}) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]}) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]}) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]}) :  FALSE </property>
+                      name="Expression">((#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "OTP" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Delayed") ? (![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]}) &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]}) &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]}) &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]}) &amp;&amp; #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]} == #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]} + #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]} + #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]}) : ((#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Cancelled" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Diverted") ? ([ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[ELAPSED_TIME_INT]}) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_OUT_INT]}) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIR_TIME_INT]}) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[TAXI_IN_INT]})) :  FALSE ))</property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the friendly version of the expression. This expression version uses column names."
                       expressionType="Notify"
-                      name="FriendlyExpression">(Status == "OTP" || Status == "Delayed") ? (!ISNULL(ELAPSED_TIME_INT) &amp;&amp; !ISNULL(TAXI_OUT_INT) &amp;&amp; !ISNULL(AIR_TIME_INT) &amp;&amp; !ISNULL(TAXI_IN_INT) &amp;&amp; ELAPSED_TIME_INT == TAXI_OUT_INT + AIR_TIME_INT + TAXI_IN_INT) : (Status == "Cancelled" || Status == "Diverted") ? ISNULL(ELAPSED_TIME_INT) &amp;&amp; ISNULL(TAXI_OUT_INT) &amp;&amp; ISNULL(AIR_TIME_INT) &amp;&amp; ISNULL(TAXI_IN_INT) :  FALSE </property>
+                      name="FriendlyExpression">((Status == "OTP" || Status == "Delayed") ? (!ISNULL(ELAPSED_TIME_INT) &amp;&amp; !ISNULL(TAXI_OUT_INT) &amp;&amp; !ISNULL(AIR_TIME_INT) &amp;&amp; !ISNULL(TAXI_IN_INT) &amp;&amp; ELAPSED_TIME_INT == TAXI_OUT_INT + AIR_TIME_INT + TAXI_IN_INT) : ((Status == "Cancelled" || Status == "Diverted") ? (ISNULL(ELAPSED_TIME_INT) &amp;&amp; ISNULL(TAXI_OUT_INT) &amp;&amp; ISNULL(AIR_TIME_INT) &amp;&amp; ISNULL(TAXI_IN_INT)) :  FALSE ))</property>
                     <property
                       dataType="System.Int32"
                       description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
@@ -1147,51 +1149,59 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum"
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="Check CK_Flights_NDS_Status_Enum"
+              name="Check CK_Flights_NDS_ArrivalDelay_ByStatus"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input].Columns[Status]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="10"
-                      cachedName="Status"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]" />
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Inputs[Conditional Split Input].Columns[AIRLINE_DELAY_INT]"
+                      cachedDataType="i4"
+                      cachedName="AIRLINE_DELAY_INT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIRLINE_DELAY_INT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Inputs[Conditional Split Input].Columns[DIVERTED_BIT]"
+                      cachedDataType="bool"
+                      cachedName="DIVERTED_BIT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[DIVERTED_BIT]" />
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Inputs[Conditional Split Input].Columns[CANCELLED_BIT]"
+                      cachedDataType="bool"
+                      cachedName="CANCELLED_BIT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[CANCELLED_BIT]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Valid status]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Outputs[Valid CK_Flights_NDS_ArrivalDelay_ByStatus]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
-                  name="Valid status"
-                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]"
+                  name="Valid CK_Flights_NDS_ArrivalDelay_ByStatus"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">#{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "OTP" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Delayed" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Cancelled" || #{Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output].Columns[Status]} == "Diverted"</property>
+                      name="Expression">((#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[DIVERTED_BIT]} ==  TRUE  || #{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[CANCELLED_BIT]} ==  TRUE ) &amp;&amp; [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIRLINE_DELAY_INT]}) ==  TRUE ) || [ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Outputs[Derived Column Output].Columns[AIRLINE_DELAY_INT]}) ==  FALSE </property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the friendly version of the expression. This expression version uses column names."
                       expressionType="Notify"
-                      name="FriendlyExpression">Status == "OTP" || Status == "Delayed" || Status == "Cancelled" || Status == "Diverted"</property>
+                      name="FriendlyExpression">((DIVERTED_BIT ==  TRUE  || CANCELLED_BIT ==  TRUE ) &amp;&amp; ISNULL(AIRLINE_DELAY_INT) ==  TRUE ) || ISNULL(AIRLINE_DELAY_INT) ==  FALSE </property>
                     <property
                       dataType="System.Int32"
                       description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
@@ -1200,11 +1210,11 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Invalid status]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Outputs[Invalid CK_Flights_NDS_ArrivalDelay_ByStatus]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
-                  name="Invalid status"
-                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]">
+                  name="Invalid CK_Flights_NDS_ArrivalDelay_ByStatus"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -1213,23 +1223,23 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1238,32 +1248,110 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT"
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT"
+              name="Check length of AIRLINE"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Inputs[Conditional Split Input]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Inputs[Conditional Split Input].Columns[AIRLINE]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Inputs[Conditional Split Input].Columns[AIRLINE]"
                       cachedDataType="wstr"
                       cachedLength="5"
                       cachedName="AIRLINE"
                       lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[AIRLINE]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Outputs[Valid length]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid length"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[LEN]([TRIM](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[AIRLINE]})) == 2</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">LEN(TRIM(AIRLINE)) == 2</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Outputs[Invalid length]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid length"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check length of DESTINATION_AIRPORT"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Inputs[Conditional Split Input].Columns[ORIGIN_AIRPORT]"
-                      cachedDataType="wstr"
-                      cachedLength="5"
-                      cachedName="ORIGIN_AIRPORT"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ORIGIN_AIRPORT]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Inputs[Conditional Split Input].Columns[DESTINATION_AIRPORT]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Inputs[Conditional Split Input].Columns[DESTINATION_AIRPORT]"
                       cachedDataType="wstr"
                       cachedLength="5"
                       cachedName="DESTINATION_AIRPORT"
@@ -1274,26 +1362,26 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Outputs[Valid length]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Outputs[Valid length]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="Valid length"
-                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">[LEN]([TRIM](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[AIRLINE]})) &lt;= 2 &amp;&amp; [LEN]([TRIM](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ORIGIN_AIRPORT]})) &lt;= 3 &amp;&amp; [LEN]([TRIM](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DESTINATION_AIRPORT]})) &lt;= 3</property>
+                      name="Expression">[LEN]([TRIM](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DESTINATION_AIRPORT]})) == 3</property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the friendly version of the expression. This expression version uses column names."
                       expressionType="Notify"
-                      name="FriendlyExpression">LEN(TRIM(AIRLINE)) &lt;= 2 &amp;&amp; LEN(TRIM(ORIGIN_AIRPORT)) &lt;= 3 &amp;&amp; LEN(TRIM(DESTINATION_AIRPORT)) &lt;= 3</property>
+                      name="FriendlyExpression">LEN(TRIM(DESTINATION_AIRPORT)) == 3</property>
                     <property
                       dataType="System.Int32"
                       description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
@@ -1302,11 +1390,11 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Outputs[Invalid length]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Outputs[Invalid length]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   name="Invalid length"
-                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -1315,23 +1403,23 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Outputs[Conditional Split Error Output]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1340,55 +1428,110 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM"
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="Check time format HHMM"
+              name="Check length of ORIGIN_AIRPORT"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input].Columns[SCHEDULED_DEPARTURE]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="4"
-                      cachedName="SCHEDULED_DEPARTURE"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]" />
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Inputs[Conditional Split Input].Columns[ORIGIN_AIRPORT]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="ORIGIN_AIRPORT"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ORIGIN_AIRPORT]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Outputs[Valid length]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid length"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[LEN]([TRIM](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ORIGIN_AIRPORT]})) == 3</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">LEN(TRIM(ORIGIN_AIRPORT)) == 3</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Outputs[Invalid length]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid length"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check time format HHMM of ARRIVAL_TIME"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
                     <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input].Columns[DEPARTURE_TIME]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="4"
-                      cachedName="DEPARTURE_TIME"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input].Columns[WHEELS_OFF]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="4"
-                      cachedName="WHEELS_OFF"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input].Columns[WHEELS_ON]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="4"
-                      cachedName="WHEELS_ON"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input].Columns[SCHEDULED_ARRIVAL]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="4"
-                      cachedName="SCHEDULED_ARRIVAL"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]" />
-                    <inputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input].Columns[ARRIVAL_TIME]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Inputs[Conditional Split Input].Columns[ARRIVAL_TIME]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4"
@@ -1400,26 +1543,26 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Outputs[Valid time format]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Outputs[Valid time format]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="Valid time format"
-                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},3,2) &lt;= 59 &amp;&amp; ![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},3,2) &lt;= 59</property>
+                      name="Expression">![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[ARRIVAL_TIME]},3,2) &lt;= 59</property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the friendly version of the expression. This expression version uses column names."
                       expressionType="Notify"
-                      name="FriendlyExpression">!ISNULL(SCHEDULED_DEPARTURE) &amp;&amp; LEN(SCHEDULED_DEPARTURE) == 4 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,3,2) &lt;= 59 &amp;&amp; !ISNULL(DEPARTURE_TIME) &amp;&amp; LEN(DEPARTURE_TIME) == 4 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,3,2) &lt;= 59 &amp;&amp; !ISNULL(WHEELS_OFF) &amp;&amp; LEN(WHEELS_OFF) == 4 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,3,2) &lt;= 59 &amp;&amp; !ISNULL(WHEELS_ON) &amp;&amp; LEN(WHEELS_ON) == 4 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,3,2) &lt;= 59 &amp;&amp; !ISNULL(SCHEDULED_ARRIVAL) &amp;&amp; LEN(SCHEDULED_ARRIVAL) == 4 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,3,2) &lt;= 59 &amp;&amp; !ISNULL(ARRIVAL_TIME) &amp;&amp; LEN(ARRIVAL_TIME) == 4 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,3,2) &lt;= 59</property>
+                      name="FriendlyExpression">!ISNULL(ARRIVAL_TIME) &amp;&amp; LEN(ARRIVAL_TIME) == 4 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(ARRIVAL_TIME,3,2) &lt;= 59</property>
                     <property
                       dataType="System.Int32"
                       description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
@@ -1428,11 +1571,11 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Outputs[Invalid time format]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Outputs[Invalid time format]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   name="Invalid time format"
-                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -1441,23 +1584,478 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Outputs[Conditional Split Error Output]"
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check time format HHMM of DEPARTURE_TIME"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Inputs[Conditional Split Input].Columns[DEPARTURE_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="DEPARTURE_TIME"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Outputs[Valid time format]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[DEPARTURE_TIME]},3,2) &lt;= 59</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(DEPARTURE_TIME) &amp;&amp; LEN(DEPARTURE_TIME) == 4 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(DEPARTURE_TIME,3,2) &lt;= 59</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Outputs[Invalid time format]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check time format HHMM of SCHEDULED_ARRIVAL"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Inputs[Conditional Split Input].Columns[SCHEDULED_ARRIVAL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="SCHEDULED_ARRIVAL"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Outputs[Valid time format]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_ARRIVAL]},3,2) &lt;= 59</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(SCHEDULED_ARRIVAL) &amp;&amp; LEN(SCHEDULED_ARRIVAL) == 4 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_ARRIVAL,3,2) &lt;= 59</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Outputs[Invalid time format]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check time format HHMM of SCHEDULED_DEPARTURE"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Inputs[Conditional Split Input].Columns[SCHEDULED_DEPARTURE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="SCHEDULED_DEPARTURE"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Outputs[Valid time format]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[SCHEDULED_DEPARTURE]},3,2) &lt;= 59</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(SCHEDULED_DEPARTURE) &amp;&amp; LEN(SCHEDULED_DEPARTURE) == 4 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(SCHEDULED_DEPARTURE,3,2) &lt;= 59</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Outputs[Invalid time format]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check time format HHMM of WHEELS_OFF"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Inputs[Conditional Split Input].Columns[WHEELS_OFF]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="WHEELS_OFF"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Outputs[Valid time format]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_OFF]},3,2) &lt;= 59</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(WHEELS_OFF) &amp;&amp; LEN(WHEELS_OFF) == 4 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_OFF,3,2) &lt;= 59</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Outputs[Invalid time format]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check time format HHMM of WHEELS_ON"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Inputs[Conditional Split Input].Columns[WHEELS_ON]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="WHEELS_ON"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Outputs[Valid time format]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]}) &amp;&amp; [LEN](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]}) == 4 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},1,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},1,2) &lt;= 23 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},3,2) &gt;= 0 &amp;&amp; (DT_I2)[SUBSTRING](#{Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output].Columns[WHEELS_ON]},3,2) &lt;= 59</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(WHEELS_ON) &amp;&amp; LEN(WHEELS_ON) == 4 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,1,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,1,2) &lt;= 23 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,3,2) &gt;= 0 &amp;&amp; (DT_I2)SUBSTRING(WHEELS_ON,3,2) &lt;= 59</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Outputs[Invalid time format]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid time format"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -4442,12 +5040,12 @@ WHERE FlightSK = ?</property>
               startId="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns.Outputs[Data Conversion Output]" />
             <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output1]"
-              endId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Inputs[Derived Column Input]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Inputs[Conditional Split Input]"
               name="Data Conversion Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Convert into type INT.Outputs[Data Conversion Output]" />
             <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output]"
-              endId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Inputs[Conditional Split Input]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Inputs[Conditional Split Input]"
               name="Derived Column Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Add SourceID column.Outputs[Derived Column Output]" />
             <path
@@ -4467,11 +5065,11 @@ WHERE FlightSK = ?</property>
               startId="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output4]"
-              endId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Inputs[Conditional Split Input]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]"
               name="Derived Column Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output3]"
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS.Outputs[Lookup Match Output]" />
@@ -4481,12 +5079,12 @@ WHERE FlightSK = ?</property>
               name="Lookup Match Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output]"
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output2]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output2]"
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output3]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Add INT columns.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS.Outputs[Lookup Match Output]" />
@@ -4502,7 +5100,7 @@ WHERE FlightSK = ?</property>
               startId="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CancellationReason]"
-              endId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Inputs[Conditional Split Input]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Inputs[Conditional Split Input]"
               name="Valid CancellationReason"
               startId="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason.Outputs[Valid CancellationReason]" />
             <path
@@ -4511,20 +5109,55 @@ WHERE FlightSK = ?</property>
               name="Valid CK_FactFlight_Elapsed_Composition"
               startId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Outputs[Valid CK_FactFlight_Elapsed_Composition]" />
             <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CK_Flights_NDS_ArrivalDelay_ByStatus]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Add Status column.Inputs[Derived Column Input]"
+              name="Valid CK_Flights_NDS_ArrivalDelay_ByStatus"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus.Outputs[Valid CK_Flights_NDS_ArrivalDelay_ByStatus]" />
+            <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Inputs[Conditional Split Input]"
+              name="Valid length"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE.Outputs[Valid length]" />
+            <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length1]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Inputs[Conditional Split Input]"
+              name="Valid length"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT.Outputs[Valid length]" />
+            <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length2]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns.Inputs[Data Conversion Input]"
               name="Valid length"
-              startId="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT.Outputs[Valid length]" />
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT.Outputs[Valid length]" />
             <path
-              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid status]"
-              endId="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition.Inputs[Conditional Split Input]"
-              name="Valid status"
-              startId="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum.Outputs[Valid status]" />
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format4]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Inputs[Conditional Split Input]"
+              name="Valid time format"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Outputs[Valid time format]" />
             <path
               refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Inputs[Conditional Split Input]"
+              name="Valid time format"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE.Outputs[Valid time format]" />
+            <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format1]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Inputs[Conditional Split Input]"
+              name="Valid time format"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME.Outputs[Valid time format]" />
+            <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format2]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Inputs[Conditional Split Input]"
+              name="Valid time format"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF.Outputs[Valid time format]" />
+            <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format3]"
+              endId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL.Inputs[Conditional Split Input]"
+              name="Valid time format"
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON.Outputs[Valid time format]" />
+            <path
+              refId="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format5]"
               endId="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS.Inputs[Lookup Input]"
               name="Valid time format"
-              startId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM.Outputs[Valid time format]" />
+              startId="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME.Outputs[Valid time format]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -4591,120 +5224,108 @@ WHERE FlightSK = ?</property>
       <GraphLayout
         Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="226.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS"
-          TopLeft="604.010167532348,254.889636332434" />
-        <NodeLayout
-          Size="181.333333333334,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Convert into type INT"
-          TopLeft="154.241064533458,635.838096353894" />
-        <NodeLayout
-          Size="202.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason"
-          TopLeft="617.857115236777,407.171434823444" />
-        <NodeLayout
-          Size="266.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS"
-          TopLeft="104.893160726175,401.487043923877" />
-        <NodeLayout
-          Size="430.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns"
-          TopLeft="20.7777786176233,247.101848174411" />
+          Size="294.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_ArrivalDelay_ByStatus"
+          TopLeft="223.00594241181,861.226150545054" />
         <NodeLayout
           Size="192.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add UpdatedAt column"
-          TopLeft="506.526412205216,163.445918840289" />
+          TopLeft="601.804185723745,94.1125888130265" />
         <NodeLayout
-          Size="200.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM"
-          TopLeft="624.10711495738,332.541682241359" />
+          Size="266.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup OriginAirportSK in Airports_NDS"
+          TopLeft="185.587601563297,557.431483581407" />
         <NodeLayout
-          Size="233.333333333334,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS"
-          TopLeft="118.970083383573,320.992870788781" />
+          Size="281.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition"
+          TopLeft="688.521795426422,785.726155371327" />
+        <NodeLayout
+          Size="430.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Format AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT columns"
+          TopLeft="101.472219454745,403.04628783194" />
+        <NodeLayout
+          Size="338.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_DEPARTURE"
+          TopLeft="661.051557750279,635.875001110632" />
         <NodeLayout
           Size="150.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage"
-          TopLeft="158.537875522154,25.0151508083849" />
+          TopLeft="232.982316638672,25.0151508083849" />
         <NodeLayout
-          Size="214.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS"
-          TopLeft="497.25693202851,69.6364062279267" />
+          Size="233.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup AirlineSK in Airlines_NDS"
+          TopLeft="199.664524220695,476.937310446311" />
+        <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Add Status column"
+          TopLeft="751.991534588438,859.398278726123" />
         <NodeLayout
           Size="160,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add INT columns"
-          TopLeft="166.9642782504,557.690471895536" />
+          TopLeft="247.658719087522,713.634911553066" />
         <NodeLayout
           Size="188,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add SourceID column"
-          TopLeft="140.037876073497,96.4570678711691" />
+          TopLeft="214.482317190015,96.4570678711691" />
         <NodeLayout
           Size="294.666666666667,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Lookup DestinationAirportSK in Airports_NDS"
-          TopLeft="91.8162380389744,480.717810793386" />
+          TopLeft="172.510678876096,636.662250450916" />
         <NodeLayout
-          Size="432.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE, ORIGIN_AIRPORT and DESTINATION_AIRPORT"
-          TopLeft="22.0833341342704,165.611106214259" />
+          Size="196,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check length of AIRLINE"
+          TopLeft="206.249992568046,161.999995275339" />
         <NodeLayout
           Size="193.333333333334,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Insert into Flights_NDS"
-          TopLeft="757.721211989351,70.8745032311688" />
+          TopLeft="852.99898550788,14.5411725840181" />
+        <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Update Flight in Flights_NDS"
+          TopLeft="592.534705547039,13.3030755807759" />
+        <NodeLayout
+          Size="202.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check CancellationReason"
+          TopLeft="726.676554816613,710.504753692717" />
         <NodeLayout
           Size="248,42.6666666666667"
           Id="Package\Load Filghts_Stage to Flights_NDS\Add CreatedAt, UpdatedAt columns"
-          TopLeft="729.919264779271,162.521676746272" />
+          TopLeft="825.1970382978,93.1883467190095" />
+        <NodeLayout
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Convert into type INT"
+          TopLeft="234.93550537058,789.615869448072" />
+        <NodeLayout
+          Size="226.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Lookup FlightSK in Flights_NDS"
+          TopLeft="697.204607810676,175.806306770088" />
         <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format]"
-          TopLeft="720.891974578197,332.541682241359">
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CK_FactFlight_Elapsed_Composition]"
+          TopLeft="828.599175121518,785.726155371327">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,-34.985379242259"
+              EndConnector="0,-32.5547350119429"
               Start="0,0"
-              End="0,-27.485379242259">
+              End="0,-25.0547350119429">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-27.485379242259" />
+                    End="0,-25.0547350119429" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-39.0545703125,-18.6416154023795,78.109140625,9.7978515625"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length]"
-          TopLeft="237.26388970928,208.277772880925">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,38.8240752934856"
-              Start="0,0"
-              End="0,31.3240752934856">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.3240752934856" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-26.7251171875,9.8304946779928,53.450234375,11.6630859375"
+              BoundingBox="-92.4551171875,-18.3589104747214,184.910234375,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CancellationReason]"
-          TopLeft="721.815448430411,407.171434823444">
+          TopLeft="829.19738961678,710.504753692717">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4722,13 +5343,13 @@ WHERE FlightSK = ?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.6201171875,-17.1060546764591,111.240234375,9.7490234375"
+              BoundingBox="-55.6201171875,-17.1060546764592,111.240234375,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[OLE DB Source Output]"
-          TopLeft="233.954542464492,67.6818174750516">
+          TopLeft="308.39898358101,67.6818174750516">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4750,79 +5371,43 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup No Match Output]"
-          TopLeft="753.787945310126,254.889636332434">
+          TopLeft="846.982385588454,175.806306770088">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="100.131319469145,-49.7012929194948"
+              EndConnector="102.214652709346,-39.9512933844115"
               Start="0,0"
-              End="100.131319469145,-42.2012929194948">
+              End="102.214652709346,-32.4512933844115">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-16.0895412968986" />
+                    End="0,-12.1485368119233" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,-16.0895412968986"
-                    Point2="0,-20.0895412968986"
-                    Point3="4,-20.0895412968986" />
+                    Point1="0,-12.1485368119233"
+                    Point2="0,-16.1485368119233"
+                    Point3="4,-16.1485368119233" />
                   <mssgle:LineSegment
-                    End="96.1313194691451,-20.0895412968986" />
+                    End="98.2146527093463,-16.1485368119233" />
                   <mssgle:CubicBezierSegment
-                    Point1="96.1313194691451,-20.0895412968986"
-                    Point2="100.131319469145,-20.0895412968986"
-                    Point3="100.131319469145,-24.0895412968986" />
+                    Point1="98.2146527093463,-16.1485368119233"
+                    Point2="102.214652709346,-16.1485368119233"
+                    Point3="102.214652709346,-20.1485368119233" />
                   <mssgle:LineSegment
-                    End="100.131319469145,-42.2012929194948" />
+                    End="102.214652709346,-32.4512933844115" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-5.74072698417746,-15.0895412968986,111.6127734375,11.609375"
+              BoundingBox="-4.69906036407685,-11.1485368119233,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output3]"
-          TopLeft="680.899056421237,254.889636332434">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-78.0393108826883,-48.7770508254778"
-              Start="0,0"
-              End="-78.0393108826883,-41.2770508254778">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,-15.715957459831" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-15.715957459831"
-                    Point2="0,-19.715957459831"
-                    Point3="-4,-19.715957459831" />
-                  <mssgle:LineSegment
-                    End="-74.0393108826883,-19.715957459831" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-74.0393108826883,-19.715957459831"
-                    Point2="-78.0393108826883,-19.715957459831"
-                    Point3="-78.0393108826883,-23.715957459831" />
-                  <mssgle:LineSegment
-                    End="-78.0393108826883,-41.2770508254778" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-87.2110421600941,-14.715957459831,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output2]"
-          TopLeft="243.056924811354,523.384477460053">
+          TopLeft="323.751365648476,679.328917117583">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4845,8 +5430,32 @@ WHERE FlightSK = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output2]"
+          TopLeft="317.626062891996,519.603977112978">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.8275064684293"
+              Start="0,0"
+              End="0,30.3275064684293">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.3275064684293" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,9.35906573421465,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output1]"
-          TopLeft="238.688032715908,444.153710590544">
+          TopLeft="319.38247355303,600.098150248074">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4870,42 +5479,54 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Lookup Match Output]"
-          TopLeft="236.931622054874,363.659537455448">
+          TopLeft="774.093496699565,175.806306770088">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,37.8275064684293"
+              EndConnector="-75.9559776424863,-39.0270512903945"
               Start="0,0"
-              End="0,30.3275064684293">
+              End="-75.9559776424863,-31.5270512903945">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.3275064684293" />
+                    End="0,-11.7749529748557" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-11.7749529748557"
+                    Point2="0,-15.7749529748557"
+                    Point3="-4,-15.7749529748557" />
+                  <mssgle:LineSegment
+                    End="-71.9559776424863,-15.7749529748557" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-71.9559776424863,-15.7749529748557"
+                    Point2="-75.9559776424863,-15.7749529748557"
+                    Point3="-75.9559776424863,-19.7749529748557" />
+                  <mssgle:LineSegment
+                    End="-75.9559776424863,-31.5270512903945" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,9.35906573421465,96.3827734375,11.609375"
+              BoundingBox="-86.1693755399932,-10.7749529748557,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output3]"
-          TopLeft="603.725005450196,163.445918840289">
+          TopLeft="699.002778968725,94.1125888130265">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,-51.1428459456957"
+              EndConnector="0,-38.1428465655839"
               Start="0,0"
-              End="0,-43.6428459456957">
+              End="0,-30.6428465655839">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-43.6428459456957" />
+                    End="0,-30.6428465655839" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4916,18 +5537,18 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output2]"
-          TopLeft="854.153571717644,162.521676746272">
+          TopLeft="949.431345236173,93.1883467190095">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,-48.9805068484366"
+              EndConnector="0,-35.9805074683248"
               Start="0,0"
-              End="0,-41.4805068484366">
+              End="0,-28.4805074683248">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-41.4805068484366" />
+                    End="0,-28.4805074683248" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4938,18 +5559,18 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output1]"
-          TopLeft="245.936004725262,600.357138562203">
+          TopLeft="326.630445562384,756.301578219733">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,35.4809577916916"
+              EndConnector="0,33.3142912283394"
               Start="0,0"
-              End="0,27.9809577916916">
+              End="0,25.8142912283394">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,27.9809577916916" />
+                    End="0,25.8142912283394" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4960,18 +5581,18 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output]"
-          TopLeft="236.22727177055,139.123734537836">
+          TopLeft="306.366154879031,139.123734537836">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,26.4873716764228"
+              EndConnector="0,22.8762607375033"
               Start="0,0"
-              End="0,18.9873716764228">
+              End="0,15.3762607375033">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,18.9873716764228" />
+                    End="0,15.3762607375033" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4982,18 +5603,18 @@ WHERE FlightSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output]"
-          TopLeft="235.873931000598,289.768514841077">
+          TopLeft="316.56837183772,445.712954498607">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,31.2243559477039"
+              EndConnector="0,31.2243559477033"
               Start="0,0"
-              End="0,23.7243559477039">
+              End="0,23.7243559477033">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,23.7243559477039" />
+                    End="0,23.7243559477033" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5002,24 +5623,20 @@ WHERE FlightSK = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="168,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Add Status column"
-          TopLeft="636.922095287998,636.231622700872" />
         <EdgeLayout
           Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Data Conversion Output1]"
-          TopLeft="335.574397866791,657.368192860717">
+          TopLeft="324.081835002306,832.282536114739">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="301.347697421206,0"
+              EndConnector="0,28.9436144303149"
               Start="0,0"
-              End="293.847697421206,0">
+              End="0,21.4436144303149">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="293.847697421206,0" />
+                    End="0,21.4436144303149" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5028,81 +5645,293 @@ WHERE FlightSK = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="281.333333333334,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Check CK_FactFlight_Elapsed_Composition"
-          TopLeft="573.452356125982,487.809502910433" />
         <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CK_FactFlight_Elapsed_Composition]"
-          TopLeft="716.65473568138,487.809502910433">
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid CK_Flights_NDS_ArrivalDelay_ByStatus]"
+          TopLeft="517.672609078477,881.645547968922">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,-37.9714014203222"
+              EndConnector="234.318925509961,0"
               Start="0,0"
-              End="0,-30.4714014203222">
+              End="226.818925509961,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-30.4714014203222" />
+                    End="226.818925509961,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-92.4551171875,-21.0672436789111,184.910234375,11.6630859375"
+              BoundingBox="14.0387010362305,5,198.7415234375,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output4]"
+          TopLeft="832.589998340763,859.398278726123">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-31.0054566881299"
+              Start="0,0"
+              End="0,-23.5054566881299">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-23.5054566881299" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="241.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check length of ORIGIN_AIRPORT"
+          TopLeft="187.499993406236,235.504787747216" />
+        <NodeLayout
+          Size="273.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check length of DESTINATION_AIRPORT"
+          TopLeft="175.69443837843,315.338124076676" />
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length]"
+          TopLeft="306.208326320474,204.666661942006">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.8381258052104"
+              Start="0,0"
+              End="0,23.3381258052104">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.3381258052104" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-26.7251171875,5.83751993385522,53.450234375,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length1]"
+          TopLeft="310.263882559,278.171454413883">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.1666696627931"
+              Start="0,0"
+              End="0,29.6666696627931">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.6666696627931" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-26.7251171875,9.00179186264657,53.450234375,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid length2]"
+          TopLeft="314.583328916587,358.004790743343">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.0414970885977"
+              Start="0,0"
+              End="0,37.5414970885977">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.5414970885977" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-26.7251171875,12.9392055755489,53.450234375,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="254.666666666667,42.6666666666667"
-          Id="Package\Load Filghts_Stage to Flights_NDS\Check CK_Flights_NDS_Status_Enum"
-          TopLeft="591.964259251421,563.30949808416" />
+          Size="304,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of DEPARTURE_TIME"
+          TopLeft="673.347193889941,560.892836428257" />
+        <NodeLayout
+          Size="281.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_OFF"
+          TopLeft="679.597193610544,481.809506865911" />
+        <NodeLayout
+          Size="277.333333333334,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of WHEELS_ON"
+          TopLeft="680.638860230645,405.976177148593" />
+        <NodeLayout
+          Size="322.666666666667,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of SCHEDULED_ARRIVAL"
+          TopLeft="656.680527968333,325.80951430457" />
+        <NodeLayout
+          Size="288,42.6666666666667"
+          Id="Package\Load Filghts_Stage to Flights_NDS\Check time format HHMM of ARRIVAL_TIME"
+          TopLeft="670.222194029639,245.642851460548" />
         <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Derived Column Output4]"
-          TopLeft="720.109843936376,636.231622700872">
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format]"
+          TopLeft="827.866042486777,635.875001110632">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,-30.2554579500451"
+              EndConnector="0,-32.3154980157086"
               Start="0,0"
-              End="0,-22.7554579500451">
+              End="0,-24.8154980157086">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-22.7554579500451" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid status]"
-          TopLeft="716.708307688702,563.30949808416">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,-32.8333285070604"
-              Start="0,0"
-              End="0,-25.3333285070604">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,-25.3333285070604" />
+                    End="0,-24.8154980157086" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-26.37076171875,-17.5411759722802,52.7415234375,9.7490234375"
+              BoundingBox="-39.0545703125,-17.3066747891043,78.109140625,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format1]"
+          TopLeft="822.805527083576,560.892836428257">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-36.4166628956795"
+              Start="0,0"
+              End="0,-28.9166628956795">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-28.9166628956795" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-39.0545703125,-19.3572572290897,78.109140625,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format2]"
+          TopLeft="819.784693587261,481.809506865911">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-33.1666630506518"
+              Start="0,0"
+              End="0,-25.6666630506518">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-25.6666630506518" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-39.0545703125,-17.7322573065759,78.109140625,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format3]"
+          TopLeft="818.659694099489,405.976177148593">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-37.4999961773556"
+              Start="0,0"
+              End="0,-29.9999961773556">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-29.9999961773556" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-39.0545703125,-19.8989238699278,78.109140625,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format4]"
+          TopLeft="816.118027665653,325.80951430457">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-37.4999961773557"
+              Start="0,0"
+              End="0,-29.9999961773557">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-29.9999961773557" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-39.0545703125,-19.8989238699279,78.109140625,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Filghts_Stage to Flights_NDS.Paths[Valid time format5]"
+          TopLeft="812.380067586824,245.642851460548">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-27.1698780237934"
+              Start="0,0"
+              End="0,-19.6698780237934">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-19.6698780237934" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-39.0545703125,-14.7338647931467,78.109140625,9.7978515625"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -5116,6 +5945,19 @@ WHERE FlightSK = ?</property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
           type="q2:string">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -5139,19 +5981,6 @@ WHERE FlightSK = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Filghts_Stage to Flights_NDS\Flights_Stage">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
