@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="28"
-  DTS:VersionGUID="{9E442DF2-6771-421C-817C-360A0DC42961}">
+  DTS:VersionBuild="30"
+  DTS:VersionGUID="{7997C968-21E6-481D-998C-78A6B7071FD4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -41,7 +41,17 @@
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
-  <DTS:Variables />
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4E7D8A06-2470-4AD9-ACB4-8B829649BBDF}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Variable">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
       DTS:refId="Package\Load Airlines_Stage to Airlines_NDS"
@@ -527,7 +537,7 @@ where [refTable].[AirlineCode] = ? and [refTable].[SourceID] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\Load Airlines_Stage to Airlines_NDS\30:invalid};#{Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]};</property>
+                  name="ParameterMap">#{Package\Load Airlines_Stage to Airlines_NDS\165:invalid};#{Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -641,6 +651,64 @@ where [refTable].[AirlineCode] = ? and [refTable].[SourceID] = ?</property>
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Airlines_Stage to Airlines_NDS\Row Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="Row Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName"></property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Row Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Row Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Row Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Airlines_Stage to Airlines_NDS\Row Count 1"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="Row Count 1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::Variable</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Row Count 1.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Row Count 1.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Row Count 1.Inputs[Row Count Input 1]">
                   <externalMetadataColumns />
                 </output>
               </outputs>
@@ -832,10 +900,10 @@ WHERE AirlineSK = ?</property>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Conditional Split Default Output]"
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Invalid IATA_Code]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
-                  name="Conditional Split Default Output"
+                  name="Invalid IATA_Code"
                   synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Inputs[Conditional Split Input]">
                   <properties>
                     <property
@@ -876,6 +944,11 @@ WHERE AirlineSK = ?</property>
               endId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Inputs[Conditional Split Input]"
               name="Derived Column Output"
               startId="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Invalid IATA_Code]"
+              endId="Package\Load Airlines_Stage to Airlines_NDS\Row Count 1.Inputs[Row Count Input 1]"
+              name="Invalid IATA_Code"
+              startId="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2.Outputs[Invalid IATA_Code]" />
             <path
               refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup Match Output]"
               endId="Package\Load Airlines_Stage to Airlines_NDS\Update airline in Airlines_NDS.Inputs[OLE DB Command Input]"
@@ -926,6 +999,10 @@ WHERE AirlineSK = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="233,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS"
+          TopLeft="508,438" />
+        <NodeLayout
           Size="279,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Validate IATA_Code with length equal to 2"
           TopLeft="488,318" />
@@ -942,9 +1019,55 @@ WHERE AirlineSK = ?</property>
           Id="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column"
           TopLeft="475,226" />
         <NodeLayout
-          Size="233,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS"
-          TopLeft="508,438" />
+          Size="145,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage"
+          TopLeft="549,117" />
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Valid IATA_Code]"
+          TopLeft="626,360">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,78"
+              Start="0,0"
+              End="0,70.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,70.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-37.74953125,29.71875,75.4990625,11.0625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[OLE DB Source Output]"
+          TopLeft="623,159">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,67"
+              Start="0,0"
+              End="0,59.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,59.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup No Match Output]"
           TopLeft="662,480">
@@ -1017,56 +1140,6 @@ WHERE AirlineSK = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="145,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage"
-          TopLeft="549,117" />
-        <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[OLE DB Source Output]"
-          TopLeft="623,159">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,67"
-              Start="0,0"
-              End="0,59.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,59.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Valid IATA_Code]"
-          TopLeft="626,360">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,78"
-              Start="0,0"
-              End="0,70.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,70.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-37.74953125,29.71875,75.4990625,11.0625"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output]"
           TopLeft="626,268">
@@ -1089,22 +1162,41 @@ WHERE AirlineSK = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="130,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Row Count"
+          TopLeft="5.5,5.5" />
+        <NodeLayout
+          Size="139,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Row Count 1"
+          TopLeft="1065,319" />
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Invalid IATA_Code]"
+          TopLeft="767,339.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="298,0"
+              Start="0,0"
+              End="290.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="290.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="103.58705078125,5,83.3258984375,11.0625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS">
     <Properties>
@@ -1125,6 +1217,19 @@ WHERE AirlineSK = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
