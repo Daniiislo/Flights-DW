@@ -14,8 +14,8 @@ GO
 --Create table for FLIGHT_AIRLINES source
 -----------------------------------------------------------
 CREATE TABLE Airlines_Stage (
-    IATA_Code VARCHAR(10) PRIMARY KEY,
-    Airline NVARCHAR(255) NOT NULL,
+    IATA_Code VARCHAR(10),
+    Airline NVARCHAR(255),
 );
 GO
 
@@ -23,7 +23,7 @@ GO
 --Create table for FLIGHT_FLIGHTS source
 -----------------------------------------------------------
 CREATE TABLE Flights_Stage (
-    ID BIGINT PRIMARY KEY,
+    ID BIGINT,
 
     [YEAR] VARCHAR(10),
     [MONTH] VARCHAR(10),
@@ -70,7 +70,7 @@ GO
 --Create table for FLIGHT_AIRLINES source
 -----------------------------------------------------------
 CREATE TABLE Airports_Stage (
-    IATA_Code VARCHAR(10) PRIMARY KEY,
+    IATA_Code VARCHAR(10),
     Airport NVARCHAR(500),
     City NVARCHAR(255),
     State VARCHAR(10),

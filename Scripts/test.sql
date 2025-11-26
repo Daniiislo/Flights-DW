@@ -42,7 +42,7 @@ use FLIGHT_FLIGHTS
 GO
 
 
-select count(*) from Flights_Source
+select * from Flights_Source
 
 truncate table Flights_Source
 
@@ -68,3 +68,14 @@ select * from Dim_Airports
 select * from Fact_Flights
 select * from Dim_Date
 select * from Dim_TimeBuckets
+
+-----------------------------------------------------
+use FLIGHT_DQ	
+go
+
+select * from DQ_RowRejected
+
+select * from DQ_ErrorLog
+
+truncate table DQ_RowRejected
+truncate table DQ_ErrorLog
