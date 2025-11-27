@@ -17,7 +17,7 @@ go
 
 select * from Airlines_Stage
 select * from Airports_Stage
-select * from Flights_Stage
+select count(*) from Flights_Stage where len(ORIGIN_AIRPORT) != 3
 
 truncate table airlines_stage
 
