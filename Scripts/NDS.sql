@@ -128,12 +128,17 @@ CREATE TABLE dbo.Flights_NDS (
     CONSTRAINT UQ_Flight_NDS_FlightNK UNIQUE (FlightNK, SourceID)
 );
 
--- 1) Restrict allowed Status values
+-- 1) Validate DayOfWeek is 1-7
+ALTER TABLE Flights_NDS
+ADD CONSTRAINT CK_Flights_NDS_DayOfWeek
+CHECK (DayOfWeek BETWEEN 1 AND 7);
+
+-- 2) Restrict allowed Status values
 ALTER TABLE Flights_NDS
 ADD CONSTRAINT CK_Flights_NDS_Status_Enum
 CHECK (Status IN ('OTP','Delayed','Cancelled','Diverted'));
 
--- 2) Cancellation reason only when Cancelled; otherwise must be NULL
+-- 3) Cancellation reason only when Cancelled; otherwise must be NULL
 ALTER TABLE Flights_NDS
 ADD CONSTRAINT CK_Flights_NDS_CancelReason_OnlyWhenCancelled
 CHECK (
@@ -141,7 +146,7 @@ CHECK (
     (Status <> 'Cancelled' AND CancellationReason IS NULL)
 );
 
--- 3) ArrivalDelay must align with Status semantic (OTP <= 15, Delayed > 15)
+-- 4) ArrivalDelay must align with Status semantic (OTP <= 15, Delayed > 15)
 --    Cancelled/Diverted must not carry ArrivalDelay
 ALTER TABLE Flights_NDS
 ADD CONSTRAINT CK_Flights_NDS_ArrivalDelay_ByStatus
@@ -151,7 +156,7 @@ CHECK (
  OR (Status IN ('Cancelled','Diverted') AND ArrivalDelay IS NULL)
 );
 
--- 4) ElapsedTime composition:
+-- 5) ElapsedTime composition:
 --    For OTP/Delayed: require all three components present and ElapsedTime = TaxiOut + AirTime + TaxiIn
 --    For Cancelled/Diverted: force all to NULL (no actual gate-to-gate timing)
 ALTER TABLE Flights_NDS
@@ -171,6 +176,35 @@ CHECK (
         AND TaxiIn    IS NULL
     )
 );
+
+-- 6) ScheduledDeparture and ScheduledArrival must always be present 
+ALTER TABLE Flights_NDS
+ADD CONSTRAINT CK_Flights_NDS_Scheduled_AlwaysPresent
+CHECK (
+    ScheduledDeparture IS NOT NULL
+    AND ScheduledArrival IS NOT NULL
+);
+
+-- 7) For Cancelled/Diverted flights, all key actual times must be NULL;
+--    For OTP/Delayed, actual times must NOT be NULL
+ALTER TABLE Flights_NDS
+ADD CONSTRAINT CK_Flights_NDS_Times_WhenCancelled
+CHECK (
+    (Status IN ('Cancelled','Diverted') AND
+        DepartureTime IS NULL AND
+        WheelsOff    IS NULL AND
+        WheelsOn     IS NULL AND
+        ArrivalTime  IS NULL
+    )
+ OR
+    (Status IN ('OTP','Delayed') AND
+        DepartureTime IS NOT NULL AND
+        WheelsOff    IS NOT NULL AND
+        WheelsOn     IS NOT NULL AND
+        ArrivalTime  IS NOT NULL
+    )
+);
+
 GO
 
 USE MASTER;

@@ -12,7 +12,7 @@ GO
 
 CREATE TABLE DQ_Rules (
     RuleID INT IDENTITY PRIMARY KEY,
-    RuleCode VARCHAR(50) NOT NULL,        -- BR001, BR002...
+    RuleCode VARCHAR(50) NOT NULL UNIQUE,        -- BR001, BR002...
     TableName NVARCHAR(200) NOT NULL,      -- Customer_Stage (là giá trị bảng nơi mà dữ liệu đang ở, vd trong của mình là bảng ở stage)
     ColumnName NVARCHAR(200) NULL,         -- Phone, Name...
     RuleDescription NVARCHAR(500),         -- Mô tả rule
@@ -35,21 +35,24 @@ VALUES
 
 ('BR004', 'Flights_Stage', 'AIRLINE', 'AIRLINE must be 2 characters', 'LEN(AIRLINE) <> 2', 'ERROR'),
 ('BR005', 'Flights_Stage', 'ORIGIN_AIRPORT', 'ORIGIN_AIRPORT must be 3 characters', 'LEN(ORIGIN_AIRPORT) <> 3', 'ERROR'),
-('BR006', 'Flights_Stage', 'DESTINATION_AIRPORT', 'DESTINATION_AIRPORT must be 2 characters', 'LEN(DESTINATION_AIRPORT) <> 3', 'ERROR'),
+('BR006', 'Flights_Stage', 'DESTINATION_AIRPORT', 'DESTINATION_AIRPORT must be 3 characters', 'LEN(DESTINATION_AIRPORT) <> 3', 'ERROR'),
 
-('BR007', 'Flights_Stage', 'AIRLINE', 'AIRLINE must exists in Airlines_NDS', 'AIRLINE (Stage) <> AirlineCode (NDS) || SourceID (Stage) <> SourceID (NDS)', 'ERROR'),
-('BR008', 'Flights_Stage', 'ORIGIN_AIRPORT', 'ORIGIN_AIRPORT must exists in Airports_NDS', 'ORIGIN_AIRPORT (Stage) <> AirportCode (NDS) || SourceID (Stage) <> SourceID (NDS)', 'ERROR'),
-('BR009', 'Flights_Stage', 'DESTINATION_AIRPORT', 'DESTINATION_AIRPORT must exists in Airports_NDS', 'DESTINATION_AIRPORT (Stage) <> AirportCode (NDS) || SourceID (Stage) <> SourceID (NDS)', 'ERROR'),
+('BR007', 'Flights_Stage', 'AIRLINE', 'AIRLINE must exist in Airlines_NDS', 'AIRLINE (Stage) <> AirlineCode (NDS) || SourceID (Stage) <> SourceID (NDS)', 'ERROR'),
+('BR008', 'Flights_Stage', 'ORIGIN_AIRPORT', 'ORIGIN_AIRPORT must exist in Airports_NDS', 'ORIGIN_AIRPORT (Stage) <> AirportCode (NDS) || SourceID (Stage) <> SourceID (NDS)', 'ERROR'),
+('BR009', 'Flights_Stage', 'DESTINATION_AIRPORT', 'DESTINATION_AIRPORT must exist in Airports_NDS', 'DESTINATION_AIRPORT (Stage) <> AirportCode (NDS) || SourceID (Stage) <> SourceID (NDS)', 'ERROR'),
 
-('BR0010', 'Flights_Stage', NULL, 'Check constraint CK_Flights_NDS_ArrivalDelay_ByStatus', '(DIVERTED||CANCELLED)&&!ISNULL(ARRIVAL_TIME)', 'ERROR'),
-('BR0011', 'Flights_Stage', NULL, 'Check constraint CK_Flights_NDS_Elapsed_Composition', '(Status IN (''OTP'',''Delayed'') AND (ELAPSED_TIME IS NULL OR TAXI_OUT IS NULL OR AIR_TIME IS NULL OR TAXI_IN IS NULL OR ElapsedTime <> TaxiOut + AirTime + TaxiIn)) OR (Status IN (''Cancelled'',''Diverted'') AND (ELAPSED_TIME IS NOT NULL OR TAXI_OUT IS NOT NULL OR AIR_TIME IS NOT NULL OR TAXI_IN IS NOT NULL))', 'ERROR'),
-('BR0012', 'Flights_Stage', NULL, 'Check constraint CK_Flights_NDS_ArrivalDelay_ByStatus', '(Status = ''Cancelled'' AND CancellationReason NOT IN (''A'',''B'',''C'')) OR (Status <> ''Cancelled'' AND CancellationReason IS NOT NULL)', 'ERROR'),
-('BR0013', 'Flights_Stage', 'SCHEDULED_DEPARTURE', 'SCHEDULED_DEPARTURE must be HHMM', 'LEN(SCHEDULED_DEPARTURE) <> 4 OR SCHEDULED_DEPARTURE NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
-('BR0014', 'Flights_Stage', 'DEPARTURE_TIME', 'DEPARTURE_TIME must be HHMM', 'LEN(DEPARTURE_TIME) <> 4 OR DEPARTURE_TIME NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
-('BR0015', 'Flights_Stage', 'WHEELS_OFF', 'WHEELS_OFF must be HHMM', 'LEN(WHEELS_OFF) <> 4 OR WHEELS_OFF NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
-('BR0016', 'Flights_Stage', 'WHEELS_ON', 'WHEELS_ON must be HHMM', 'LEN(WHEELS_ON) <> 4 OR WHEELS_ON NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
-('BR0017', 'Flights_Stage', 'SCHEDULED_ARRIVAL', 'SCHEDULED_ARRIVAL must be HHMM', 'LEN(SCHEDULED_ARRIVAL) <> 4 OR SCHEDULED_ARRIVAL NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
-('BR0018', 'Flights_Stage', 'ARRIVAL_TIME', 'ARRIVAL_TIME must be HHMM', 'LEN(ARRIVAL_TIME) <> 4 OR ARRIVAL_TIME NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR');
+('BR0010', 'Flights_Stage', 'DAY_OF_WEEK', 'DAY_OF_WEEK must between 1 and 7', 'DAY_OF_WEEK <1 || DAY_OF_WEEK >7', 'ERROR'),
+('BR0011', 'Flights_Stage', NULL, 'SCHEDULED_DEPARTURE and SCHEDULED_ARRIVAL must exist', 'ISNULL(SCHEDULED_DEPARTURE) || ISNULL(SCHEDULED_ARRIVAL)', 'ERROR'),
+('BR0012', 'Flights_Stage', NULL, 'Check constraint CK_Flights_NDS_ArrivalDelay_ByStatus', '(DIVERTED||CANCELLED)&&!ISNULL(ARRIVAL_TIME)', 'ERROR'),
+('BR0013', 'Flights_Stage', NULL, 'Check constraint CK_Flights_NDS_Elapsed_Composition', '(Status IN (''OTP'',''Delayed'') AND (ELAPSED_TIME IS NULL OR TAXI_OUT IS NULL OR AIR_TIME IS NULL OR TAXI_IN IS NULL OR ElapsedTime <> TaxiOut + AirTime + TaxiIn)) OR (Status IN (''Cancelled'',''Diverted'') AND (ELAPSED_TIME IS NOT NULL OR TAXI_OUT IS NOT NULL OR AIR_TIME IS NOT NULL OR TAXI_IN IS NOT NULL))', 'ERROR'),
+('BR0014', 'Flights_Stage', NULL, 'Check constraint CK_Flights_NDS_CancelReason_OnlyWhenCancelled', '(Status = ''Cancelled'' AND CancellationReason NOT IN (''A'',''B'',''C'')) OR (Status <> ''Cancelled'' AND CancellationReason IS NOT NULL)', 'ERROR'),
+('BR0015', 'Flights_Stage', NULL, 'Check constraint CK_Flights_NDS_Times_WhenCancelled', '(Status IN ("Cancelled","Diverted") && (!ISNULL(DEPARTURE_TIME) || !ISNULL(WHEELS_OFF) || !ISNULL(WHEELS_ON) || !ISNULL(ARRIVAL_TIME))) || (Status IN ("OTP","Delayed") && (ISNULL(DEPARTURE_TIME) || ISNULL(WHEELS_OFF) || ISNULL(WHEELS_ON) || ISNULL(ARRIVAL_TIME)))', 'ERROR'),
+('BR0016', 'Flights_Stage', 'SCHEDULED_DEPARTURE', 'SCHEDULED_DEPARTURE must be HHMM', 'LEN(SCHEDULED_DEPARTURE) <> 4 OR SCHEDULED_DEPARTURE NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
+('BR0017', 'Flights_Stage', 'DEPARTURE_TIME', 'DEPARTURE_TIME must be HHMM', 'LEN(DEPARTURE_TIME) <> 4 OR DEPARTURE_TIME NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
+('BR0018', 'Flights_Stage', 'WHEELS_OFF', 'WHEELS_OFF must be HHMM', 'LEN(WHEELS_OFF) <> 4 OR WHEELS_OFF NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
+('BR0019', 'Flights_Stage', 'WHEELS_ON', 'WHEELS_ON must be HHMM', 'LEN(WHEELS_ON) <> 4 OR WHEELS_ON NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
+('BR0020', 'Flights_Stage', 'SCHEDULED_ARRIVAL', 'SCHEDULED_ARRIVAL must be HHMM', 'LEN(SCHEDULED_ARRIVAL) <> 4 OR SCHEDULED_ARRIVAL NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
+('BR0021', 'Flights_Stage', 'ARRIVAL_TIME', 'ARRIVAL_TIME must be HHMM', 'LEN(ARRIVAL_TIME) <> 4 OR ARRIVAL_TIME NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR');
 
 ------------------------------------------------------------
 --DQ_RowRejected lưu trữ từng dòng dữ liệu có lỗi

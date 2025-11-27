@@ -73,9 +73,10 @@ select * from Dim_TimeBuckets
 use FLIGHT_DQ	
 go
 
-select * from DQ_RowRejected
+select * from DQ_RowRejected order by ErrorCode
 
 select * from DQ_ErrorLog
 
+truncate table DQ_Rules
 truncate table DQ_RowRejected
 truncate table DQ_ErrorLog
