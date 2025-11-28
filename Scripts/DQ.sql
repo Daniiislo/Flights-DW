@@ -52,7 +52,25 @@ VALUES
 ('BR0018', 'Flights_Stage', 'WHEELS_OFF', 'WHEELS_OFF must be HHMM', 'LEN(WHEELS_OFF) <> 4 OR WHEELS_OFF NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
 ('BR0019', 'Flights_Stage', 'WHEELS_ON', 'WHEELS_ON must be HHMM', 'LEN(WHEELS_ON) <> 4 OR WHEELS_ON NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
 ('BR0020', 'Flights_Stage', 'SCHEDULED_ARRIVAL', 'SCHEDULED_ARRIVAL must be HHMM', 'LEN(SCHEDULED_ARRIVAL) <> 4 OR SCHEDULED_ARRIVAL NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
-('BR0021', 'Flights_Stage', 'ARRIVAL_TIME', 'ARRIVAL_TIME must be HHMM', 'LEN(ARRIVAL_TIME) <> 4 OR ARRIVAL_TIME NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR');
+('BR0021', 'Flights_Stage', 'ARRIVAL_TIME', 'ARRIVAL_TIME must be HHMM', 'LEN(ARRIVAL_TIME) <> 4 OR ARRIVAL_TIME NOT LIKE ''[0-2][0-5][0-9][0-9]''', 'ERROR'),
+-- 1: IATA_code khác 3 ký tự => ERROR
+('BR0022', 'Airports_Stage', 'IATA_Code', 'IATA_code must have 3 character', 
+ 'LEN(LTRIM(RTRIM(IATA_Code))) <> 3', 'ERROR'),
+
+-- 2: IATA 3 ký tự nhưng không chứa digit (phải là chữ A-Z) => ERROR
+('BR0023', 'Airports_Stage', 'IATA_Code', 'IATA_code 3 character between A-Z (not contain digit/ special character)', 
+ 'IATA_Code NOT LIKE ''[A-Z][A-Z][A-Z]''', 'ERROR'),
+
+-- 3: Không được NULL
+ ('BR0024', 'Airports_Stage', '', 'Null column', '', 'ERROR'),
+
+-- 4: Longitude nằm trong [-180, 180]
+('BR0025', 'Airports_Stage', 'Longitude', N'Longitude between -180 .. 180', 
+ 'Longitude < -180 OR Longitude > 180', 'ERROR'),
+
+-- 5: Latitude nằm trong [-90, 90]
+('BR0026', 'Airports_Stage', 'Latitude', N'Latitude between -90 .. 90', 
+ 'Latitude < -90 OR Latitude > 90', 'ERROR');
 
 ------------------------------------------------------------
 --DQ_RowRejected lưu trữ từng dòng dữ liệu có lỗi
@@ -93,6 +111,8 @@ CREATE TABLE DQ_ErrorLog (
 ErrorCount lấy bằng component Row Count trong Data Flow
 → gắn vào biến User::ErrorCount.
 */
+
+
 
 USE MASTER
 GO

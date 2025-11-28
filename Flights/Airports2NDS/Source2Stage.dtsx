@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Source2Stage"
   DTS:PackageType="5"
-  DTS:VersionBuild="22"
-  DTS:VersionGUID="{1DD2F700-CA99-4F64-80F5-1AC69A79911A}">
+  DTS:VersionBuild="24"
+  DTS:VersionGUID="{92DA2603-3BEA-4B74-9C2F-D6A0DA041907}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="CET_Airports">
       <DTS:VariableValue
-        DTS:DataType="7">11/25/2025 5:04:21 PM</DTS:VariableValue>
+        DTS:DataType="7">11/28/2025 10:20:33 AM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -523,18 +523,6 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
                       cachedScale="6"
                       externalMetadataColumnId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
                       lineageId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].Columns[Longitude]" />
-                    <inputColumn
-                      refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].Columns[CreatedAt]"
-                      cachedDataType="dbTimeStamp"
-                      cachedName="CreatedAt"
-                      externalMetadataColumnId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
-                      lineageId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].Columns[CreatedAt]" />
-                    <inputColumn
-                      refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].Columns[UpdatedAt]"
-                      cachedDataType="dbTimeStamp"
-                      cachedName="UpdatedAt"
-                      externalMetadataColumnId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedAt]"
-                      lineageId="Package\Import Airports_Source to Airports_Stage\Airports_Source.Outputs[OLE DB Source Output].Columns[UpdatedAt]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -577,14 +565,6 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
                       name="Longitude"
                       precision="9"
                       scale="6" />
-                    <externalMetadataColumn
-                      refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[CreatedAt]"
-                      dataType="dbTimeStamp"
-                      name="CreatedAt" />
-                    <externalMetadataColumn
-                      refId="Package\Import Airports_Source to Airports_Stage\Airports_Stage.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedAt]"
-                      dataType="dbTimeStamp"
-                      name="UpdatedAt" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -737,7 +717,7 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="194.666666666667,42.6666666666667"
+          Size="194.5,42.5"
           Id="Package\Get LSET from Metadata"
           TopLeft="96.8749983515591,216.71665932099" />
         <NodeLayout
@@ -745,15 +725,15 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
           Id="Package\Import Airports_Source to Airports_Stage"
           TopLeft="60,300.499988532066" />
         <NodeLayout
-          Size="176,42.6666666666667"
+          Size="176,42.5"
           Id="Package\Set CET to Metadata"
           TopLeft="108.124997848645,60" />
         <NodeLayout
-          Size="181.333333333334,42.6666666666667"
+          Size="181.5,42.5"
           Id="Package\Set LSET to Metadata"
           TopLeft="101.874998128042,382.39998462677" />
         <NodeLayout
-          Size="219.333333333334,42"
+          Size="219.5,42"
           Id="Package\Truncate table Airports_Stage"
           TopLeft="85.6249988544731,139.299996218681" />
         <EdgeLayout
@@ -851,13 +831,13 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
     design-time-name="Package\Import Airports_Source to Airports_Stage">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="148,42"
           Id="Package\Import Airports_Source to Airports_Stage\Airports_Stage"
           TopLeft="227.849696080223,185.040863723168" />
         <NodeLayout
-          Size="153.333333333334,42"
+          Size="153.5,42"
           Id="Package\Import Airports_Source to Airports_Stage\Airports_Source"
           TopLeft="227.499989829958,72.1833311947188" />
         <EdgeLayout
@@ -879,7 +859,9 @@ WHERE (CreatedAt &gt;= ?) AND (CreatedAt &lt; ?) OR
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
