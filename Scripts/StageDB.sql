@@ -76,12 +76,9 @@ CREATE TABLE Airports_Stage (
     State VARCHAR(10),
     Country NVARCHAR(255),
     Latitude DECIMAL(9,6),
-    Longitude DECIMAL(9,6),
-    CreatedAt DATETIME,
-    UpdatedAt DATETIME
+    Longitude DECIMAL(9,6)
 );
 GO
-
 
 
 
