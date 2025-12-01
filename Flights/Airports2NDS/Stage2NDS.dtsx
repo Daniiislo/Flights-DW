@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Stage2NDS"
   DTS:PackageType="5"
-  DTS:VersionBuild="49"
-  DTS:VersionGUID="{FE44FF6A-15C0-46A0-9E3F-57E43ECB563C}">
+  DTS:VersionBuild="50"
+  DTS:VersionGUID="{6C531ABE-30D5-4A40-AE59-E22F83C283E0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -124,6 +124,42 @@
           <SQLTask:ResultBinding
             SQLTask:ResultName="SourceID"
             SQLTask:DtsVariableName="User::SourceID" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Insert into DQ_ErrorLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8f867b8c-046e-4d9d-a1d2-c08accbc9aff}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Insert into DQ_ErrorLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{306845E8-2B04-4134-8317-821F4E578175}"
+          SQLTask:SqlStatementSource="INSERT INTO DQ_ErrorLog (BatchID, PackageName, SourceTable, TargetTable, ErrorCount) &#xA;VALUES (?, ?, 'Airports_Stage', 'Airports_NDS', ?)&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::BatchID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::ErrorCount"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
@@ -5148,12 +5184,12 @@ WHERE AirportCode = ? and SourceID=?</property>
               name="Derived Column Output"
               startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Null case.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output7]"
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output6]"
               endId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2]"
               name="Derived Column Output"
               startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output6]"
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output7]"
               endId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1]"
               name="Derived Column Output"
               startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output]" />
@@ -5208,12 +5244,12 @@ WHERE AirportCode = ? and SourceID=?</property>
               name="Row Count Output 1"
               startId="Package\Load Airports_Stage to Airports_NDS\ErrorCount.Outputs[Row Count Output 1]" />
             <path
-              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 11]"
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 1]"
               endId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2]"
               name="Union All Output 1"
               startId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1]" />
             <path
-              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 1]"
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 11]"
               endId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1]"
               name="Union All Output 1"
               startId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1]" />
@@ -5249,6 +5285,14 @@ WHERE AirportCode = ? and SourceID=?</property>
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 1"
       DTS:To="Package\Get SourceID from SourceSystem" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{159AB72C-B6D4-4659-AFFD-90E57561ABC1}"
+      DTS:From="Package\Load Airports_Stage to Airports_NDS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Insert into DQ_ErrorLog" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -5318,6 +5362,32 @@ WHERE AirportCode = ? and SourceID=?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="192,42"
+          Id="Package\Insert into DQ_ErrorLog"
+          TopLeft="333.833333333333,369.599995536804" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="429.416666554908,324.599995536804">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.9999999999999"
+              Start="0,0"
+              End="0,37.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -5339,9 +5409,17 @@ WHERE AirportCode = ? and SourceID=?</property>
           Id="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Null case"
           TopLeft="695.809523809524,214.396825396825" />
         <NodeLayout
+          Size="178,42"
+          Id="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS"
+          TopLeft="19.6031746031747,659.960317460317" />
+        <NodeLayout
           Size="120,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Union All"
           TopLeft="1293.22222222222,213.888888888889" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\Load Airports_Stage to Airports_NDS\Union All 1"
+          TopLeft="890,568" />
         <NodeLayout
           Size="272,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Incorrect format case"
@@ -5350,10 +5428,6 @@ WHERE AirportCode = ? and SourceID=?</property>
           Size="282,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid IATA_Code case"
           TopLeft="662.507936507937,298.650793650793" />
-        <NodeLayout
-          Size="178,42"
-          Id="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS"
-          TopLeft="19.6031746031747,659.960317460317" />
         <NodeLayout
           Size="148,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Airports_Stage"
@@ -5391,9 +5465,103 @@ WHERE AirportCode = ? and SourceID=?</property>
           Id="Package\Load Airports_Stage to Airports_NDS\Lookup IATA_Code in Airports_NDS"
           TopLeft="151.269841269842,451.626984126985" />
         <NodeLayout
+          Size="130,42"
+          Id="Package\Load Airports_Stage to Airports_NDS\Union All 2"
+          TopLeft="1305.22222222222,561.555555555556" />
+        <NodeLayout
           Size="248,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add CreatedAt, UpdatedAt columns"
           TopLeft="307.380579162589,569.832352955347" />
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Valid data]"
+          TopLeft="270.777777777778,268.285714285714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,183.341269841271"
+              Start="0,0"
+              End="0,175.841269841271">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,175.841269841271" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-22.62154296875,83.0461232018855,45.2430859375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 12]"
+          TopLeft="1371.72222222222,603.555555555556">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.25"
+              Start="0,0"
+              End="0,32.75">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.75" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 11]"
+          TopLeft="1371.05555555556,255.888888888889">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,305.666666666667"
+              Start="0,0"
+              End="0,298.166666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,298.166666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 1]"
+          TopLeft="1020,585.777777777778">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="285.222222222222,0"
+              Start="0,0"
+              End="277.722222222222,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="277.722222222222,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Row Count Output 1]"
           TopLeft="1374.30555555556,773.444444444445">
@@ -5703,6 +5871,74 @@ WHERE AirportCode = ? and SourceID=?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output7]"
+          TopLeft="795.785714285715,513.928571428571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="138.880952380952,54.071428571429"
+              Start="0,0"
+              End="138.880952380952,46.571428571429">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.0484151107254" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.0484151107254"
+                    Point2="0,32.0484151107254"
+                    Point3="4,32.0484151107254" />
+                  <mssgle:LineSegment
+                    End="134.880952380952,32.0484151107254" />
+                  <mssgle:CubicBezierSegment
+                    Point1="134.880952380952,32.0484151107254"
+                    Point2="138.880952380952,32.0484151107254"
+                    Point3="138.880952380952,36.0484151107254" />
+                  <mssgle:LineSegment
+                    End="138.880952380952,46.571428571429" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output6]"
+          TopLeft="1103.92857142857,516.785714285714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-128.595238095239,51.214285714286"
+              Start="0,0"
+              End="-128.595238095239,43.714285714286">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.3549717759446" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.3549717759446"
+                    Point2="0,30.3549717759446"
+                    Point3="-4,30.3549717759446" />
+                  <mssgle:LineSegment
+                    End="-124.595238095239,30.3549717759446" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-124.595238095239,30.3549717759446"
+                    Point2="-128.595238095239,30.3549717759446"
+                    Point3="-128.595238095239,34.3549717759446" />
+                  <mssgle:LineSegment
+                    End="-128.595238095239,43.714285714286" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output5]"
           TopLeft="908.809523809524,235.142857142857">
           <EdgeLayout.Curve>
@@ -5850,172 +6086,6 @@ WHERE AirportCode = ? and SourceID=?</property>
                   Capacity="5">
                   <mssgle:LineSegment
                     End="0,37.209960884992" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Valid data]"
-          TopLeft="270.777777777778,268.285714285714">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,183.341269841271"
-              Start="0,0"
-              End="0,175.841269841271">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,175.841269841271" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-22.62154296875,83.0461232018855,45.2430859375,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="130,42"
-          Id="Package\Load Airports_Stage to Airports_NDS\Union All 1"
-          TopLeft="890,568" />
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output6]"
-          TopLeft="795.785714285715,513.928571428571">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="138.880952380952,54.071428571429"
-              Start="0,0"
-              End="138.880952380952,46.571428571429">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,28.0484151107254" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,28.0484151107254"
-                    Point2="0,32.0484151107254"
-                    Point3="4,32.0484151107254" />
-                  <mssgle:LineSegment
-                    End="134.880952380952,32.0484151107254" />
-                  <mssgle:CubicBezierSegment
-                    Point1="134.880952380952,32.0484151107254"
-                    Point2="138.880952380952,32.0484151107254"
-                    Point3="138.880952380952,36.0484151107254" />
-                  <mssgle:LineSegment
-                    End="138.880952380952,46.571428571429" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output7]"
-          TopLeft="1103.92857142857,516.785714285714">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-128.595238095239,51.214285714286"
-              Start="0,0"
-              End="-128.595238095239,43.714285714286">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,26.3549717759446" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,26.3549717759446"
-                    Point2="0,30.3549717759446"
-                    Point3="-4,30.3549717759446" />
-                  <mssgle:LineSegment
-                    End="-124.595238095239,30.3549717759446" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-124.595238095239,30.3549717759446"
-                    Point2="-128.595238095239,30.3549717759446"
-                    Point3="-128.595238095239,34.3549717759446" />
-                  <mssgle:LineSegment
-                    End="-128.595238095239,43.714285714286" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="130,42"
-          Id="Package\Load Airports_Stage to Airports_NDS\Union All 2"
-          TopLeft="1305.22222222222,561.555555555556" />
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 1]"
-          TopLeft="1371.05555555556,255.888888888889">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,305.666666666667"
-              Start="0,0"
-              End="0,298.166666666667">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,298.166666666667" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 11]"
-          TopLeft="1020,585.777777777778">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="285.222222222222,0"
-              Start="0,0"
-              End="277.722222222222,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="277.722222222222,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 12]"
-          TopLeft="1371.72222222222,603.555555555556">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,40.25"
-              Start="0,0"
-              End="0,32.75">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,32.75" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
