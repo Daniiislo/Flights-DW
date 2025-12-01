@@ -31,6 +31,7 @@ VALUES
 --Airlines
 ('BR001', 'Airlines_Stage', 'IATA_Code', 'IATA Code for Airline must be 2 characters', 'LEN(IATA_Code) <> 2', 'ERROR'),
 ('BR002', 'Airlines_Stage', '', 'Null column', '', 'ERROR'),
+('BR0026', 'Airports_Stage', 'IATA_Code', 'IATA_code must have 2 characters between A-Z (not contain digit/ special character)', 'IATA_Code NOT LIKE ''[A-Z][A-Z]''', 'ERROR'),
 
 --Flights
 ('BR003', 'Flights_Stage', 'AIRLINE', 'AIRLINE must be 2 characters', 'LEN(AIRLINE) <> 2', 'ERROR'),

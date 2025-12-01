@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Stage2NDS"
   DTS:PackageType="5"
-  DTS:VersionBuild="77"
-  DTS:VersionGUID="{7D9DA3A2-F8F6-4BE2-A708-27BB4919B8BB}">
+  DTS:VersionBuild="82"
+  DTS:VersionGUID="{05A823FB-9086-404D-A68E-84686AED04F0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -177,6 +177,238 @@
         <pipeline
           version="1">
           <components>
+            <component
+              refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add data for DQ in Incorrect format IATA_Code case"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Inputs[Derived Column Input].Columns[IATA_Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="IATA_Code"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Inputs[Derived Column Input].Columns[Airline]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Airline"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[Airline]" />
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Inputs[Derived Column Input].Columns[SourceID]"
+                      cachedDataType="i4"
+                      cachedName="SourceID"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[BatchID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[BatchID]"
+                      name="BatchID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[User::BatchID]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[User::BatchID]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[PackageName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="9"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[PackageName]"
+                      name="PackageName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[System::PackageName]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[System::PackageName]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[ExecutionID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="38"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[ExecutionID]"
+                      name="ExecutionID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[System::ExecutionInstanceGUID]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[System::ExecutionInstanceGUID]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[SourceTable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="14"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[SourceTable]"
+                      name="SourceTable"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"Airlines_Stage"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Airlines_Stage"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[TargetTable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="12"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[TargetTable]"
+                      name="TargetTable"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"Airlines_NDS"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Airlines_NDS"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[RuleCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[RuleCode]"
+                      name="RuleCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,50,1252)("BR0026")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,50,1252)("BR0026")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[RowData]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="328"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[RowData]"
+                      name="RowData"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"{" + "\"IATA_Code\":\"" + #{Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]} + "\"," + "\"Airline\":\"" + #{Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[Airline]} + "\"," + "\"SourceID\":\"" + (DT_WSTR,20)#{Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]} + "\"" + "}"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"{" + "\"IATA_Code\":\"" + IATA_Code + "\"," + "\"Airline\":\"" + Airline + "\"," + "\"SourceID\":\"" + (DT_WSTR,20)SourceID + "\"" + "}"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
             <component
               refId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Invalid IATA_Code case"
               componentClassID="Microsoft.DerivedColumn"
@@ -943,27 +1175,27 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load Airlines_Stage to Airlines_NDS\Check"
+              refId="Package\Load Airlines_Stage to Airlines_NDS\Check data"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="Check"
+              name="Check data"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check.Inputs[Conditional Split Input]"
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load Airlines_Stage to Airlines_NDS\Check.Inputs[Conditional Split Input].Columns[IATA_Code]"
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Inputs[Conditional Split Input].Columns[IATA_Code]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="IATA_Code"
                       lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]" />
                     <inputColumn
-                      refId="Package\Load Airlines_Stage to Airlines_NDS\Check.Inputs[Conditional Split Input].Columns[Airline]"
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Inputs[Conditional Split Input].Columns[Airline]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Airline"
@@ -974,13 +1206,13 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Invalid IATA_Code]"
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Invalid IATA_Code]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="Invalid IATA_Code"
-                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Check.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
@@ -1002,13 +1234,13 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Null column]"
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Null column]"
                   description="Output 2 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="Null column"
-                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Check.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
@@ -1030,11 +1262,39 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Valid data]"
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Incorrect format IATA_Code]"
+                  description="Output 3 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Incorrect format IATA_Code"
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[LEN]([TRIM](#{Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]})) == 2 &amp;&amp; ([UPPER]([SUBSTRING](#{Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]},1,1)) &lt; "A" || [UPPER]([SUBSTRING](#{Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]},1,1)) &gt; "Z" || [UPPER]([SUBSTRING](#{Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]},2,1)) &lt; "A" || [UPPER]([SUBSTRING](#{Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]},2,1)) &gt; "Z")</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">LEN(TRIM(IATA_Code)) == 2 &amp;&amp; (UPPER(SUBSTRING(IATA_Code,1,1)) &lt; "A" || UPPER(SUBSTRING(IATA_Code,1,1)) &gt; "Z" || UPPER(SUBSTRING(IATA_Code,2,1)) &lt; "A" || UPPER(SUBSTRING(IATA_Code,2,1)) &gt; "Z")</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">2</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Valid data]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   name="Valid data"
-                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Check.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -1043,23 +1303,23 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Conditional Split Error Output]"
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Check.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1521,7 +1781,7 @@ where [refTable].[AirlineCode] = ? and [refTable].[SourceID] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\Load Airlines_Stage to Airlines_NDS\745:invalid};#{Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]};</property>
+                  name="ParameterMap">#{Package\Load Airlines_Stage to Airlines_NDS\3529:invalid};#{Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -2174,6 +2434,180 @@ where [refTable].[RuleCode] = ?</property>
                   <externalMetadataColumns />
                 </input>
                 <input
+                  refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4]"
+                  hasSideEffects="true"
+                  name="Union All Input 4">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[IATA_Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="IATA_Code"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[IATA_Code]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[Airline]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Airline"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage.Outputs[OLE DB Source Output].Columns[Airline]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[Airline]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[SourceID]"
+                      cachedDataType="i4"
+                      cachedName="SourceID"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[SourceID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[CreatedAt]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="CreatedAt"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[CreatedAt]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[CreatedAt]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[UpdatedAt]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="UpdatedAt"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[UpdatedAt]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[UpdatedAt]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[BatchID]"
+                      cachedDataType="i4"
+                      cachedName="BatchID"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[BatchID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[BatchID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[PackageName]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="PackageName"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[PackageName]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[PackageName]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[ExecutionID]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="ExecutionID"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[ExecutionID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[ExecutionID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[SourceTable]"
+                      cachedDataType="wstr"
+                      cachedLength="14"
+                      cachedName="SourceTable"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[SourceTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[SourceTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[TargetTable]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="TargetTable"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[TargetTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[TargetTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[RuleCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RuleCode"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[RuleCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[RuleCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4].Columns[RowData]"
+                      cachedDataType="wstr"
+                      cachedLength="328"
+                      cachedName="RowData"
+                      lineageId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output].Columns[RowData]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airlines_Stage to Airlines_NDS\Union All.Outputs[Union All Output 1].Columns[RowData]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
                   refId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 3]"
                   dangling="true"
                   hasSideEffects="true"
@@ -2408,14 +2842,24 @@ WHERE AirlineSK = ?</property>
               startId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Invalid IATA_Code case.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output2]"
-              endId="Package\Load Airlines_Stage to Airlines_NDS\Check.Inputs[Conditional Split Input]"
+              endId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Inputs[Conditional Split Input]"
               name="Derived Column Output"
               startId="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output3]"
+              endId="Package\Load Airlines_Stage to Airlines_NDS\Union All.Inputs[Union All Input 4]"
+              name="Derived Column Output"
+              startId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Incorrect format IATA_Code]"
+              endId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case.Inputs[Derived Column Input]"
+              name="Incorrect format IATA_Code"
+              startId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Incorrect format IATA_Code]" />
             <path
               refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Invalid IATA_Code]"
               endId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Invalid IATA_Code case.Inputs[Derived Column Input]"
               name="Invalid IATA_Code"
-              startId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Invalid IATA_Code]" />
+              startId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Invalid IATA_Code]" />
             <path
               refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup Match Output]"
               endId="Package\Load Airlines_Stage to Airlines_NDS\Update airline in Airlines_NDS.Inputs[OLE DB Command Input]"
@@ -2435,7 +2879,7 @@ WHERE AirlineSK = ?</property>
               refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Null column]"
               endId="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Null case.Inputs[Derived Column Input]"
               name="Null column"
-              startId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Null column]" />
+              startId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Null column]" />
             <path
               refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[OLE DB Source Output]"
               endId="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Inputs[Derived Column Input]"
@@ -2455,7 +2899,7 @@ WHERE AirlineSK = ?</property>
               refId="Package\Load Airlines_Stage to Airlines_NDS.Paths[Valid data]"
               endId="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS.Inputs[Lookup Input]"
               name="Valid data"
-              startId="Package\Load Airlines_Stage to Airlines_NDS\Check.Outputs[Valid data]" />
+              startId="Package\Load Airlines_Stage to Airlines_NDS\Check data.Outputs[Valid data]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -2500,6 +2944,14 @@ WHERE AirlineSK = ?</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
+          Size="151,42"
+          Id="Package\Create BatchID"
+          TopLeft="600,2" />
+        <NodeLayout
+          Size="255,43"
+          Id="Package\Get SourceID from SourceSystem"
+          TopLeft="548,79" />
+        <NodeLayout
           Size="192,42"
           Id="Package\Insert into DQ_ErrorLog"
           TopLeft="589,257" />
@@ -2529,14 +2981,6 @@ WHERE AirlineSK = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="151,42"
-          Id="Package\Create BatchID"
-          TopLeft="600,2" />
-        <NodeLayout
-          Size="255,43"
-          Id="Package\Get SourceID from SourceSystem"
-          TopLeft="548,79" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="675.5,44">
@@ -2592,14 +3036,14 @@ WHERE AirlineSK = ?</property>
         <NodeLayout
           Size="213,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Null case"
-          TopLeft="914,239" />
+          TopLeft="908,225" />
         <NodeLayout
           Size="255,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Lookup ErrorMessage from DQ_Rules"
-          TopLeft="1399,318" />
+          TopLeft="1421,320" />
         <NodeLayout
-          Size="107,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Check"
+          Size="131,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Check data"
           TopLeft="581,325" />
         <NodeLayout
           Size="299,42"
@@ -2608,15 +3052,15 @@ WHERE AirlineSK = ?</property>
         <NodeLayout
           Size="121,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Union All"
-          TopLeft="1189,320" />
+          TopLeft="1244,324" />
         <NodeLayout
           Size="219,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Update airline in Airlines_NDS"
-          TopLeft="339,559" />
+          TopLeft="341,617" />
         <NodeLayout
           Size="161,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\DQ_RowRejected"
-          TopLeft="1450,556" />
+          TopLeft="1472,558" />
         <NodeLayout
           Size="145,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage"
@@ -2624,22 +3068,22 @@ WHERE AirlineSK = ?</property>
         <NodeLayout
           Size="130,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\ErrorCount"
-          TopLeft="1465,459" />
+          TopLeft="1487,461" />
         <NodeLayout
           Size="191,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS"
-          TopLeft="721,560" />
+          TopLeft="723,618" />
         <NodeLayout
           Size="233,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS"
-          TopLeft="508,438" />
+          TopLeft="510,496" />
         <NodeLayout
           Size="282,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Invalid IATA_Code case"
-          TopLeft="884,398" />
+          TopLeft="885,327" />
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup Match Output1]"
-          TopLeft="1528.25,360">
+          TopLeft="1550.25,362">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2663,7 +3107,7 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup Match Output]"
-          TopLeft="587,480">
+          TopLeft="589,538">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2699,43 +3143,31 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Invalid IATA_Code]"
-          TopLeft="651,367">
+          TopLeft="712,347">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="328.333333333333,31"
+              EndConnector="173,0"
               Start="0,0"
-              End="328.333333333333,23.5">
+              End="165.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,11.6752713879555" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,11.6752713879555"
-                    Point2="0,15.6752713879555"
-                    Point3="4,15.6752713879555" />
-                  <mssgle:LineSegment
-                    End="324.333333333333,15.6752713879555" />
-                  <mssgle:CubicBezierSegment
-                    Point1="324.333333333333,15.6752713879555"
-                    Point2="328.333333333333,15.6752713879555"
-                    Point3="328.333333333333,19.6752713879555" />
-                  <mssgle:LineSegment
-                    End="328.333333333333,23.5" />
+                    End="165.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="122.503717447916,20.6752713879555,83.3258984375,11.0625"
+              BoundingBox="41.08705078125,5,83.3258984375,11.0625"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output2]"
-          TopLeft="621.25,268">
+          TopLeft="625.25,268">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2757,30 +3189,18 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output1]"
-          TopLeft="1070.66666666667,398">
+          TopLeft="1167,346.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="178.833333333333,-36"
+              EndConnector="77,0"
               Start="0,0"
-              End="178.833333333333,-28.5">
+              End="69.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-10.5218617771509" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-10.5218617771509"
-                    Point2="0,-14.5218617771509"
-                    Point3="4,-14.5218617771509" />
-                  <mssgle:LineSegment
-                    End="174.833333333333,-14.5218617771509" />
-                  <mssgle:CubicBezierSegment
-                    Point1="174.833333333333,-14.5218617771509"
-                    Point2="178.833333333333,-14.5218617771509"
-                    Point3="178.833333333333,-18.5218617771509" />
-                  <mssgle:LineSegment
-                    End="178.833333333333,-28.5" />
+                    End="69.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2791,30 +3211,30 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output]"
-          TopLeft="1054.66666666667,281">
+          TopLeft="1048.66666666667,267">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="194.833333333333,39"
+              EndConnector="255.833333333333,57"
               Start="0,0"
-              End="194.833333333333,31.5">
+              End="255.833333333333,49.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,11.7744641192917" />
+                    End="0,19.0549860205032" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,11.7744641192917"
-                    Point2="0,15.7744641192917"
-                    Point3="4,15.7744641192917" />
+                    Point1="0,19.0549860205032"
+                    Point2="0,23.0549860205032"
+                    Point3="4,23.0549860205032" />
                   <mssgle:LineSegment
-                    End="190.833333333333,15.7744641192917" />
+                    End="251.833333333333,23.0549860205032" />
                   <mssgle:CubicBezierSegment
-                    Point1="190.833333333333,15.7744641192917"
-                    Point2="194.833333333333,15.7744641192917"
-                    Point3="194.833333333333,19.7744641192917" />
+                    Point1="251.833333333333,23.0549860205032"
+                    Point2="255.833333333333,23.0549860205032"
+                    Point3="255.833333333333,27.0549860205032" />
                   <mssgle:LineSegment
-                    End="194.833333333333,31.5" />
+                    End="255.833333333333,49.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2825,42 +3245,42 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Valid data]"
-          TopLeft="621.25,367">
+          TopLeft="626.25,367">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,71"
+              EndConnector="0,129"
               Start="0,0"
-              End="0,63.5">
+              End="0,121.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,63.5" />
+                    End="0,121.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-22.62154296875,26.87548828125,45.2430859375,9.7490234375"
+              BoundingBox="-22.62154296875,55.87548828125,45.2430859375,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Union All Output 1]"
-          TopLeft="1310,340">
+          TopLeft="1365,343">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="89,0"
+              EndConnector="56,0"
               Start="0,0"
-              End="81.5,0">
+              End="48.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="81.5,0" />
+                    End="48.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2871,7 +3291,7 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Row Count Output 1]"
-          TopLeft="1530.25,501">
+          TopLeft="1552.25,503">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2915,43 +3335,43 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Null column]"
-          TopLeft="651,325">
+          TopLeft="667,325">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="335.333333333333,-44"
+              EndConnector="313.333333333333,-58"
               Start="0,0"
-              End="335.333333333333,-36.5">
+              End="313.333333333333,-50.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-18.199052537237" />
+                    End="0,-25.1663460529537" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,-18.199052537237"
-                    Point2="0,-22.199052537237"
-                    Point3="4,-22.199052537237" />
+                    Point1="0,-25.1663460529537"
+                    Point2="0,-29.1663460529537"
+                    Point3="4,-29.1663460529537" />
                   <mssgle:LineSegment
-                    End="331.333333333333,-22.199052537237" />
+                    End="309.333333333333,-29.1663460529537" />
                   <mssgle:CubicBezierSegment
-                    Point1="331.333333333333,-22.199052537237"
-                    Point2="335.333333333333,-22.199052537237"
-                    Point3="335.333333333333,-26.199052537237" />
+                    Point1="309.333333333333,-29.1663460529537"
+                    Point2="313.333333333333,-29.1663460529537"
+                    Point3="313.333333333333,-33.1663460529537" />
                   <mssgle:LineSegment
-                    End="335.333333333333,-36.5" />
+                    End="313.333333333333,-50.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="141.424733072916,-17.199052537237,52.4838671875,9.7490234375"
+              BoundingBox="130.424733072917,-24.1663460529537,52.4838671875,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup No Match Output]"
-          TopLeft="662,480">
+          TopLeft="664,538">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2983,6 +3403,80 @@ WHERE AirlineSK = ?</property>
             <mssgm:EdgeLabel
               BoundingBox="21.44361328125,37.3273657289003,111.6127734375,11.609375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="328,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case"
+          TopLeft="857,431" />
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Incorrect format IATA_Code]"
+          TopLeft="667,367">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="300.666666666667,64"
+              Start="0,0"
+              End="300.666666666667,56.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.2872897962904" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.2872897962904"
+                    Point2="0,32.2872897962904"
+                    Point3="4,32.2872897962904" />
+                  <mssgle:LineSegment
+                    End="296.666666666667,32.2872897962904" />
+                  <mssgle:CubicBezierSegment
+                    Point1="296.666666666667,32.2872897962904"
+                    Point2="300.666666666667,32.2872897962904"
+                    Point3="300.666666666667,36.2872897962904" />
+                  <mssgle:LineSegment
+                    End="300.666666666667,56.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="87.4503841145833,37.2872897962904,125.7658984375,11.111328125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output3]"
+          TopLeft="1074.33333333333,431">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="230.166666666667,-65"
+              Start="0,0"
+              End="230.166666666667,-57.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-22.1893203883495" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-22.1893203883495"
+                    Point2="0,-26.1893203883495"
+                    Point3="4,-26.1893203883495" />
+                  <mssgle:LineSegment
+                    End="226.166666666667,-26.1893203883495" />
+                  <mssgle:CubicBezierSegment
+                    Point1="226.166666666667,-26.1893203883495"
+                    Point2="230.166666666667,-26.1893203883495"
+                    Point3="230.166666666667,-30.1893203883495" />
+                  <mssgle:LineSegment
+                    End="230.166666666667,-57.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

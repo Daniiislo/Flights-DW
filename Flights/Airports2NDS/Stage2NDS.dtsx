@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Stage2NDS"
   DTS:PackageType="5"
-  DTS:VersionBuild="40"
-  DTS:VersionGUID="{9A64E067-BB0A-4D23-B767-192C22BAA2E3}">
+  DTS:VersionBuild="49"
+  DTS:VersionGUID="{FE44FF6A-15C0-46A0-9E3F-57E43ECB563C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -2235,35 +2235,35 @@
                       cachedDataType="i4"
                       cachedName="BatchID"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].ExternalColumns[BatchID]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[BatchID]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[BatchID]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].Columns[PackageName]"
                       cachedDataType="wstr"
                       cachedLength="9"
                       cachedName="PackageName"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[PackageName]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[PackageName]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].Columns[ExecutionID]"
                       cachedDataType="wstr"
                       cachedLength="38"
                       cachedName="ExecutionID"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].ExternalColumns[ExecutionID]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[ExecutionID]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[ExecutionID]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].Columns[SourceTable]"
                       cachedDataType="wstr"
                       cachedLength="14"
                       cachedName="SourceTable"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].ExternalColumns[SourceTable]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[SourceTable]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[SourceTable]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].Columns[TargetTable]"
                       cachedDataType="wstr"
                       cachedLength="12"
                       cachedName="TargetTable"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].ExternalColumns[TargetTable]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[TargetTable]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[TargetTable]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].Columns[RuleCode]"
                       cachedCodepage="1252"
@@ -2271,7 +2271,7 @@
                       cachedLength="50"
                       cachedName="RuleCode"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RuleCode]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RuleCode]" />
                     <inputColumn
                       refId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].Columns[RuleDescription]"
                       cachedDataType="wstr"
@@ -2285,7 +2285,7 @@
                       cachedLength="1447"
                       cachedName="RowData"
                       externalMetadataColumnId="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected.Inputs[OLE DB Destination Input].ExternalColumns[RowData]"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RowData]" />
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RowData]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -2711,7 +2711,7 @@ where [refTable].[RuleCode] = ?</property>
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="RuleCode"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RuleCode]">
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RuleCode]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -3630,448 +3630,6 @@ where [refTable].[AirportCode] = ? and [refTable].[SourceID] = ?</property>
                   <externalMetadataColumns />
                 </input>
                 <input
-                  refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4]"
-                  hasSideEffects="true"
-                  name="Union All Input 4">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[IATA_Code]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="50"
-                      cachedName="IATA_Code"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[IATA_Code]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[Airport]"
-                      cachedDataType="wstr"
-                      cachedLength="500"
-                      cachedName="Airport"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Airport]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Airport]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[City]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="City"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[City]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[City]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[State]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="255"
-                      cachedName="State"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[State]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[State]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[Country]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="Country"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Country]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Country]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[Latitude]"
-                      cachedDataType="numeric"
-                      cachedName="Latitude"
-                      cachedPrecision="9"
-                      cachedScale="6"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Latitude]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Latitude]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[Longitude]"
-                      cachedDataType="numeric"
-                      cachedName="Longitude"
-                      cachedPrecision="9"
-                      cachedScale="6"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Longitude]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Longitude]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[SourceID]"
-                      cachedDataType="i4"
-                      cachedName="SourceID"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add SourceID column.Outputs[Derived Column Output].Columns[SourceID]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[SourceID]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[BatchID]"
-                      cachedDataType="i4"
-                      cachedName="BatchID"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[BatchID]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[BatchID]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[PackageName]"
-                      cachedDataType="wstr"
-                      cachedLength="9"
-                      cachedName="PackageName"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[PackageName]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[PackageName]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[ExecutionID]"
-                      cachedDataType="wstr"
-                      cachedLength="38"
-                      cachedName="ExecutionID"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[ExecutionID]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[ExecutionID]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[SourceTable]"
-                      cachedDataType="wstr"
-                      cachedLength="14"
-                      cachedName="SourceTable"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[SourceTable]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[SourceTable]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[TargetTable]"
-                      cachedDataType="wstr"
-                      cachedLength="12"
-                      cachedName="TargetTable"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[TargetTable]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[TargetTable]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[RuleCode]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="50"
-                      cachedName="RuleCode"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[RuleCode]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RuleCode]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4].Columns[RowData]"
-                      cachedDataType="wstr"
-                      cachedLength="1447"
-                      cachedName="RowData"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[RowData]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RowData]}</property>
-                      </properties>
-                    </inputColumn>
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-                <input
-                  refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5]"
-                  hasSideEffects="true"
-                  name="Union All Input 5">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[IATA_Code]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="50"
-                      cachedName="IATA_Code"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[IATA_Code]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[Airport]"
-                      cachedDataType="wstr"
-                      cachedLength="500"
-                      cachedName="Airport"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Airport]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Airport]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[City]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="City"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[City]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[City]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[State]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="255"
-                      cachedName="State"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[State]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[State]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[Country]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="Country"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Country]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Country]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[Latitude]"
-                      cachedDataType="numeric"
-                      cachedName="Latitude"
-                      cachedPrecision="9"
-                      cachedScale="6"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Latitude]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Latitude]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[Longitude]"
-                      cachedDataType="numeric"
-                      cachedName="Longitude"
-                      cachedPrecision="9"
-                      cachedScale="6"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Longitude]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Longitude]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[SourceID]"
-                      cachedDataType="i4"
-                      cachedName="SourceID"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add SourceID column.Outputs[Derived Column Output].Columns[SourceID]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[SourceID]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[BatchID]"
-                      cachedDataType="i4"
-                      cachedName="BatchID"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[BatchID]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[BatchID]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[PackageName]"
-                      cachedDataType="wstr"
-                      cachedLength="9"
-                      cachedName="PackageName"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[PackageName]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[PackageName]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[ExecutionID]"
-                      cachedDataType="wstr"
-                      cachedLength="38"
-                      cachedName="ExecutionID"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[ExecutionID]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[ExecutionID]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[SourceTable]"
-                      cachedDataType="wstr"
-                      cachedLength="14"
-                      cachedName="SourceTable"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[SourceTable]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[SourceTable]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[TargetTable]"
-                      cachedDataType="wstr"
-                      cachedLength="12"
-                      cachedName="TargetTable"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[TargetTable]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[TargetTable]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[RuleCode]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="50"
-                      cachedName="RuleCode"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[RuleCode]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RuleCode]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5].Columns[RowData]"
-                      cachedDataType="wstr"
-                      cachedLength="1447"
-                      cachedName="RowData"
-                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[RowData]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RowData]}</property>
-                      </properties>
-                    </inputColumn>
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-                <input
                   refId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 6]"
                   dangling="true"
                   hasSideEffects="true"
@@ -4176,6 +3734,1126 @@ where [refTable].[AirportCode] = ? and [refTable].[SourceID] = ?</property>
                       dataType="wstr"
                       length="1447"
                       lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RowData]"
+                      name="RowData" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Airports_Stage to Airports_NDS\Union All 1"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Union All 1"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[IATA_Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="IATA_Code"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[IATA_Code]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[Airport]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="Airport"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Airport]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Airport]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[City]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="City"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[City]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[City]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[State]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="State"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[State]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[State]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[Country]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Country"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Country]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Country]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[Latitude]"
+                      cachedDataType="numeric"
+                      cachedName="Latitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Latitude]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Latitude]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[Longitude]"
+                      cachedDataType="numeric"
+                      cachedName="Longitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Longitude]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Longitude]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[SourceID]"
+                      cachedDataType="i4"
+                      cachedName="SourceID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add SourceID column.Outputs[Derived Column Output].Columns[SourceID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[BatchID]"
+                      cachedDataType="i4"
+                      cachedName="BatchID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[BatchID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[BatchID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[PackageName]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="PackageName"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[PackageName]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[PackageName]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[ExecutionID]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="ExecutionID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[ExecutionID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[ExecutionID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[SourceTable]"
+                      cachedDataType="wstr"
+                      cachedLength="14"
+                      cachedName="SourceTable"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[SourceTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[TargetTable]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="TargetTable"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[TargetTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[TargetTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[RuleCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RuleCode"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[RuleCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RuleCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1].Columns[RowData]"
+                      cachedDataType="wstr"
+                      cachedLength="1447"
+                      cachedName="RowData"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output].Columns[RowData]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RowData]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[IATA_Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="IATA_Code"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[IATA_Code]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[IATA_Code]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[Airport]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="Airport"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Airport]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Airport]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[City]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="City"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[City]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[City]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[State]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="State"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[State]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[State]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[Country]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Country"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Country]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Country]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[Latitude]"
+                      cachedDataType="numeric"
+                      cachedName="Latitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Latitude]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Latitude]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[Longitude]"
+                      cachedDataType="numeric"
+                      cachedName="Longitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Airports_Stage.Outputs[OLE DB Source Output].Columns[Longitude]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Longitude]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[SourceID]"
+                      cachedDataType="i4"
+                      cachedName="SourceID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add SourceID column.Outputs[Derived Column Output].Columns[SourceID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[BatchID]"
+                      cachedDataType="i4"
+                      cachedName="BatchID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[BatchID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[BatchID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[PackageName]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="PackageName"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[PackageName]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[PackageName]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[ExecutionID]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="ExecutionID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[ExecutionID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[ExecutionID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[SourceTable]"
+                      cachedDataType="wstr"
+                      cachedLength="14"
+                      cachedName="SourceTable"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[SourceTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[TargetTable]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="TargetTable"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[TargetTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[TargetTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[RuleCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RuleCode"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[RuleCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RuleCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2].Columns[RowData]"
+                      cachedDataType="wstr"
+                      cachedLength="1447"
+                      cachedName="RowData"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output].Columns[RowData]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RowData]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 3]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[IATA_Code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[IATA_Code]"
+                      name="IATA_Code" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Airport]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Airport]"
+                      name="Airport" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[City]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[City]"
+                      name="City" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[State]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[State]"
+                      name="State" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Country]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Country]"
+                      name="Country" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Latitude]"
+                      dataType="numeric"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Latitude]"
+                      name="Latitude"
+                      precision="9"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Longitude]"
+                      dataType="numeric"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Longitude]"
+                      name="Longitude"
+                      precision="9"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceID]"
+                      dataType="i4"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceID]"
+                      name="SourceID" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[BatchID]"
+                      dataType="i4"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[BatchID]"
+                      name="BatchID" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[PackageName]"
+                      dataType="wstr"
+                      length="9"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[PackageName]"
+                      name="PackageName" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[ExecutionID]"
+                      dataType="wstr"
+                      length="38"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[ExecutionID]"
+                      name="ExecutionID" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceTable]"
+                      dataType="wstr"
+                      length="14"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceTable]"
+                      name="SourceTable" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[TargetTable]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[TargetTable]"
+                      name="TargetTable" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RuleCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RuleCode]"
+                      name="RuleCode" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RowData]"
+                      dataType="wstr"
+                      length="1447"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RowData]"
+                      name="RowData" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Airports_Stage to Airports_NDS\Union All 2"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Union All 2"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[IATA_Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="IATA_Code"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[IATA_Code]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[IATA_Code]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[Airport]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="Airport"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Airport]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Airport]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[City]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="City"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[City]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[City]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[State]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="State"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[State]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[State]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[Country]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Country"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Country]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Country]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[Latitude]"
+                      cachedDataType="numeric"
+                      cachedName="Latitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Latitude]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Latitude]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[Longitude]"
+                      cachedDataType="numeric"
+                      cachedName="Longitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[Longitude]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Longitude]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[SourceID]"
+                      cachedDataType="i4"
+                      cachedName="SourceID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[SourceID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[SourceID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[BatchID]"
+                      cachedDataType="i4"
+                      cachedName="BatchID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[BatchID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[BatchID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[PackageName]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="PackageName"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[PackageName]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[PackageName]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[ExecutionID]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="ExecutionID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[ExecutionID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[ExecutionID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[SourceTable]"
+                      cachedDataType="wstr"
+                      cachedLength="14"
+                      cachedName="SourceTable"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[SourceTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[SourceTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[TargetTable]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="TargetTable"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[TargetTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[TargetTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[RuleCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RuleCode"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RuleCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RuleCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1].Columns[RowData]"
+                      cachedDataType="wstr"
+                      cachedLength="1447"
+                      cachedName="RowData"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1].Columns[RowData]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RowData]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[IATA_Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="IATA_Code"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[IATA_Code]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[IATA_Code]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[Airport]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="Airport"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Airport]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Airport]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[City]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="City"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[City]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[City]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[State]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="State"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[State]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[State]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[Country]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Country"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Country]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Country]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[Latitude]"
+                      cachedDataType="numeric"
+                      cachedName="Latitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Latitude]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Latitude]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[Longitude]"
+                      cachedDataType="numeric"
+                      cachedName="Longitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[Longitude]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Longitude]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[SourceID]"
+                      cachedDataType="i4"
+                      cachedName="SourceID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[SourceID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[BatchID]"
+                      cachedDataType="i4"
+                      cachedName="BatchID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[BatchID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[BatchID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[PackageName]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="PackageName"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[PackageName]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[PackageName]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[ExecutionID]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="ExecutionID"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[ExecutionID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[ExecutionID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[SourceTable]"
+                      cachedDataType="wstr"
+                      cachedLength="14"
+                      cachedName="SourceTable"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[SourceTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[SourceTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[TargetTable]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="TargetTable"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[TargetTable]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[TargetTable]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[RuleCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RuleCode"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RuleCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RuleCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2].Columns[RowData]"
+                      cachedDataType="wstr"
+                      cachedLength="1447"
+                      cachedName="RowData"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1].Columns[RowData]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RowData]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 3]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[IATA_Code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[IATA_Code]"
+                      name="IATA_Code" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Airport]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Airport]"
+                      name="Airport" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[City]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[City]"
+                      name="City" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[State]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[State]"
+                      name="State" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Country]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Country]"
+                      name="Country" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Latitude]"
+                      dataType="numeric"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Latitude]"
+                      name="Latitude"
+                      precision="9"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Longitude]"
+                      dataType="numeric"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[Longitude]"
+                      name="Longitude"
+                      precision="9"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[SourceID]"
+                      dataType="i4"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[SourceID]"
+                      name="SourceID" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[BatchID]"
+                      dataType="i4"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[BatchID]"
+                      name="BatchID" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[PackageName]"
+                      dataType="wstr"
+                      length="9"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[PackageName]"
+                      name="PackageName" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[ExecutionID]"
+                      dataType="wstr"
+                      length="38"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[ExecutionID]"
+                      name="ExecutionID" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[SourceTable]"
+                      dataType="wstr"
+                      length="14"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[SourceTable]"
+                      name="SourceTable" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[TargetTable]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[TargetTable]"
+                      name="TargetTable" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RuleCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RuleCode]"
+                      name="RuleCode" />
+                    <outputColumn
+                      refId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RowData]"
+                      dataType="wstr"
+                      length="1447"
+                      lineageId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1].Columns[RowData]"
                       name="RowData" />
                   </outputColumns>
                   <externalMetadataColumns />
@@ -4456,29 +5134,29 @@ WHERE AirportCode = ? and SourceID=?</property>
               startId="Package\Load Airports_Stage to Airports_NDS\Add Update column.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output3]"
-              endId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 5]"
-              name="Derived Column Output"
-              startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output4]"
-              endId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 4]"
-              name="Derived Column Output"
-              startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output5]"
               endId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 3]"
               name="Derived Column Output"
               startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid IATA_Code case.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output6]"
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output4]"
               endId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 2]"
               name="Derived Column Output"
               startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Incorrect format case.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output7]"
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output5]"
               endId="Package\Load Airports_Stage to Airports_NDS\Union All.Inputs[Union All Input 1]"
               name="Derived Column Output"
               startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Null case.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output7]"
+              endId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 2]"
+              name="Derived Column Output"
+              startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output6]"
+              endId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Inputs[Union All Input 1]"
+              name="Derived Column Output"
+              startId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load Airports_Stage to Airports_NDS.Paths[Incorrect format IATA_Code]"
               endId="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Incorrect format case.Inputs[Derived Column Input]"
@@ -4530,10 +5208,20 @@ WHERE AirportCode = ? and SourceID=?</property>
               name="Row Count Output 1"
               startId="Package\Load Airports_Stage to Airports_NDS\ErrorCount.Outputs[Row Count Output 1]" />
             <path
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 11]"
+              endId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 2]"
+              name="Union All Output 1"
+              startId="Package\Load Airports_Stage to Airports_NDS\Union All 1.Outputs[Union All Output 1]" />
+            <path
               refId="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 1]"
-              endId="Package\Load Airports_Stage to Airports_NDS\Lookup ErrorMessage from DQ_Rules.Inputs[Lookup Input]"
+              endId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Inputs[Union All Input 1]"
               name="Union All Output 1"
               startId="Package\Load Airports_Stage to Airports_NDS\Union All.Outputs[Union All Output 1]" />
+            <path
+              refId="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 12]"
+              endId="Package\Load Airports_Stage to Airports_NDS\Lookup ErrorMessage from DQ_Rules.Inputs[Lookup Input]"
+              name="Union All Output 1"
+              startId="Package\Load Airports_Stage to Airports_NDS\Union All 2.Outputs[Union All Output 1]" />
             <path
               refId="Package\Load Airports_Stage to Airports_NDS.Paths[Valid data]"
               endId="Package\Load Airports_Stage to Airports_NDS\Lookup IATA_Code in Airports_NDS.Inputs[Lookup Input]"
@@ -4575,9 +5263,9 @@ WHERE AirportCode = ? and SourceID=?</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="151,42.5"
+          Size="151,42"
           Id="Package\Create BatchID"
-          TopLeft="326.5,80.099995536804" />
+          TopLeft="351.5,83.099995536804" />
         <NodeLayout
           Size="254,42"
           Id="Package\Get SourceID from SourceSystem"
@@ -4610,30 +5298,18 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="402,122.599995536804">
+          TopLeft="426,125.099995536804">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="23,66.400004463196"
+              EndConnector="0,63.900004463196"
               Start="0,0"
-              End="23,58.900004463196">
+              End="0,56.400004463196">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,29.200002231598" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,29.200002231598"
-                    Point2="0,33.200002231598"
-                    Point3="4,33.200002231598" />
-                  <mssgle:LineSegment
-                    End="19,33.200002231598" />
-                  <mssgle:CubicBezierSegment
-                    Point1="19,33.200002231598"
-                    Point2="23,33.200002231598"
-                    Point3="23,37.200002231598" />
-                  <mssgle:LineSegment
-                    End="23,58.900004463196" />
+                    End="0,56.400004463196" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4653,96 +5329,74 @@ WHERE AirportCode = ? and SourceID=?</property>
         <NodeLayout
           Size="188,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add SourceID column"
-          TopLeft="181.525966934377,106.480877291664" />
+          TopLeft="195.525966934377,106.480877291664" />
         <NodeLayout
           Size="255,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Lookup ErrorMessage from DQ_Rules"
-          TopLeft="1403.75,197.5" />
+          TopLeft="1245.72222222222,643.805555555556" />
         <NodeLayout
           Size="213,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Null case"
-          TopLeft="547.142857142857,69.2857142857142" />
+          TopLeft="695.809523809524,214.396825396825" />
         <NodeLayout
-          Size="120.5,42"
+          Size="120,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Union All"
-          TopLeft="1100,193.333333333333" />
+          TopLeft="1293.22222222222,213.888888888889" />
         <NodeLayout
           Size="272,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Incorrect format case"
-          TopLeft="617.634920634921,161.542313840339" />
+          TopLeft="674.412698412699,119.65342495145" />
         <NodeLayout
-          Size="282.5,42"
+          Size="282,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid IATA_Code case"
-          TopLeft="769.285714285715,271.428571428571" />
+          TopLeft="662.507936507937,298.650793650793" />
         <NodeLayout
           Size="178,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Update Airports_NDS"
-          TopLeft="11.6031746031747,724.960317460317" />
+          TopLeft="19.6031746031747,659.960317460317" />
         <NodeLayout
           Size="148,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Airports_Stage"
-          TopLeft="200.025966383034,35.0389602288797" />
+          TopLeft="214.025966383034,35.0389602288797" />
         <NodeLayout
-          Size="252.5,62"
+          Size="252,62"
           Id="Package\Load Airports_Stage to Airports_NDS\Check Data"
-          TopLeft="184.285714285714,181.285714285714" />
+          TopLeft="202.285714285714,206.285714285714" />
         <NodeLayout
-          Size="268,42"
+          Size="269,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Latitude case"
-          TopLeft="479.285714285715,478.928571428571" />
+          TopLeft="661.285714285715,471.928571428571" />
         <NodeLayout
           Size="194,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Insert into Airports_NDS"
-          TopLeft="359.289669269726,734.542313840339" />
+          TopLeft="334.289669269726,656.542313840339" />
         <NodeLayout
           Size="161,42"
           Id="Package\Load Airports_Stage to Airports_NDS\DQ_RowRejected"
-          TopLeft="1458.75,443.25" />
+          TopLeft="1294.05555555556,828.444444444445" />
         <NodeLayout
           Size="130,42"
           Id="Package\Load Airports_Stage to Airports_NDS\ErrorCount"
-          TopLeft="1473.75,346.25" />
+          TopLeft="1309.05555555556,731.444444444445" />
         <NodeLayout
           Size="172,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add Update column"
-          TopLeft="10.4920634920636,629.404761904761" />
+          TopLeft="18.4920634920636,564.404761904761" />
         <NodeLayout
-          Size="276.5,42"
+          Size="276,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add data for DQ in Invalid Longitude case"
-          TopLeft="718.928571428572,396.785714285714" />
+          TopLeft="965.928571428572,474.785714285714" />
         <NodeLayout
-          Size="246.5,42"
+          Size="246,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Lookup IATA_Code in Airports_NDS"
-          TopLeft="143.269841269842,516.626984126985" />
+          TopLeft="151.269841269842,451.626984126985" />
         <NodeLayout
           Size="248,42"
           Id="Package\Load Airports_Stage to Airports_NDS\Add CreatedAt, UpdatedAt columns"
-          TopLeft="332.380579162589,648.832352955347" />
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 1]"
-          TopLeft="1220.5,216.416666666667">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="183.25,0"
-              Start="0,0"
-              End="175.75,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="175.75,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          TopLeft="307.380579162589,569.832352955347" />
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Row Count Output 1]"
-          TopLeft="1539,388.25">
+          TopLeft="1374.30555555556,773.444444444445">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4764,7 +5418,7 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[OLE DB Source Output]"
-          TopLeft="274.775966658706,77.7056268955464">
+          TopLeft="288.775966658706,77.7056268955464">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4786,103 +5440,91 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Null Column]"
-          TopLeft="351.285714285714,181.285714285714">
+          TopLeft="454.285714285714,236.34126984127">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="302.357142857143,-70"
+              EndConnector="241.52380952381,0"
               Start="0,0"
-              End="302.357142857143,-62.5">
+              End="234.02380952381,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-24.2644628099174" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-24.2644628099174"
-                    Point2="0,-28.2644628099174"
-                    Point3="4,-28.2644628099174" />
-                  <mssgle:LineSegment
-                    End="298.357142857143,-28.2644628099174" />
-                  <mssgle:CubicBezierSegment
-                    Point1="298.357142857143,-28.2644628099174"
-                    Point2="302.357142857143,-28.2644628099174"
-                    Point3="302.357142857143,-32.2644628099174" />
-                  <mssgle:LineSegment
-                    End="302.357142857143,-62.5" />
+                    End="234.02380952381,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="124.236637834821,-23.2644628099174,53.8838671875,9.7490234375"
+              BoundingBox="90.0699711681548,5,53.8838671875,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Lookup No Match Output]"
-          TopLeft="306.269841269842,558.626984126985">
+          TopLeft="313.936507936509,493.626984126985">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="150.110737892747,90.205368828363"
+              EndConnector="117.44407122608,76.205368828362"
               Start="0,0"
-              End="150.110737892747,82.705368828363">
+              End="117.44407122608,68.705368828362">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,32.4311888617573" />
+                    End="0,26.7776126124241" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,32.4311888617573"
-                    Point2="0,36.4311888617573"
-                    Point3="4,36.4311888617573" />
+                    Point1="0,26.7776126124241"
+                    Point2="0,30.7776126124241"
+                    Point3="4,30.7776126124241" />
                   <mssgle:LineSegment
-                    End="146.110737892747,36.4311888617573" />
+                    End="113.44407122608,30.7776126124241" />
                   <mssgle:CubicBezierSegment
-                    Point1="146.110737892747,36.4311888617573"
-                    Point2="150.110737892747,36.4311888617573"
-                    Point3="150.110737892747,40.4311888617573" />
+                    Point1="113.44407122608,30.7776126124241"
+                    Point2="117.44407122608,30.7776126124241"
+                    Point3="117.44407122608,34.7776126124241" />
                   <mssgle:LineSegment
-                    End="150.110737892747,82.705368828363" />
+                    End="117.44407122608,68.705368828362" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="19.2489822276235,41.4311888617573,111.6127734375,11.609375"
+              BoundingBox="2.91564889429019,35.7776126124241,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Lookup Match Output1]"
-          TopLeft="1535,239.5">
+          TopLeft="1373.63888888889,685.805555555556">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,106.75"
+              EndConnector="0,45.6388888888889"
               Start="0,0"
-              End="0,99.25">
+              End="0,38.1388888888889">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,99.25" />
+                    End="0,38.1388888888889" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,43.8203125,96.3827734375,11.609375"
+              BoundingBox="-48.19138671875,13.2647569444445,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Lookup Match Output]"
-          TopLeft="226.769841269842,558.626984126985">
+          TopLeft="234.769841269842,493.626984126985">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4918,242 +5560,162 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Invalide Latitude]"
-          TopLeft="286.085714285714,243.285714285714">
+          TopLeft="376.885714285714,268.285714285714">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="327.2,235.642857142857"
+              EndConnector="418.900000000001,203.642857142857"
               Start="0,0"
-              End="327.2,228.142857142857">
+              End="418.900000000001,196.142857142857">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,101.189400820622" />
+                    End="0,130.905598794878" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,101.189400820622"
-                    Point2="0,105.189400820622"
-                    Point3="4,105.189400820622" />
+                    Point1="0,130.905598794878"
+                    Point2="0,134.905598794878"
+                    Point3="4,134.905598794878" />
                   <mssgle:LineSegment
-                    End="323.2,105.189400820622" />
+                    End="414.900000000001,134.905598794878" />
                   <mssgle:CubicBezierSegment
-                    Point1="323.2,105.189400820622"
-                    Point2="327.2,105.189400820622"
-                    Point3="327.2,109.189400820622" />
+                    Point1="414.900000000001,134.905598794878"
+                    Point2="418.900000000001,134.905598794878"
+                    Point3="418.900000000001,138.905598794878" />
                   <mssgle:LineSegment
-                    End="327.2,228.142857142857" />
+                    End="418.900000000001,196.142857142857" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="126.15205078125,110.189400820622,74.8958984375,9.7490234375"
+              BoundingBox="172.00205078125,139.905598794878,74.8958984375,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Invalid Longitude]"
-          TopLeft="334.985714285714,243.285714285714">
+          TopLeft="401.485714285714,268.285714285714">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="477.442857142858,153.5"
+              EndConnector="702.442857142858,206.5"
               Start="0,0"
-              End="477.442857142858,146">
+              End="702.442857142858,199">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,79.4808405522403" />
+                    End="0,93.9798657718121" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,79.4808405522403"
-                    Point2="0,83.4808405522403"
-                    Point3="4,83.4808405522403" />
+                    Point1="0,93.9798657718121"
+                    Point2="0,97.9798657718121"
+                    Point3="4,97.9798657718121" />
                   <mssgle:LineSegment
-                    End="473.442857142858,83.4808405522403" />
+                    End="698.442857142858,97.9798657718121" />
                   <mssgle:CubicBezierSegment
-                    Point1="473.442857142858,83.4808405522403"
-                    Point2="477.442857142858,83.4808405522403"
-                    Point3="477.442857142858,87.4808405522403" />
+                    Point1="698.442857142858,97.9798657718121"
+                    Point2="702.442857142858,97.9798657718121"
+                    Point3="702.442857142858,101.979865771812" />
                   <mssgle:LineSegment
-                    End="477.442857142858,146" />
+                    End="702.442857142858,199" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="199.928479352679,88.4808405522403,77.5858984375,11.6630859375"
+              BoundingBox="312.428479352679,102.979865771812,77.5858984375,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Invalid IATA_Code]"
-          TopLeft="383.885714285714,243.285714285714">
+          TopLeft="352.685714285714,268.285714285714">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="526.65,28.1428571428572"
+              EndConnector="405.155555555557,30.3650793650793"
               Start="0,0"
-              End="526.65,20.6428571428572">
+              End="405.155555555557,22.8650793650793">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,4.31011522666562" />
+                    End="0,12.5162346209366" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,4.31011522666562"
-                    Point2="0,8.31011522666562"
-                    Point3="4,8.31011522666562" />
+                    Point1="0,12.5162346209366"
+                    Point2="0,16.5162346209366"
+                    Point3="4,16.5162346209366" />
                   <mssgle:LineSegment
-                    End="522.65,8.31011522666562" />
+                    End="401.155555555557,16.5162346209366" />
                   <mssgle:CubicBezierSegment
-                    Point1="522.65,8.31011522666562"
-                    Point2="526.65,8.31011522666562"
-                    Point3="526.65,12.3101152266656" />
+                    Point1="401.155555555557,16.5162346209366"
+                    Point2="405.155555555557,16.5162346209366"
+                    Point3="405.155555555557,20.5162346209366" />
                   <mssgle:LineSegment
-                    End="526.65,20.6428571428572" />
+                    End="405.155555555557,22.8650793650793" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="221.66205078125,13.3101152266656,83.3258984375,11.0625"
+              BoundingBox="160.914828559028,21.5162346209366,83.3258984375,11.0625"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Incorrect format IATA_Code]"
-          TopLeft="436.785714285714,203.285714285714">
+          TopLeft="368.952380952381,206.285714285714">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="180.849206349207,-20.7434004453757"
+              EndConnector="397.460317460318,-44.6322893342639"
               Start="0,0"
-              End="173.349206349207,-20.7434004453757">
+              End="397.460317460318,-37.1322893342639">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="71.0694818808028,0" />
+                    End="0,-18.3289715119803" />
                   <mssgle:CubicBezierSegment
-                    Point1="71.0694818808028,0"
-                    Point2="75.0694818808028,0"
-                    Point3="75.0694818808028,-4" />
+                    Point1="0,-18.3289715119803"
+                    Point2="0,-22.3289715119803"
+                    Point3="4,-22.3289715119803" />
                   <mssgle:LineSegment
-                    End="75.0694818808028,-16.7434004453757" />
+                    End="393.460317460318,-22.3289715119803" />
                   <mssgle:CubicBezierSegment
-                    Point1="75.0694818808028,-16.7434004453757"
-                    Point2="75.0694818808028,-20.7434004453757"
-                    Point3="79.0694818808028,-20.7434004453757" />
+                    Point1="393.460317460318,-22.3289715119803"
+                    Point2="397.460317460318,-22.3289715119803"
+                    Point3="397.460317460318,-26.3289715119803" />
                   <mssgle:LineSegment
-                    End="173.349206349207,-20.7434004453757" />
+                    End="397.460317460318,-37.1322893342639" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="12.1865326620528,1,125.7658984375,11.111328125"
+              BoundingBox="135.847209511409,-17.3289715119803,125.7658984375,11.111328125"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output7]"
-          TopLeft="687.809523809524,111.285714285714">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="472.440476190476,82.0476190476191"
-              Start="0,0"
-              End="472.440476190476,74.5476190476191">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,29.1860826343585" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,29.1860826343585"
-                    Point2="0,33.1860826343585"
-                    Point3="4,33.1860826343585" />
-                  <mssgle:LineSegment
-                    End="468.440476190476,33.1860826343585" />
-                  <mssgle:CubicBezierSegment
-                    Point1="468.440476190476,33.1860826343585"
-                    Point2="472.440476190476,33.1860826343585"
-                    Point3="472.440476190476,37.1860826343585" />
-                  <mssgle:LineSegment
-                    End="472.440476190476,74.5476190476191" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output6]"
-          TopLeft="889.634920634921,182.542313840339">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="210.365079365079,31.7910194929948"
-              Start="0,0"
-              End="202.865079365079,31.7910194929948">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="101.182539682539,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="101.182539682539,0"
-                    Point2="105.182539682539,0"
-                    Point3="105.182539682539,4" />
-                  <mssgle:LineSegment
-                    End="105.182539682539,27.7910194929948" />
-                  <mssgle:CubicBezierSegment
-                    Point1="105.182539682539,27.7910194929948"
-                    Point2="105.182539682539,31.7910194929948"
-                    Point3="109.182539682539,31.7910194929948" />
-                  <mssgle:LineSegment
-                    End="202.865079365079,31.7910194929948" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output5]"
-          TopLeft="956.285714285715,271.428571428571">
+          TopLeft="908.809523809524,235.142857142857">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="203.964285714285,-36.0952380952381"
+              EndConnector="384.412698412698,0"
               Start="0,0"
-              End="203.964285714285,-28.5952380952381">
+              End="376.912698412698,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-10.5600643636547" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-10.5600643636547"
-                    Point2="0,-14.5600643636547"
-                    Point3="4,-14.5600643636547" />
-                  <mssgle:LineSegment
-                    End="199.964285714285,-14.5600643636547" />
-                  <mssgle:CubicBezierSegment
-                    Point1="199.964285714285,-14.5600643636547"
-                    Point2="203.964285714285,-14.5600643636547"
-                    Point3="203.964285714285,-18.5600643636547" />
-                  <mssgle:LineSegment
-                    End="203.964285714285,-28.5952380952381" />
+                    End="376.912698412698,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5164,30 +5726,30 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output4]"
-          TopLeft="901.928571428572,396.785714285714">
+          TopLeft="854.412698412699,161.65342495145">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="239.571428571428,-161.452380952381"
+              EndConnector="498.809523809523,52.2354639374385"
               Start="0,0"
-              End="239.571428571428,-153.952380952381">
+              End="498.809523809523,44.7354639374385">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-75.9878465842287" />
+                    End="0,17.0774679045804" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,-75.9878465842287"
-                    Point2="0,-79.9878465842287"
-                    Point3="4,-79.9878465842287" />
+                    Point1="0,17.0774679045804"
+                    Point2="0,21.0774679045804"
+                    Point3="4,21.0774679045804" />
                   <mssgle:LineSegment
-                    End="235.571428571428,-79.9878465842287" />
+                    End="494.809523809523,21.0774679045804" />
                   <mssgle:CubicBezierSegment
-                    Point1="235.571428571428,-79.9878465842287"
-                    Point2="239.571428571428,-79.9878465842287"
-                    Point3="239.571428571428,-83.9878465842287" />
+                    Point1="494.809523809523,21.0774679045804"
+                    Point2="498.809523809523,21.0774679045804"
+                    Point3="498.809523809523,25.0774679045804" />
                   <mssgle:LineSegment
-                    End="239.571428571428,-153.952380952381" />
+                    End="498.809523809523,44.7354639374385" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5198,30 +5760,30 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output3]"
-          TopLeft="656.619047619048,478.928571428571">
+          TopLeft="849.174603174604,298.650793650793">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="475.505952380952,-243.595238095238"
+              EndConnector="485.380952380951,-42.7619047619047"
               Start="0,0"
-              End="475.505952380952,-236.095238095238">
+              End="485.380952380951,-35.2619047619047">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-132.236594865744" />
+                    End="0,-17.1809919672753" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,-132.236594865744"
-                    Point2="0,-136.236594865744"
-                    Point3="4,-136.236594865744" />
+                    Point1="0,-17.1809919672753"
+                    Point2="0,-21.1809919672753"
+                    Point3="4,-21.1809919672753" />
                   <mssgle:LineSegment
-                    End="471.505952380952,-136.236594865744" />
+                    End="481.380952380951,-21.1809919672753" />
                   <mssgle:CubicBezierSegment
-                    Point1="471.505952380952,-136.236594865744"
-                    Point2="475.505952380952,-136.236594865744"
-                    Point3="475.505952380952,-140.236594865744" />
+                    Point1="481.380952380951,-21.1809919672753"
+                    Point2="485.380952380951,-21.1809919672753"
+                    Point3="485.380952380951,-25.1809919672753" />
                   <mssgle:LineSegment
-                    End="475.505952380952,-236.095238095238" />
+                    End="485.380952380951,-35.2619047619047" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5232,7 +5794,7 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output2]"
-          TopLeft="98.5476190476188,671.404761904761">
+          TopLeft="106.547619047619,606.404761904761">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -5254,18 +5816,18 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output1]"
-          TopLeft="272.655840610045,148.480877291664">
+          TopLeft="288.572507276712,148.480877291664">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.8048369940503"
+              EndConnector="0,57.80483699405"
               Start="0,0"
-              End="0,25.3048369940503">
+              End="0,50.30483699405">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.3048369940503" />
+                    End="0,50.30483699405" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5276,18 +5838,18 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output]"
-          TopLeft="456.335124216157,691.332352955348">
+          TopLeft="431.335124216158,611.832352955347">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,43.2099608849911"
+              EndConnector="0,44.709960884992"
               Start="0,0"
-              End="0,35.7099608849911">
+              End="0,37.209960884992">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.7099608849911" />
+                    End="0,37.209960884992" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5298,38 +5860,168 @@ WHERE AirportCode = ? and SourceID=?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airports_Stage to Airports_NDS.Paths[Valid data]"
-          TopLeft="249.410714285714,243.285714285714">
+          TopLeft="270.777777777778,268.285714285714">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="17.1091269841275,273.34126984127"
+              EndConnector="0,183.341269841271"
               Start="0,0"
-              End="17.1091269841275,265.84126984127">
+              End="0,175.841269841271">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,89.0181591033977" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,89.0181591033977"
-                    Point2="0,93.0181591033977"
-                    Point3="4,93.0181591033977" />
-                  <mssgle:LineSegment
-                    End="13.1091269841275,93.0181591033977" />
-                  <mssgle:CubicBezierSegment
-                    Point1="13.1091269841275,93.0181591033977"
-                    Point2="17.1091269841275,93.0181591033977"
-                    Point3="17.1091269841275,97.0181591033977" />
-                  <mssgle:LineSegment
-                    End="17.1091269841275,265.84126984127" />
+                    End="0,175.841269841271" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-14.0669794766862,98.0181591033977,45.2430859375,9.7490234375"
+              BoundingBox="-22.62154296875,83.0461232018855,45.2430859375,9.7490234375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="130,42"
+          Id="Package\Load Airports_Stage to Airports_NDS\Union All 1"
+          TopLeft="890,568" />
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output6]"
+          TopLeft="795.785714285715,513.928571428571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="138.880952380952,54.071428571429"
+              Start="0,0"
+              End="138.880952380952,46.571428571429">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.0484151107254" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.0484151107254"
+                    Point2="0,32.0484151107254"
+                    Point3="4,32.0484151107254" />
+                  <mssgle:LineSegment
+                    End="134.880952380952,32.0484151107254" />
+                  <mssgle:CubicBezierSegment
+                    Point1="134.880952380952,32.0484151107254"
+                    Point2="138.880952380952,32.0484151107254"
+                    Point3="138.880952380952,36.0484151107254" />
+                  <mssgle:LineSegment
+                    End="138.880952380952,46.571428571429" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Derived Column Output7]"
+          TopLeft="1103.92857142857,516.785714285714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-128.595238095239,51.214285714286"
+              Start="0,0"
+              End="-128.595238095239,43.714285714286">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.3549717759446" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.3549717759446"
+                    Point2="0,30.3549717759446"
+                    Point3="-4,30.3549717759446" />
+                  <mssgle:LineSegment
+                    End="-124.595238095239,30.3549717759446" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-124.595238095239,30.3549717759446"
+                    Point2="-128.595238095239,30.3549717759446"
+                    Point3="-128.595238095239,34.3549717759446" />
+                  <mssgle:LineSegment
+                    End="-128.595238095239,43.714285714286" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="130,42"
+          Id="Package\Load Airports_Stage to Airports_NDS\Union All 2"
+          TopLeft="1305.22222222222,561.555555555556" />
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 1]"
+          TopLeft="1371.05555555556,255.888888888889">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,305.666666666667"
+              Start="0,0"
+              End="0,298.166666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,298.166666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 11]"
+          TopLeft="1020,585.777777777778">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="285.222222222222,0"
+              Start="0,0"
+              End="277.722222222222,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="277.722222222222,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airports_Stage to Airports_NDS.Paths[Union All Output 12]"
+          TopLeft="1371.72222222222,603.555555555556">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.25"
+              Start="0,0"
+              End="0,32.75">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.75" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
