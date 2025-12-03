@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Stage2NDS"
   DTS:PackageType="5"
-  DTS:VersionBuild="50"
-  DTS:VersionGUID="{6C531ABE-30D5-4A40-AE59-E22F83C283E0}">
+  DTS:VersionBuild="51"
+  DTS:VersionGUID="{7F0ABD21-9232-4639-913C-37741C8D9A66}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -5315,6 +5315,10 @@ WHERE AirportCode = ? and SourceID=?</property>
           Id="Package\Get SourceID from SourceSystem"
           TopLeft="298,189" />
         <NodeLayout
+          Size="192,42"
+          Id="Package\Insert into DQ_ErrorLog"
+          TopLeft="333.833333333333,369.599995536804" />
+        <NodeLayout
           Size="252,42"
           Id="Package\Load Airports_Stage to Airports_NDS"
           TopLeft="302.999999776482,282.599995536804" />
@@ -5362,10 +5366,6 @@ WHERE AirportCode = ? and SourceID=?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="192,42"
-          Id="Package\Insert into DQ_ErrorLog"
-          TopLeft="333.833333333333,369.599995536804" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="429.416666554908,324.599995536804">

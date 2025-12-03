@@ -17,9 +17,10 @@ go
 
 select * from Airlines_Stage
 select * from Airports_Stage
+select * from Flights_Stage
 select count(*) from Flights_Stage where len(ORIGIN_AIRPORT) != 3
 
-truncate table airlines_stage
+truncate table flights_stage
 
 -------------------------------------------------------
 use FLIGHT_AIRLINES
@@ -65,7 +66,7 @@ go
 
 select * from Dim_Airlines
 select * from Dim_Airports
-select * from Fact_Flights
+select count(*) from Fact_Flights
 select * from Dim_Date
 select * from Dim_TimeBuckets
 
@@ -73,10 +74,10 @@ select * from Dim_TimeBuckets
 use FLIGHT_DQ	
 go
 
-select * from DQ_RowRejected order by ErrorCode
+select * from DQ_RowRejected where batchID = 818084667 order by ErrorCode 
 
 select * from DQ_ErrorLog
 
-truncate table DQ_Rules
+--truncate table DQ_Rules
 truncate table DQ_RowRejected
 truncate table DQ_ErrorLog

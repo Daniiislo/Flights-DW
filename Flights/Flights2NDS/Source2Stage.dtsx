@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="36"
-  DTS:VersionGUID="{F3475785-9EEC-4E8C-84A7-7D1A815977F6}">
+  DTS:VersionBuild="37"
+  DTS:VersionGUID="{1D229B91-028C-4F76-A2E5-2AAEFD361941}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="CET_Flights">
       <DTS:VariableValue
-        DTS:DataType="7">11/25/2025 4:00:26 PM</DTS:VariableValue>
+        DTS:DataType="7">12/3/2025 7:57:08 AM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -1992,23 +1992,23 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="194.666666666667,42.6666666666667"
+          Size="195,43"
           Id="Package\Get LSET from Metadata"
           TopLeft="131.249994132668,191.816657647292" />
         <NodeLayout
-          Size="262.666666666667,42.6666666666667"
+          Size="263,43"
           Id="Package\Import Flights_Source to Flights_Stage"
           TopLeft="94.3749957811089,275.599986858368" />
         <NodeLayout
-          Size="176,42.6666666666667"
+          Size="176,43"
           Id="Package\Set CET to Metadata"
           TopLeft="142.499993629754,35.0999983263016" />
         <NodeLayout
-          Size="181.333333333334,42.6666666666667"
+          Size="181,43"
           Id="Package\Set LSET to Metadata"
           TopLeft="136.249993909151,357.499982953072" />
         <NodeLayout
-          Size="214.666666666667,42.6666666666667"
+          Size="215,43"
           Id="Package\Truncate table Flights_Stage"
           TopLeft="119.999994635582,114.399994544983" />
         <EdgeLayout
@@ -2108,23 +2108,23 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="156,42.6666666666667"
+          Size="156,43"
           Id="Package\Import Flights_Source to Flights_Stage\Conditional Split"
           TopLeft="229.999989718199,252.291664109627" />
         <NodeLayout
-          Size="140,42.6666666666667"
+          Size="140,43"
           Id="Package\Import Flights_Source to Flights_Stage\Flights Stage"
           TopLeft="233.683029525315,343.596421758277" />
         <NodeLayout
-          Size="148,42.6666666666667"
+          Size="148,43"
           Id="Package\Import Flights_Source to Flights_Stage\Flights_Source"
           TopLeft="228.749989774079,21.4833336122831" />
         <NodeLayout
-          Size="297.333333333334,42"
+          Size="297,42"
           Id="Package\Import Flights_Source to Flights_Stage\Format created_at and modified_at columns"
           TopLeft="154.3749930989,176.149991600514" />
         <NodeLayout
-          Size="362.666666666667,42.6666666666667"
+          Size="363,43"
           Id="Package\Import Flights_Source to Flights_Stage\Add created_at_notnull and modified_at_notnull columns"
           TopLeft="117.745534708124,99.3255987693298" />
         <EdgeLayout
@@ -2147,6 +2147,30 @@
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Import Flights_Source to Flights_Stage.Paths[Between LSET and CET]"
+          TopLeft="305.841509621757,294.958330776294">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.6380909819834"
+              Start="0,0"
+              End="0,41.1380909819834">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.1380909819834" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-52.2437109375,15.6945337722417,104.487421875,9.7490234375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -2191,30 +2215,6 @@
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Import Flights_Source to Flights_Stage.Paths[Between LSET and CET]"
-          TopLeft="305.841509621757,294.958330776294">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,48.6380909819834"
-              Start="0,0"
-              End="0,41.1380909819834">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,41.1380909819834" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-52.2437109375,15.6945337722417,104.487421875,9.7490234375"
-              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

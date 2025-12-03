@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Stage2NDS"
   DTS:PackageType="5"
-  DTS:VersionBuild="82"
-  DTS:VersionGUID="{05A823FB-9086-404D-A68E-84686AED04F0}">
+  DTS:VersionBuild="86"
+  DTS:VersionGUID="{DBA1E114-BBDF-4E24-A4D5-B6A1202EE0AD}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -1781,7 +1781,7 @@ where [refTable].[AirlineCode] = ? and [refTable].[SourceID] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\Load Airlines_Stage to Airlines_NDS\3529:invalid};#{Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]};</property>
+                  name="ParameterMap">#{Package\Load Airlines_Stage to Airlines_NDS\400:invalid};#{Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column.Outputs[Derived Column Output].Columns[SourceID]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -2946,33 +2946,33 @@ WHERE AirlineSK = ?</property>
         <NodeLayout
           Size="151,42"
           Id="Package\Create BatchID"
-          TopLeft="600,2" />
+          TopLeft="601,20" />
         <NodeLayout
           Size="255,43"
           Id="Package\Get SourceID from SourceSystem"
-          TopLeft="548,79" />
+          TopLeft="549,97" />
         <NodeLayout
           Size="192,42"
           Id="Package\Insert into DQ_ErrorLog"
-          TopLeft="589,257" />
+          TopLeft="585,276" />
         <NodeLayout
           Size="247,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS"
-          TopLeft="555.62499997206,164" />
+          TopLeft="556.62499997206,182" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="682.06249998603,206">
+          TopLeft="680.56249998603,224">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,51"
+              EndConnector="0,52"
               Start="0,0"
-              End="0,43.5">
+              End="0,44.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,43.5" />
+                    End="0,44.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2983,7 +2983,7 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="675.5,44">
+          TopLeft="676.5,62">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3005,7 +3005,7 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="677.31249998603,122">
+          TopLeft="678.31249998603,140">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3034,218 +3034,60 @@ WHERE AirlineSK = ?</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="213,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Null case"
-          TopLeft="908,225" />
-        <NodeLayout
-          Size="255,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Lookup ErrorMessage from DQ_Rules"
-          TopLeft="1421,320" />
-        <NodeLayout
-          Size="131,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Check data"
-          TopLeft="581,325" />
-        <NodeLayout
-          Size="299,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column"
-          TopLeft="475,226" />
-        <NodeLayout
-          Size="121,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Union All"
-          TopLeft="1244,324" />
-        <NodeLayout
           Size="219,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Update airline in Airlines_NDS"
-          TopLeft="341,617" />
-        <NodeLayout
-          Size="161,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\DQ_RowRejected"
-          TopLeft="1472,558" />
-        <NodeLayout
-          Size="145,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage"
-          TopLeft="549,117" />
-        <NodeLayout
-          Size="130,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\ErrorCount"
-          TopLeft="1487,461" />
-        <NodeLayout
-          Size="191,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS"
-          TopLeft="723,618" />
-        <NodeLayout
-          Size="233,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS"
-          TopLeft="510,496" />
+          TopLeft="0.285714285714334,613.428571428571" />
         <NodeLayout
           Size="282,42"
           Id="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Invalid IATA_Code case"
-          TopLeft="885,327" />
-        <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup Match Output1]"
-          TopLeft="1550.25,362">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,99"
-              Start="0,0"
-              End="0,91.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,91.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,39.9453125,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup Match Output]"
-          TopLeft="589,538">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-138.5,79"
-              Start="0,0"
-              End="-138.5,71.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,27.923273657289" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,27.923273657289"
-                    Point2="0,31.923273657289"
-                    Point3="-4,31.923273657289" />
-                  <mssgle:LineSegment
-                    End="-134.5,31.923273657289" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-134.5,31.923273657289"
-                    Point2="-138.5,31.923273657289"
-                    Point3="-138.5,35.923273657289" />
-                  <mssgle:LineSegment
-                    End="-138.5,71.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-117.44138671875,36.923273657289,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Invalid IATA_Code]"
-          TopLeft="712,347">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="173,0"
-              Start="0,0"
-              End="165.5,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="165.5,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="41.08705078125,5,83.3258984375,11.0625"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output2]"
-          TopLeft="625.25,268">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,57"
-              Start="0,0"
-              End="0,49.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,49.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output1]"
-          TopLeft="1167,346.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="77,0"
-              Start="0,0"
-              End="69.5,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="69.5,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output]"
-          TopLeft="1048.66666666667,267">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="255.833333333333,57"
-              Start="0,0"
-              End="255.833333333333,49.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,19.0549860205032" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,19.0549860205032"
-                    Point2="0,23.0549860205032"
-                    Point3="4,23.0549860205032" />
-                  <mssgle:LineSegment
-                    End="251.833333333333,23.0549860205032" />
-                  <mssgle:CubicBezierSegment
-                    Point1="251.833333333333,23.0549860205032"
-                    Point2="255.833333333333,23.0549860205032"
-                    Point3="255.833333333333,27.0549860205032" />
-                  <mssgle:LineSegment
-                    End="255.833333333333,49.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          TopLeft="544.285714285714,323.428571428571" />
+        <NodeLayout
+          Size="255,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Lookup ErrorMessage from DQ_Rules"
+          TopLeft="1080.28571428571,316.428571428571" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Null case"
+          TopLeft="567.285714285714,221.428571428571" />
+        <NodeLayout
+          Size="299,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Add SourceID, CreatedAt, UpdatedAt column"
+          TopLeft="134.285714285714,222.428571428571" />
+        <NodeLayout
+          Size="131,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Check data"
+          TopLeft="240.285714285714,321.428571428571" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Union All"
+          TopLeft="903.285714285714,320.428571428571" />
+        <NodeLayout
+          Size="191,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS"
+          TopLeft="382.285714285714,614.428571428571" />
+        <NodeLayout
+          Size="161,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\DQ_RowRejected"
+          TopLeft="1131.28571428571,554.428571428571" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\ErrorCount"
+          TopLeft="1146.28571428571,457.428571428571" />
+        <NodeLayout
+          Size="145,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage"
+          TopLeft="208.285714285714,113.428571428571" />
+        <NodeLayout
+          Size="328,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case"
+          TopLeft="516.285714285714,427.428571428571" />
+        <NodeLayout
+          Size="233,42"
+          Id="Package\Load Airlines_Stage to Airlines_NDS\Lookup AirlineSK in Airlines_NDS"
+          TopLeft="169.285714285714,492.428571428571" />
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Valid data]"
-          TopLeft="626.25,367">
+          TopLeft="285.535714285714,363.428571428571">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3269,7 +3111,7 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Union All Output 1]"
-          TopLeft="1365,343">
+          TopLeft="1024.28571428571,339.428571428571">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3291,18 +3133,18 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Row Count Output 1]"
-          TopLeft="1552.25,503">
+          TopLeft="1211.53571428571,499.428571428571">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,55"
+              EndConnector="0,54.9999999999999"
               Start="0,0"
-              End="0,47.5">
+              End="0,47.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,47.5" />
+                    End="0,47.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3313,7 +3155,7 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[OLE DB Source Output]"
-          TopLeft="623,159">
+          TopLeft="282.285714285714,155.428571428571">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3335,7 +3177,7 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Null column]"
-          TopLeft="667,325">
+          TopLeft="326.285714285714,321.428571428571">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3371,7 +3213,7 @@ WHERE AirlineSK = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup No Match Output]"
-          TopLeft="664,538">
+          TopLeft="323.285714285714,534.428571428571">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3405,13 +3247,93 @@ WHERE AirlineSK = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="328,42"
-          Id="Package\Load Airlines_Stage to Airlines_NDS\Add data for DQ in Incorrect format IATA_Code case"
-          TopLeft="857,431" />
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup Match Output1]"
+          TopLeft="1209.53571428571,358.428571428571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,99"
+              Start="0,0"
+              End="0,91.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,91.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,39.9453125,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Lookup Match Output]"
+          TopLeft="248.285714285714,534.428571428571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-138.5,79"
+              Start="0,0"
+              End="-138.5,71.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.923273657289" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.923273657289"
+                    Point2="0,31.923273657289"
+                    Point3="-4,31.923273657289" />
+                  <mssgle:LineSegment
+                    End="-134.5,31.923273657289" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-134.5,31.923273657289"
+                    Point2="-138.5,31.923273657289"
+                    Point3="-138.5,35.923273657289" />
+                  <mssgle:LineSegment
+                    End="-138.5,71.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-117.44138671875,36.923273657289,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Invalid IATA_Code]"
+          TopLeft="371.285714285714,343.428571428571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="173,0"
+              Start="0,0"
+              End="165.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="165.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="41.08705078125,5,83.3258984375,11.0625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Incorrect format IATA_Code]"
-          TopLeft="667,367">
+          TopLeft="326.285714285714,363.428571428571">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3441,13 +3363,13 @@ WHERE AirlineSK = ?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="87.4503841145833,37.2872897962904,125.7658984375,11.111328125"
+              BoundingBox="87.4503841145835,37.2872897962904,125.7658984375,11.111328125"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output3]"
-          TopLeft="1074.33333333333,431">
+          TopLeft="733.619047619044,427.428571428571">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3479,22 +3401,87 @@ WHERE AirlineSK = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output2]"
+          TopLeft="284.535714285714,264.428571428571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57"
+              Start="0,0"
+              End="0,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output1]"
+          TopLeft="826.285714285714,342.928571428571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="77,0"
+              Start="0,0"
+              End="69.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="69.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Airlines_Stage to Airlines_NDS.Paths[Derived Column Output]"
+          TopLeft="707.952380952383,263.428571428571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="255.833333333333,57"
+              Start="0,0"
+              End="255.833333333333,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.0549860205032" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.0549860205032"
+                    Point2="0,23.0549860205032"
+                    Point3="4,23.0549860205032" />
+                  <mssgle:LineSegment
+                    End="251.833333333333,23.0549860205032" />
+                  <mssgle:CubicBezierSegment
+                    Point1="251.833333333333,23.0549860205032"
+                    Point2="255.833333333333,23.0549860205032"
+                    Point3="255.833333333333,27.0549860205032" />
+                  <mssgle:LineSegment
+                    End="255.833333333333,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Lookup ErrorMessage from DQ_Rules">
     <Properties>
@@ -3519,6 +3506,19 @@ WHERE AirlineSK = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
+    design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\Load Airlines_Stage to Airlines_NDS\DQ_RowRejected">
     <Properties>
       <Property>
@@ -3532,7 +3532,7 @@ WHERE AirlineSK = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Insert into Airlines_NDS">
+    design-time-name="Package\Load Airlines_Stage to Airlines_NDS\Airlines_Stage">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

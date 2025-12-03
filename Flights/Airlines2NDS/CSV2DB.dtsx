@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="86"
-  DTS:VersionGUID="{E385D4A3-29F9-4C32-9BA1-5C598354CB01}">
+  DTS:VersionBuild="87"
+  DTS:VersionGUID="{35AB99A9-79B4-4BF0-8876-543D6FC594C9}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{BB814C37-875D-46A7-B580-028DFF4BE01A}"
+              DTS:DTSID="{891BC4E9-CB4B-4CA0-9264-4B23570D046D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE"
-              DTS:DTSID="{DF1E0898-4476-4383-A70D-1DF924AACEC2}"
+              DTS:DTSID="{F05CB0C8-2209-47EC-BA20-BB372F387F8C}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -1037,7 +1037,7 @@ WHERE IATA_Code = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1047,7 +1047,7 @@ WHERE IATA_Code = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>

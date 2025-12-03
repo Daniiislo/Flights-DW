@@ -13,7 +13,7 @@ GO
 CREATE TABLE DQ_Rules (
     RuleID INT IDENTITY PRIMARY KEY,
     RuleCode VARCHAR(50) NOT NULL UNIQUE,        -- BR001, BR002...
-    TableName NVARCHAR(200) NOT NULL,      -- Customer_Stage (là giá trị bảng nơi mà dữ liệu đang ở, vd trong của mình là bảng ở stage)
+    TableName NVARCHAR(200) NOT NULL,      -- Customer_Stage
     ColumnName NVARCHAR(200) NULL,         -- Phone, Name...
     RuleDescription NVARCHAR(500),         -- Mô tả rule
     RuleExpression NVARCHAR(1000),         -- Công thức check
@@ -25,7 +25,6 @@ CREATE TABLE DQ_Rules (
 ------------------------------------------------------------
 -- Insert DQ_Rules data
 ------------------------------------------------------------
--- Khi insert vào DQ_RowRejected cần có ErrorCode, nếu là lỗi từ SSIS sẽ có sẵn ErrorCode, còn đây là lỗi của Bussiness, nên phải lấy ErrorCode là RuleCode bỏ vào
 INSERT INTO DQ_Rules (RuleCode, TableName, ColumnName, RuleDescription, RuleExpression, Severity)
 VALUES
 --Airlines
@@ -76,12 +75,6 @@ CREATE TABLE DQ_RowRejected (
     CreatedAt DATETIME DEFAULT GETDATE()
 );
 
-
-/*
-Cách tính BatchID: (DT_I4)(DT_I8)DATEDIFF("s", (DT_DBTIMESTAMP)"2000-01-01", GETDATE())
--> Cho ra BatchID = số giây từ 2000-01-01 đến thời điểm hiện tại
-*/
-
 --------------------------------------------------------------------------
 --DQ_ErrorLog lưu trữ tổng quan thông tin về số lỗi của 1 package khi chạy
 --------------------------------------------------------------------------
@@ -94,13 +87,6 @@ CREATE TABLE DQ_ErrorLog (
     ErrorCount INT,
     LoadDate DATETIME DEFAULT GETDATE()
 );
-
-/*
-ErrorCount lấy bằng component Row Count trong Data Flow
-→ gắn vào biến User::ErrorCount.
-*/
-
-
 
 USE MASTER
 GO
