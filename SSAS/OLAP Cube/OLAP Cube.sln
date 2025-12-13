@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{D2ABAB84-BF74-430A-B69E-9DC6D40DDA17}") = "OLAP Cube", "OLAP Cube\OLAP Cube.dwproj", "{3C468E6D-ADAD-3638-943D-1A4B1D29ED8C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3C468E6D-ADAD-3638-943D-1A4B1D29ED8C}.Development|Default.ActiveCfg = Development
+		{3C468E6D-ADAD-3638-943D-1A4B1D29ED8C}.Development|Default.Build.0 = Development
+		{3C468E6D-ADAD-3638-943D-1A4B1D29ED8C}.Development|Default.Deploy.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F5EED572-131B-493F-AFA1-B045B0C062C6}
+	EndGlobalSection
+EndGlobal
