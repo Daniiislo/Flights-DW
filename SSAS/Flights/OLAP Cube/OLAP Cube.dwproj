@@ -6,10 +6,67 @@
     <Name>OLAP Cube.database</Name>
     <FullPath>OLAP Cube.database</FullPath>
   </Database>
+  <Cubes>
+    <ProjectItem>
+      <Name>FLIGHT_DDS.cube</Name>
+      <FullPath>FLIGHT_DDS.cube</FullPath>
+      <Dependencies>
+        <ProjectItem>
+          <Name>FLIGHT_DDS.partitions</Name>
+          <FullPath>FLIGHT_DDS.partitions</FullPath>
+        </ProjectItem>
+      </Dependencies>
+    </ProjectItem>
+  </Cubes>
+  <Dimensions>
+    <ProjectItem>
+      <Name>Dim Airlines.dim</Name>
+      <FullPath>Dim Airlines.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Dim Date.dim</Name>
+      <FullPath>Dim Date.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Dim Airports.dim</Name>
+      <FullPath>Dim Airports.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Dim Time Buckets.dim</Name>
+      <FullPath>Dim Time Buckets.dim</FullPath>
+    </ProjectItem>
+  </Dimensions>
+  <DataSources>
+    <ProjectItem>
+      <Name>FLIGHT_DDS.ds</Name>
+      <FullPath>FLIGHT_DDS.ds</FullPath>
+    </ProjectItem>
+  </DataSources>
+  <DataSourceViews>
+    <ProjectItem>
+      <Name>FLIGHT_DDS.dsv</Name>
+      <FullPath>FLIGHT_DDS.dsv</FullPath>
+    </ProjectItem>
+  </DataSourceViews>
   <Configurations>
     <Configuration>
       <Name>Development</Name>
-      <Options />
+      <Options>
+        <ConnectionMappings>
+          <ConfigurationSetting>
+            <Id>FLIGHT_DDS</Id>
+            <Name>FLIGHT_DDS</Name>
+            <Value xsi:type="xsd:string">Provider=MSOLEDBSQL.1;Data Source=localhost;Integrated Security=SSPI;Initial Catalog=FLIGHT_DDS</Value>
+          </ConfigurationSetting>
+        </ConnectionMappings>
+        <ConnectionSecurityMappings>
+          <ConfigurationSetting>
+            <Id>FLIGHT_DDS</Id>
+            <Name>FLIGHT_DDS</Name>
+            <Value xsi:type="xsd:int">0</Value>
+          </ConfigurationSetting>
+        </ConnectionSecurityMappings>
+      </Options>
     </Configuration>
   </Configurations>
 </Project>
