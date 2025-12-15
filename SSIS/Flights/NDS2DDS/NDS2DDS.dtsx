@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="NDS2DDS"
   DTS:PackageType="5"
-  DTS:VersionBuild="25"
-  DTS:VersionGUID="{DC511E44-54C7-406F-B590-60E93B2C9706}">
+  DTS:VersionBuild="26"
+  DTS:VersionGUID="{6E2A910C-B77D-4128-B472-31B700EA9ADD}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,7 +63,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="NDS_CET">
       <DTS:VariableValue
-        DTS:DataType="7">11/26/2025 9:04:13 AM</DTS:VariableValue>
+        DTS:DataType="7">12/15/2025 1:53:10 PM</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -4515,27 +4515,27 @@ where [refTable].[HourOfDay] = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="222.666666666667,42"
+          Size="222.4,41.6"
           Id="Package\Get LSET from Metadata"
           TopLeft="188.124994272367,135.300000557899" />
         <NodeLayout
-          Size="209.333333333334,42"
+          Size="209.6,41.6"
           Id="Package\Populate Airlines Dimension"
-          TopLeft="58.125000083819,250.299999938011" />
+          TopLeft="66.6964286734939,244.18235288455" />
         <NodeLayout
-          Size="213.333333333334,42.6666666666667"
+          Size="213.6,42.4"
           Id="Package\Populate Airports Dimension"
-          TopLeft="350.62498700805,248.850019557475" />
+          TopLeft="330.624986965475,247.32060779411" />
         <NodeLayout
-          Size="177.333333333334,42.6666666666667"
+          Size="177.6,42.4"
           Id="Package\Populate Flights Fact"
           TopLeft="226.249992568046,336.666672245661" />
         <NodeLayout
-          Size="176,42"
+          Size="176,41.6"
           Id="Package\Set CET to Metadata"
           TopLeft="210.124994272367,48.3000005578995" />
         <NodeLayout
-          Size="181.333333333334,42.6666666666667"
+          Size="181.6,42.4"
           Id="Package\Set LSET to Metadata"
           TopLeft="222.499992735684,419.183339873155" />
         <EdgeLayout
@@ -4562,30 +4562,30 @@ where [refTable].[HourOfDay] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="263.680549827922,177.300000557899">
+          TopLeft="263.591660939034,176.900000557899">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-100.888883077436,72.9999993801117"
+              EndConnector="-92.0952322655398,67.2823523266509"
               Start="0,0"
-              End="-100.888883077436,65.4999993801117">
+              End="-92.0952322655398,59.7823523266509">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.5124848861332" />
+                    End="0,23.2012938692031" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,25.5124848861332"
-                    Point2="0,29.5124848861332"
-                    Point3="-4,29.5124848861332" />
+                    Point1="0,23.2012938692031"
+                    Point2="0,27.2012938692031"
+                    Point3="-4,27.2012938692031" />
                   <mssgle:LineSegment
-                    End="-96.8888830774364,29.5124848861332" />
+                    End="-88.0952322655398,27.2012938692031" />
                   <mssgle:CubicBezierSegment
-                    Point1="-96.8888830774364,29.5124848861332"
-                    Point2="-100.888883077436,29.5124848861332"
-                    Point3="-100.888883077436,33.5124848861332" />
+                    Point1="-88.0952322655398,27.2012938692031"
+                    Point2="-92.0952322655398,27.2012938692031"
+                    Point3="-92.0952322655398,31.2012938692031" />
                   <mssgle:LineSegment
-                    End="-100.888883077436,65.4999993801117" />
+                    End="-92.0952322655398,59.7823523266509" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4596,30 +4596,30 @@ where [refTable].[HourOfDay] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="335.236105383478,177.300000557899">
+          TopLeft="335.0583276057,176.900000557899">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="122.05554829124,71.5500189995759"
+              EndConnector="102.366659359775,70.4206072362107"
               Start="0,0"
-              End="122.05554829124,64.0500189995759">
+              End="102.366659359775,62.9206072362107">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,24.9262859213505" />
+                    End="0,24.4700454969252" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,24.9262859213505"
-                    Point2="0,28.9262859213505"
-                    Point3="4,28.9262859213505" />
+                    Point1="0,24.4700454969252"
+                    Point2="0,28.4700454969252"
+                    Point3="4,28.4700454969252" />
                   <mssgle:LineSegment
-                    End="118.05554829124,28.9262859213505" />
+                    End="98.3666593597749,28.4700454969252" />
                   <mssgle:CubicBezierSegment
-                    Point1="118.05554829124,28.9262859213505"
-                    Point2="122.05554829124,28.9262859213505"
-                    Point3="122.05554829124,32.9262859213505" />
+                    Point1="98.3666593597749,28.4700454969252"
+                    Point2="102.366659359775,28.4700454969252"
+                    Point3="102.366659359775,32.4700454969252" />
                   <mssgle:LineSegment
-                    End="122.05554829124,64.0500189995759" />
+                    End="102.366659359775,62.9206072362107" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4630,30 +4630,30 @@ where [refTable].[HourOfDay] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="162.791666750486,292.299999938011">
+          TopLeft="171.496428673494,285.78235288455">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="123.902770262005,44.36667230765"
+              EndConnector="115.286897227885,50.8843193611111"
               Start="0,0"
-              End="123.902770262005,36.86667230765">
+              End="115.286897227885,43.3843193611111">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.3819705674402" />
+                    End="0,26.2579970486607" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,22.3819705674402"
-                    Point2="0,26.3819705674402"
-                    Point3="4,26.3819705674402" />
+                    Point1="0,26.2579970486607"
+                    Point2="0,30.2579970486607"
+                    Point3="4,30.2579970486607" />
                   <mssgle:LineSegment
-                    End="119.902770262005,26.3819705674402" />
+                    End="111.286897227885,30.2579970486607" />
                   <mssgle:CubicBezierSegment
-                    Point1="119.902770262005,26.3819705674402"
-                    Point2="123.902770262005,26.3819705674402"
-                    Point3="123.902770262005,30.3819705674402" />
+                    Point1="111.286897227885,30.2579970486607"
+                    Point2="115.286897227885,30.2579970486607"
+                    Point3="115.286897227885,34.2579970486607" />
                   <mssgle:LineSegment
-                    End="123.902770262005,36.86667230765" />
+                    End="115.286897227885,43.3843193611111" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4664,30 +4664,30 @@ where [refTable].[HourOfDay] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="457.291653674717,291.516686224142">
+          TopLeft="437.424986965475,289.72060779411">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-114.152772217782,45.1499860215192"
+              EndConnector="-94.1083277307626,46.9460644515513"
               Start="0,0"
-              End="-114.152772217782,37.6499860215192">
+              End="-94.1083277307626,39.4460644515513">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.8477562184592" />
+                    End="0,23.9161418970832" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,22.8477562184592"
-                    Point2="0,26.8477562184592"
-                    Point3="-4,26.8477562184592" />
+                    Point1="0,23.9161418970832"
+                    Point2="0,27.9161418970832"
+                    Point3="-4,27.9161418970832" />
                   <mssgle:LineSegment
-                    End="-110.152772217782,26.8477562184592" />
+                    End="-90.1083277307626,27.9161418970832" />
                   <mssgle:CubicBezierSegment
-                    Point1="-110.152772217782,26.8477562184592"
-                    Point2="-114.152772217782,26.8477562184592"
-                    Point3="-114.152772217782,30.8477562184592" />
+                    Point1="-90.1083277307626,27.9161418970832"
+                    Point2="-94.1083277307626,27.9161418970832"
+                    Point3="-94.1083277307626,31.9161418970832" />
                   <mssgle:LineSegment
-                    End="-114.152772217782,37.6499860215192" />
+                    End="-94.1083277307626,39.4460644515513" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4727,35 +4727,35 @@ where [refTable].[HourOfDay] = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="218,42"
+          Size="217.6,41.6"
           Id="Package\Populate Airlines Dimension\Update status to 1 (new row)"
           TopLeft="360.999994009733,309.500006109476" />
         <NodeLayout
-          Size="121.333333333334,42"
+          Size="121.6,41.6"
           Id="Package\Populate Airlines Dimension\Union All"
           TopLeft="405.999994009733,236.500005304813" />
         <NodeLayout
-          Size="138.666666666667,42"
+          Size="138.4,41.6"
           Id="Package\Populate Airlines Dimension\Airlines_NDS"
           TopLeft="398.999993592501,7.49999994039536" />
         <NodeLayout
-          Size="212,42"
+          Size="212,41.6"
           Id="Package\Populate Airlines Dimension\Update status to 0 (old row)"
           TopLeft="8.49999976158145,112.500002890825" />
         <NodeLayout
-          Size="190.666666666667,42.6666666666667"
+          Size="190.4,42.4"
           Id="Package\Populate Airlines Dimension\Insert into Dim_Airlines"
           TopLeft="378.692302068839,459.73077536317" />
         <NodeLayout
-          Size="174.666666666667,42.6666666666667"
+          Size="174.4,42.4"
           Id="Package\Populate Airlines Dimension\Update Dim_Airlines"
           TopLeft="29.2692308953175,230.50000244379" />
         <NodeLayout
-          Size="209.333333333334,42"
+          Size="209.6,41.6"
           Id="Package\Populate Airlines Dimension\Slowly Changing Dimension"
           TopLeft="363.999993592501,109.499999940395" />
         <NodeLayout
-          Size="184,42"
+          Size="184,41.6"
           Id="Package\Populate Airlines Dimension\Add CreatedAt column"
           TopLeft="378.999994009733,384.000006109476" />
         <EdgeLayout
@@ -5398,7 +5398,7 @@ where [refTable].[HourOfDay] = ?</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports">
+    design-time-name="Package\Populate Flights Fact\Lookup DateKey in Dim_Date">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -5408,7 +5408,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string">[dbo].[Dim_Airports]</Value>
+          type="q3:string">[dbo].[Dim_Date]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
@@ -5421,7 +5421,28 @@ where [refTable].[HourOfDay] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Populate Flights Fact\Lookup DateKey in Dim_Date">
+    design-time-name="Package\Populate Flights Fact\Flights_NDS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Insert into Fact_Flights">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -5431,7 +5452,7 @@ where [refTable].[HourOfDay] = ?</property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string">[dbo].[Dim_Date]</Value>
+          type="q3:string">[dbo].[Dim_TimeBuckets]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
@@ -5467,25 +5488,17 @@ where [refTable].[HourOfDay] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Populate Flights Fact\Flights_NDS">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Populate Flights Fact\Lookup TimeBucketKey in Dim_TimeBuckets">
+    design-time-name="Package\Populate Flights Fact\Lookup OriginAirportKey in Dim_Airports">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string">[dbo].[Dim_TimeBuckets]</Value>
+          type="q3:string">[dbo].[Dim_Airports]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
@@ -5517,19 +5530,6 @@ where [refTable].[HourOfDay] = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Populate Flights Fact\Insert into Fact_Flights">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
