@@ -176,6 +176,29 @@ VALUES
     (23, '22-23', 'night');
 GO
 
+----------------------
+-- Dim_FlightStatus --
+----------------------
+IF OBJECT_ID('Dim_FlightStatus') IS NULL
+CREATE TABLE Dim_FlightStatus (
+    FlightStatusKey    INT IDENTITY(1,1) PRIMARY KEY,
+    [Status]           VARCHAR(10) NOT NULL, -- 'OTP', 'Delayed', 'Cancelled', 'Diverted'
+    CancellationReason CHAR(1) NULL          -- 'A', 'B', 'C' (Status = 'Cancelled')
+);
+GO
+
+INSERT INTO Dim_FlightStatus ([Status], CancellationReason)
+VALUES 
+    ('OTP', NULL),
+    ('Delayed', NULL),
+    ('Diverted', NULL),
+    ('Cancelled', 'A'),
+    ('Cancelled', 'B'),
+    ('Cancelled', 'C'),
+    ('Cancelled', 'D'),
+    ('Cancelled', NULL);
+GO
+
 -----------------
 -- Fact_Flights --
 -----------------
@@ -189,17 +212,16 @@ CREATE TABLE Fact_Flights (
     OriginAirportKey       INT NOT NULL REFERENCES Dim_Airports(AirportKey),
     DestinationAirportKey  INT NOT NULL REFERENCES Dim_Airports(AirportKey),
     TimeBucketKey          INT NOT NULL REFERENCES Dim_TimeBuckets(TimeBucketKey),
-
-    -- Degenerate attributes
-    FlightNumber           NVARCHAR(10) NULL,
-    TailNumber             NVARCHAR(10) NULL,
+    
+    -- New Foreign Key for Status
+    FlightStatusKey        INT NOT NULL REFERENCES Dim_FlightStatus(FlightStatusKey),
 
     -- Distance
     Distance               INT NULL,
 
     -- Duration (minutes)
-    ScheduledTime          INT NULL,   -- from SCHEDULED_TIME
-    ElapsedTime            INT NULL,   -- from ELAPSED_TIME (actual gate-to-gate)
+    ScheduledTime          INT NULL,    
+    ElapsedTime            INT NULL,    
     TaxiOut                INT NULL,
     TaxiIn                 INT NULL,
     AirTime                INT NULL,
@@ -222,13 +244,7 @@ CREATE TABLE Fact_Flights (
         ISNULL(AirSystemDelay,0) +
         ISNULL(SecurityDelay,0) +
         ISNULL(LateAircraftDelay,0)
-    ) PERSISTED,
-
-    -- Single status set by ETL: 'OTP' | 'Delayed' | 'Cancelled' | 'Diverted'
-    Status VARCHAR(10) NOT NULL,
-
-    -- Cancellation reason (only meaningful when Status='Cancelled')
-    CancellationReason CHAR(1) NULL  -- A/B/C
+    ) PERSISTED
 );
 GO
 
