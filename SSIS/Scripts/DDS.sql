@@ -194,9 +194,7 @@ VALUES
     ('Diverted', NULL),
     ('Cancelled', 'A'),
     ('Cancelled', 'B'),
-    ('Cancelled', 'C'),
-    ('Cancelled', 'D'),
-    ('Cancelled', NULL);
+    ('Cancelled', 'C');
 GO
 
 -----------------
@@ -212,8 +210,6 @@ CREATE TABLE Fact_Flights (
     OriginAirportKey       INT NOT NULL REFERENCES Dim_Airports(AirportKey),
     DestinationAirportKey  INT NOT NULL REFERENCES Dim_Airports(AirportKey),
     TimeBucketKey          INT NOT NULL REFERENCES Dim_TimeBuckets(TimeBucketKey),
-    
-    -- New Foreign Key for Status
     FlightStatusKey        INT NOT NULL REFERENCES Dim_FlightStatus(FlightStatusKey),
 
     -- Distance
