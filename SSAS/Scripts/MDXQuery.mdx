@@ -1,0 +1,152 @@
+﻿--======================================================
+-- Truy vấn tổng số chuyến bay theo tháng, quý, năm.
+--======================================================
+SELECT
+    [Measures].[Fact Flights Count] ON COLUMNS,
+    [Dim Date].[Date Hierarchy].Members ON ROWS
+FROM [FLIGHT_DDS]
+
+--======================================================
+-- Top 5 hãng hàng không có nhiều chuyến bay nhất.
+--======================================================
+SELECT
+    [Measures].[Fact Flights Count] ON COLUMNS,
+    TOPCOUNT(
+        [Dim Airlines].[Airline Name].[Airline Name],
+        5,
+        [Measures].[Fact Flights Count]
+    ) ON ROWS
+FROM [FLIGHT_DDS]
+
+--======================================================
+-- Tỉ lệ chuyến bay đúng giờ (OTP) theo hãng hàng không.
+--======================================================
+WITH 
+MEMBER [Measures].[OTP Flights] AS
+    (
+        [Dim Flight Status].[Status].&[OTP],
+        [Measures].[Fact Flights Count]
+    )
+
+MEMBER [Measures].[OTP Rate] AS
+    IIF(
+        [Measures].[Fact Flights Count] = 0,
+        NULL,
+        [Measures].[OTP Flights] / [Measures].[Fact Flights Count]
+    ),
+    FORMAT_STRING = "Percent"
+
+SELECT
+{
+    [Measures].[OTP Rate],
+    [Measures].[OTP Flights],
+    [Measures].[Fact Flights Count]
+} ON COLUMNS,
+
+NON EMPTY
+{
+    [Dim Airlines].[Airline Name].MEMBERS
+} ON ROWS
+
+FROM [FLIGHT_DDS];
+
+--======================================================
+-- Tỉ lệ hủy chuyến theo nguyên nhân.
+--======================================================
+WITH
+MEMBER [Measures].[Cancelled Flights] AS
+    Aggregate(
+        {
+            [Dim Flight Status].[Cancellation Reason].&[A],
+            [Dim Flight Status].[Cancellation Reason].&[B],
+            [Dim Flight Status].[Cancellation Reason].&[C]
+        },
+        [Measures].[Fact Flights Count]
+    )
+
+MEMBER [Measures].[Cancellation Rate] AS
+    IIF(
+        [Measures].[Cancelled Flights] = 0,
+        NULL,
+        [Measures].[Fact Flights Count]
+        /
+        [Measures].[Cancelled Flights]
+    ),
+    FORMAT_STRING = "Percent"
+
+SELECT
+{
+    [Measures].[Cancellation Rate],
+    [Measures].[Fact Flights Count],
+    [Measures].[Cancelled Flights]
+} ON COLUMNS,
+
+NON EMPTY
+FILTER(
+    [Dim Flight Status].[Cancellation Reason].[Cancellation Reason].MEMBERS,
+    NOT ISEMPTY(
+        (
+            [Measures].[Fact Flights Count],
+            [Dim Flight Status].[Status].&[Cancelled]
+        )
+    )
+)
+ON ROWS
+
+FROM [FLIGHT_DDS];
+
+--======================================================
+-- Trung bình thời gian delay theo sân bay đi/đến 
+--======================================================
+
+-- Trung bình delay theo SÂN BAY ĐI
+WITH
+MEMBER [Measures].[Avg Departure Delay] AS
+    IIF(
+        [Measures].[Fact Flights Count] = 0,
+        NULL,
+        [Measures].[Departure Delay]
+        /
+        [Measures].[Fact Flights Count]
+    ),
+    FORMAT_STRING = "0.00"
+
+SELECT
+{
+    [Measures].[Avg Departure Delay],
+    [Measures].[Fact Flights Count],
+    [Measures].[Departure Delay]
+} ON COLUMNS,
+
+NON EMPTY
+{
+    [Origin Airport].[Airport Name].[Airport Name].MEMBERS
+} ON ROWS
+
+FROM [FLIGHT_DDS];
+
+-- Trung bình delay theo SÂN BAY ĐẾN
+WITH
+MEMBER [Measures].[Avg Arrival Delay] AS
+    IIF(
+        [Measures].[Fact Flights Count] = 0,
+        NULL,
+        [Measures].[Arrival Delay]
+        /
+        [Measures].[Fact Flights Count]
+    ),
+    FORMAT_STRING = "0.00"
+
+SELECT
+{
+    [Measures].[Avg Arrival Delay],
+    [Measures].[Fact Flights Count],
+    [Measures].[Arrival Delay]
+} ON COLUMNS,
+
+NON EMPTY
+{
+    [Destination Airport].[Airport Name].[Airport Name].MEMBERS
+} ON ROWS
+
+FROM [FLIGHT_DDS];

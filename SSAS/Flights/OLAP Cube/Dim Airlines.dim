@@ -1,4 +1,4 @@
-﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="c10c647d-a6c6-4f4b-8720-1484aa4aabb8" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="3c50423c-c3ee-4576-82bb-c5a6c489f804" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>Dim Airlines</ID>
   <Name>Dim Airlines</Name>
   <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
@@ -42,26 +42,70 @@
   </Annotations>
   <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
   <State>Unprocessed</State>
-  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="99a566ec-6014-482a-b0a3-0582d8bcc5a6">
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="d20283f9-7574-444b-bfd9-3a6f0a4fe996">
     <DataSourceViewID>FLIGHT_DDS</DataSourceViewID>
   </Source>
-  <ErrorConfiguration dwd:design-time-name="a272543e-5286-4968-ae70-bb8e003467d6">
+  <ErrorConfiguration dwd:design-time-name="70642e8b-9f69-49ea-905d-a864d0e4a9bd">
     <KeyNotFound>ReportAndStop</KeyNotFound>
     <KeyDuplicate>ReportAndStop</KeyDuplicate>
     <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
   </ErrorConfiguration>
   <CurrentStorageMode>Molap</CurrentStorageMode>
   <Attributes>
-    <Attribute dwd:design-time-name="d090222e-3c2e-44e0-b79e-6c505212c055">
+    <Attribute dwd:design-time-name="fbbf169e-1805-48f7-803c-16200faab51c">
       <ID>Airline Key</ID>
       <Name>Airline Key</Name>
       <Usage>Key</Usage>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="047d0c82-6287-40bb-9f35-a6d56c139692">
+        <KeyColumn dwd:design-time-name="afb5006b-eace-4fdc-8123-7584ed9e9ad4">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="0c1823ae-88a7-4918-95cb-de508a68ed11">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="2002900c-24b3-4715-b6ec-06afa774c491">
             <TableID>dbo_Dim_Airlines</TableID>
             <ColumnID>AirlineKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="ebf61a16-03e1-4fd3-a5cf-2b9f6618f49a">
+          <AttributeID>Airline Code</AttributeID>
+          <Name>Airline Code</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="1ce1913d-f4b5-46d0-9684-db4578a89553">
+          <AttributeID>Airline Name</AttributeID>
+          <Name>Airline Name</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="29659487-4b49-4c9f-8630-e3cadd457432">
+      <ID>Airline Code</ID>
+      <Name>Airline Code</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="118a7767-615e-4496-9cbd-4066e3b59cb1">
+          <DataType>WChar</DataType>
+          <DataSize>2</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="b4c55c4e-0682-4d17-8d77-58987650129d">
+            <TableID>dbo_Dim_Airlines</TableID>
+            <ColumnID>AirlineCode</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="63e7cdfd-87de-4c4f-a7bf-a28a580a82f5">
+      <ID>Airline Name</ID>
+      <Name>Airline Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d5c1fe59-212c-41e9-8e88-2a35f4558919">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6c4c6c99-5e77-4bef-a086-f541476b5945">
+            <TableID>dbo_Dim_Airlines</TableID>
+            <ColumnID>AirlineName</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>

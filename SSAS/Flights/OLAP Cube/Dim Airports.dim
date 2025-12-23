@@ -1,4 +1,4 @@
-﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="052d3050-0173-43c7-a210-82ca002d79f5" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="0ddc582b-6adb-490f-bd91-f27cc31af07c" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>Dim Airports</ID>
   <Name>Dim Airports</Name>
   <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
@@ -8,9 +8,9 @@
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
       <Value>
         <dds xmlns="">
-          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="3" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2758" scrolltop="-3903" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="8625" y="12806" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="3" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2758" scrolltop="-3903" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="15716" y="20267" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
             <font>
-              <ddsxmlobjectstreamwrapper binary="01a30000900180380100065461686f6d61" />
+              <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
             </font>
             <mouseicon>
               <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
@@ -73,6 +73,7 @@
             <Shape Id="Airport Key" Expanded="false">
               <Attributes>
                 <Attribute Id="Airport Key" />
+                <Attribute Id="Airport Name" />
               </Attributes>
               <Position x="20" y="20" />
             </Shape>
@@ -101,71 +102,75 @@
   </Annotations>
   <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
   <State>Unprocessed</State>
-  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="6d4350f0-8d22-4195-946c-db00f368629f">
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="f25ed474-58ef-4214-97bb-19e0f24f9637">
     <DataSourceViewID>FLIGHT_DDS</DataSourceViewID>
   </Source>
-  <ErrorConfiguration dwd:design-time-name="8ad96ac1-10b4-4b61-bf97-1d438f4d03cb">
+  <ErrorConfiguration dwd:design-time-name="783acb91-5ce6-44be-80c2-16fe3f985cbf">
     <KeyNotFound>ReportAndStop</KeyNotFound>
     <KeyDuplicate>ReportAndStop</KeyDuplicate>
     <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
   </ErrorConfiguration>
   <CurrentStorageMode>Molap</CurrentStorageMode>
   <Attributes>
-    <Attribute dwd:design-time-name="8b684aa7-abea-4860-877e-62aa0563f8be">
+    <Attribute dwd:design-time-name="0cefc390-3a36-41c2-843c-d2ebe6f22a40">
       <ID>Airport Key</ID>
       <Name>Airport Key</Name>
       <Usage>Key</Usage>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="152b552d-f2b6-49df-a703-f3695a4464f9">
+        <KeyColumn dwd:design-time-name="064e806f-db57-4416-9f95-82897b85df80">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="f2b134da-0db3-4746-8bea-f36a0754f431">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a5d924aa-8f2a-4069-ae5d-3cd0b7fb5366">
             <TableID>dbo_Dim_Airports</TableID>
             <ColumnID>AirportKey</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="2d744098-48ac-4ea5-b6bf-d0714334d1fd">
+        <AttributeRelationship dwd:design-time-name="7fe75175-945a-42eb-8020-6278185e3c0d">
           <AttributeID>City</AttributeID>
           <RelationshipType>Rigid</RelationshipType>
           <Name>City</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="2fd57291-45c6-4ec8-90c2-2f59ffe45b7a">
+          <AttributeID>Airport Name</AttributeID>
+          <Name>Airport Name</Name>
         </AttributeRelationship>
       </AttributeRelationships>
       <OrderBy>Key</OrderBy>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="8803c8c7-50c0-4d5c-a63a-f221b4fb661d">
+    <Attribute dwd:design-time-name="c4d0599e-38f8-444b-9a50-5ab94e586f02">
       <ID>City</ID>
       <Name>City</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="749d31b9-186d-4989-8de0-c1df309fc98a">
+        <KeyColumn dwd:design-time-name="0a00c658-6b74-41c7-8f05-70d297c5a5cb">
           <DataType>WChar</DataType>
           <DataSize>100</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="690f23c0-6ccd-4b38-a23f-e8f65d526bb7">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="b238b907-6f57-4670-aa7c-6e49949ad360">
             <TableID>dbo_Dim_Airports</TableID>
             <ColumnID>City</ColumnID>
           </Source>
         </KeyColumn>
-        <KeyColumn dwd:design-time-name="6437d22c-fd83-4372-a287-35f7d4edc955">
+        <KeyColumn dwd:design-time-name="a4967491-9e38-4152-a15b-5020aaa40997">
           <DataType>WChar</DataType>
           <DataSize>2</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="fd2527fd-417a-468a-91e8-2f4cd5b09e01">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="292f1698-499a-43de-bcd3-0c92b87d26a5">
             <TableID>dbo_Dim_Airports</TableID>
             <ColumnID>State</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="b6784a84-5389-41bb-9014-01f01b4f1a6a">
+      <NameColumn dwd:design-time-name="486978ff-9bcc-489c-bd9e-1e52d2c65c63">
         <DataType>WChar</DataType>
         <DataSize>100</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="e60b1347-32f5-45ea-93c1-dd48cef2b24f">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="9fb36535-04fc-474e-9355-bc6bac294d1c">
           <TableID>dbo_Dim_Airports</TableID>
           <ColumnID>City</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="a8139e81-b209-4ec7-8727-93cdfd35cbca">
+        <AttributeRelationship dwd:design-time-name="9299e543-3600-47f9-b02e-7e8ce942c122">
           <AttributeID>State</AttributeID>
           <RelationshipType>Rigid</RelationshipType>
           <Name>State</Name>
@@ -174,21 +179,21 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="0bb4a58e-53c2-4a09-b9ad-3c1e71ef00c1">
+    <Attribute dwd:design-time-name="c0a8f118-1075-40d4-adf3-50827725d922">
       <ID>State</ID>
       <Name>State</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="4aa899d6-0081-4357-ad81-2c4ce8a1b2e0">
+        <KeyColumn dwd:design-time-name="9b7b2aeb-519f-416a-a0fe-f30134323a9c">
           <DataType>WChar</DataType>
           <DataSize>2</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="cea1a042-59bd-409d-8fed-3b4f19701f70">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="d9504674-7727-4ce3-af2c-a68b98f6a037">
             <TableID>dbo_Dim_Airports</TableID>
             <ColumnID>State</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="95fb4ba3-c780-4a48-98c2-5f8ad054aab5">
+        <AttributeRelationship dwd:design-time-name="cdef233e-559e-4c9c-91e1-2678afccc59b">
           <AttributeID>Country</AttributeID>
           <RelationshipType>Rigid</RelationshipType>
           <Name>Country</Name>
@@ -197,14 +202,14 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="d35f0068-25d8-495b-b661-44d83a201bc5">
+    <Attribute dwd:design-time-name="e40919a8-efed-4413-a3a9-1ef6e2bd55d2">
       <ID>Country</ID>
       <Name>Country</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="26c564c7-faa0-4b37-85d6-7c7525a08c14">
+        <KeyColumn dwd:design-time-name="9481d09b-6cde-4e10-94bb-e54a8c76ce1e">
           <DataType>WChar</DataType>
           <DataSize>50</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="e30a1afa-f4dc-4e90-91af-13f0d906ef7e">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a8074bf4-5ced-40a1-9e58-79bf66cd697e">
             <TableID>dbo_Dim_Airports</TableID>
             <ColumnID>Country</ColumnID>
           </Source>
@@ -213,23 +218,39 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
+    <Attribute dwd:design-time-name="c90f9170-a436-4825-8326-827d8d3607f5">
+      <ID>Airport Name</ID>
+      <Name>Airport Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="c455e10f-6044-4925-a6cf-ee7b2dc3738e">
+          <DataType>WChar</DataType>
+          <DataSize>200</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="103f10ac-fead-4694-9cfe-d8915d4ddbcf">
+            <TableID>dbo_Dim_Airports</TableID>
+            <ColumnID>AirportName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
   </Attributes>
   <Hierarchies>
-    <Hierarchy dwd:design-time-name="b9646b4d-8596-4dc9-8516-d69f873e2cbd">
+    <Hierarchy dwd:design-time-name="b4faa248-df47-474d-8f79-d4c5fb7c13b2">
       <ID>Hierarchy</ID>
       <Name>Location Hierarchy</Name>
       <Levels>
-        <Level dwd:design-time-name="cfe6065f-af2e-4535-a286-db7a05956639">
+        <Level dwd:design-time-name="d65c821c-f2b6-4817-ae05-f06db19373ab">
           <ID>Country</ID>
           <Name>Country</Name>
           <SourceAttributeID>Country</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="9f6dc069-a0de-4bc1-b5bd-217efb1e1f6f">
+        <Level dwd:design-time-name="df8f1fb7-3ec3-402c-a797-d0b149d0755c">
           <ID>State</ID>
           <Name>State</Name>
           <SourceAttributeID>State</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="77d6c7d2-1d2d-4566-a811-477bc2ae8d00">
+        <Level dwd:design-time-name="24099f1a-d128-466d-ab25-a4c320f48efa">
           <ID>City</ID>
           <Name>City</Name>
           <SourceAttributeID>City</SourceAttributeID>

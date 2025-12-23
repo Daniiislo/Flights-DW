@@ -1,4 +1,4 @@
-﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="61e273b1-c351-4b9d-96e3-5c32c438858b" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="ba2cdc79-2ae7-4b8c-83c8-37381853854d" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>Dim Time Buckets</ID>
   <Name>Dim Time Buckets</Name>
   <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
@@ -8,9 +8,9 @@
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
       <Value>
         <dds xmlns="">
-          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2758" scrolltop="-5283" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="8625" y="12806" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="3" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2758" scrolltop="-5283" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="15716" y="20267" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
             <font>
-              <ddsxmlobjectstreamwrapper binary="01a30000900180380100065461686f6d61" />
+              <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
             </font>
             <mouseicon>
               <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
@@ -19,7 +19,7 @@
           <layoutmanager>
             <ddsxmlobj />
           </layoutmanager>
-          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_TimeBuckets" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3069" height="2240" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_TimeBuckets" left="20" top="0" logicalid="2" controlid="1" masterid="0" hint1="0" hint2="0" width="3069" height="2240" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
             <control>
               <ddsxmlobjectstreaminitwrapper binary="000e0000fd0b0000c0080000" />
             </control>
@@ -101,31 +101,31 @@
   </Annotations>
   <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
   <State>Unprocessed</State>
-  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="35af00fd-191d-4708-bc92-58445b98d636">
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="1dd864a7-3f9b-4639-b77a-08a6a091364b">
     <DataSourceViewID>FLIGHT_DDS</DataSourceViewID>
   </Source>
-  <ErrorConfiguration dwd:design-time-name="9b52863e-9e58-4f50-a086-5a2e28cfc5a5">
+  <ErrorConfiguration dwd:design-time-name="93cc54bf-4a34-484f-8c93-06977fc12077">
     <KeyNotFound>ReportAndStop</KeyNotFound>
     <KeyDuplicate>ReportAndStop</KeyDuplicate>
     <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
   </ErrorConfiguration>
   <CurrentStorageMode>Molap</CurrentStorageMode>
   <Attributes>
-    <Attribute dwd:design-time-name="1cf0124a-f913-449a-b1db-93ed9a1267e4">
+    <Attribute dwd:design-time-name="8489aa1e-f91e-421b-9844-bd94532f2178">
       <ID>Time Bucket Key</ID>
       <Name>Time Bucket Key</Name>
       <Usage>Key</Usage>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="18266247-eb6c-4588-a0ec-dabd0ba14619">
+        <KeyColumn dwd:design-time-name="11082363-9761-40ce-bf86-1aa88c139d81">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="216fbcf6-3116-4322-a784-f3e12acb0b72">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="b163f812-b08d-49af-9a81-38613eb6aa12">
             <TableID>dbo_Dim_TimeBuckets</TableID>
             <ColumnID>TimeBucketKey</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="f73c95e4-d5c4-4b0c-9e7d-3b59bced80ac">
+        <AttributeRelationship dwd:design-time-name="69b7d71c-89b9-4c2c-9e64-29eab6d15772">
           <AttributeID>Hour Of Day</AttributeID>
           <RelationshipType>Rigid</RelationshipType>
           <Name>Hour Of Day</Name>
@@ -135,14 +135,14 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="cac87db8-caa1-4c25-a0bc-879b3da55a46">
+    <Attribute dwd:design-time-name="31a9ec42-5970-453a-833c-0214a50f9f77">
       <ID>Type</ID>
       <Name>Type</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="865bbeb8-6977-4dc6-84ec-68d2ebdc0df0">
+        <KeyColumn dwd:design-time-name="52988e6c-1814-45d5-8c8e-8a1d87ea9634">
           <DataType>WChar</DataType>
           <DataSize>30</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="b15bd6bb-e61b-49af-afd2-6f5cdb555ad8">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="375d68d0-18c3-4f27-8e8b-ec3e76f633f6">
             <TableID>dbo_Dim_TimeBuckets</TableID>
             <ColumnID>Type</ColumnID>
           </Source>
@@ -151,21 +151,21 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="5e397c22-97a5-4efd-859f-95bd8b569245">
+    <Attribute dwd:design-time-name="9e3c4a3a-85a4-41be-a4a2-e433be0c6333">
       <ID>Bucket</ID>
       <Name>Bucket</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="96419060-758b-454f-ac7d-053d8f01cc6b">
+        <KeyColumn dwd:design-time-name="e083d6d0-4e50-4ded-be7a-31f236f2f2fc">
           <DataType>WChar</DataType>
           <DataSize>5</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="6608e24b-552b-484c-bed6-19374f93f9fa">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c4123a4d-0ece-47cc-a41c-0ebe810a0032">
             <TableID>dbo_Dim_TimeBuckets</TableID>
             <ColumnID>Bucket</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="5ae1346c-229e-4e5c-a382-25a133bbdb80">
+        <AttributeRelationship dwd:design-time-name="03eb58b9-6a71-4828-942b-bac795b81298">
           <AttributeID>Type</AttributeID>
           <RelationshipType>Rigid</RelationshipType>
           <Name>Type</Name>
@@ -174,20 +174,20 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="745c50ac-c65b-4721-9fc8-68f3be4f96d0">
+    <Attribute dwd:design-time-name="8db35949-0bd2-4a8c-9ecc-4eac15c5bec5">
       <ID>Hour Of Day</ID>
       <Name>Hour Of Day</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="08a6b83d-8d01-4dea-9227-28c2fe6b8779">
+        <KeyColumn dwd:design-time-name="6833c191-e406-4a81-a068-81479ed1274f">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="e422244f-beab-41f7-81a3-3561f235f504">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="7629b1b8-0be1-4944-bc8d-d88663ecbf9a">
             <TableID>dbo_Dim_TimeBuckets</TableID>
             <ColumnID>HourOfDay</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="67932497-0fa9-42df-81d7-9dcfc8f4cddb">
+        <AttributeRelationship dwd:design-time-name="d8f55902-1261-4497-91af-da7a0b2755b7">
           <AttributeID>Bucket</AttributeID>
           <RelationshipType>Rigid</RelationshipType>
           <Name>Bucket</Name>
@@ -198,29 +198,19 @@
     </Attribute>
   </Attributes>
   <Hierarchies>
-    <Hierarchy dwd:design-time-name="f63f4f4b-2b37-421d-91b6-6338d1ef1f06">
+    <Hierarchy dwd:design-time-name="743b4c48-fd63-47c4-a1b8-fc79e24ecae6">
       <ID>Hierarchy</ID>
       <Name>Time Bucket Hierarchy</Name>
       <Levels>
-        <Level dwd:design-time-name="b43fef9a-bc1a-4565-b121-c40722b17c1b">
+        <Level dwd:design-time-name="e68254a6-b1b8-45aa-ab1c-db9a913f3983">
           <ID>Type</ID>
           <Name>Type</Name>
           <SourceAttributeID>Type</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="d18c7778-3927-414a-9ed6-caffdbbd1ee7">
-          <ID>Bucket</ID>
-          <Name>Bucket</Name>
-          <SourceAttributeID>Bucket</SourceAttributeID>
-        </Level>
-        <Level dwd:design-time-name="9818eb6f-06c0-4cde-9b66-05f31e955db1">
+        <Level dwd:design-time-name="b8bb91e9-f611-45b4-af92-aabf4a753804">
           <ID>Hour Of Day</ID>
           <Name>Hour Of Day</Name>
           <SourceAttributeID>Hour Of Day</SourceAttributeID>
-        </Level>
-        <Level dwd:design-time-name="9643e22a-3a3d-4c7f-8c74-f59413afea92">
-          <ID>Time Bucket Key</ID>
-          <Name>Time Bucket Key</Name>
-          <SourceAttributeID>Time Bucket Key</SourceAttributeID>
         </Level>
       </Levels>
     </Hierarchy>

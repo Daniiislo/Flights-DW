@@ -20,10 +20,6 @@
   </Cubes>
   <Dimensions>
     <ProjectItem>
-      <Name>Dim Airlines.dim</Name>
-      <FullPath>Dim Airlines.dim</FullPath>
-    </ProjectItem>
-    <ProjectItem>
       <Name>Dim Date.dim</Name>
       <FullPath>Dim Date.dim</FullPath>
     </ProjectItem>
@@ -34,6 +30,14 @@
     <ProjectItem>
       <Name>Dim Time Buckets.dim</Name>
       <FullPath>Dim Time Buckets.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Dim Airlines.dim</Name>
+      <FullPath>Dim Airlines.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Dim Flight Status.dim</Name>
+      <FullPath>Dim Flight Status.dim</FullPath>
     </ProjectItem>
   </Dimensions>
   <DataSources>
