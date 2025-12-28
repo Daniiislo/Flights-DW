@@ -1,4 +1,4 @@
-﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="961870eb-6859-4f7e-80ee-34c5a24cb6a4" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="5ba97d69-6449-4a97-bae2-74d3703f5e3d" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>FLIGHT_DDS</ID>
   <Name>FLIGHT_DDS</Name>
   <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
@@ -8,7 +8,7 @@
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
       <Value>
         <dds xmlns="">
-          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="26" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-4551" scrolltop="537" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="70" x="16470" y="12316" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="26" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-4551" scrolltop="537" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="70" x="24950" y="14182" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
             <font>
               <ddsxmlobjectstreamwrapper binary="0100000090019e330100065461686f6d61" />
             </font>
@@ -242,152 +242,155 @@
   <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
   <State>Unprocessed</State>
   <Dimensions>
-    <Dimension dwd:design-time-name="d492e3d7-f628-4785-8c63-c499ca5d4b24">
+    <Dimension dwd:design-time-name="5f222802-59c4-49df-8ff3-96d9192337d5">
       <ID>Dim Flight Status</ID>
       <Name>Dim Flight Status</Name>
       <DimensionID>Dim Flight Status</DimensionID>
       <Attributes>
-        <Attribute dwd:design-time-name="709656ab-48d0-4340-9107-f33f84917546">
+        <Attribute dwd:design-time-name="f9ed01e0-b14b-4625-bf69-eca12fed2f1e">
           <AttributeID>Flight Status Key</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="52eaa1ca-9d33-4051-8529-c4c97ba4ac23">
+        <Attribute dwd:design-time-name="efddbe36-a565-41a8-99be-d0f5a814ded5">
           <AttributeID>Status</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="f1b9e316-f49b-4f78-96d4-0892ef8f542a">
+        <Attribute dwd:design-time-name="9440924f-2776-40b6-824b-81eba2a95fd6">
           <AttributeID>Cancellation Reason</AttributeID>
         </Attribute>
       </Attributes>
     </Dimension>
-    <Dimension dwd:design-time-name="569a9805-66a6-494d-9708-4ee41f5ff075">
+    <Dimension dwd:design-time-name="3b27e853-1080-4e5e-8953-6d53539565e7">
       <ID>Dim Time Buckets</ID>
       <Name>Dim Time Buckets</Name>
       <DimensionID>Dim Time Buckets</DimensionID>
       <Attributes>
-        <Attribute dwd:design-time-name="e568c4b4-4e7a-4877-a981-51400761f4bd">
+        <Attribute dwd:design-time-name="9a87d969-5fa3-4415-b462-d682d1746b09">
           <AttributeID>Time Bucket Key</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="6b58c769-39ec-4229-8723-139d5e7e3249">
+        <Attribute dwd:design-time-name="6097eca0-ebd3-42de-a93b-5e60f6e41fa8">
           <AttributeID>Type</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="c6462dfa-eced-4a1c-93c6-ed7b6b815b12">
+        <Attribute dwd:design-time-name="cfc13c21-ccec-4a0c-b6ca-c1f34992e96e">
           <AttributeID>Bucket</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="029d3d96-3794-4c11-99e1-278ba0628ac1">
+        <Attribute dwd:design-time-name="cef4c78b-3aa1-42ec-b657-7b5c37b971b7">
           <AttributeID>Hour Of Day</AttributeID>
         </Attribute>
       </Attributes>
       <Hierarchies>
-        <Hierarchy dwd:design-time-name="5142bb68-bae7-4bae-8f75-0fc11b28fe44">
+        <Hierarchy dwd:design-time-name="d74802c5-b67d-46b2-9f95-a3d4cdc8b253">
           <HierarchyID>Hierarchy</HierarchyID>
         </Hierarchy>
       </Hierarchies>
     </Dimension>
-    <Dimension dwd:design-time-name="ae1df08f-cdc7-4568-8a10-6e85d9a938b6">
+    <Dimension dwd:design-time-name="b3eb302d-d866-43ed-98bd-9bc432601805">
       <ID>Destination Airport</ID>
       <Name>Destination Airport</Name>
       <DimensionID>Dim Airports</DimensionID>
       <Attributes>
-        <Attribute dwd:design-time-name="a3a8eb1e-a536-4c97-9655-66921090c7b1">
+        <Attribute dwd:design-time-name="b9d3b366-4e1b-424f-8a4e-e0f567cb4fed">
           <AttributeID>Airport Key</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="b0ab9d07-14dd-44a5-a517-b5411e1dbd05">
+        <Attribute dwd:design-time-name="e6c0c9f6-3c5a-4e42-b648-5973443ad714">
           <AttributeID>City</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="98c3d390-8bc9-4977-8133-0138edc23b42">
+        <Attribute dwd:design-time-name="cc71edd8-053e-4c9b-8016-fc049364c03b">
           <AttributeID>State</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="415dbe1a-4423-42e6-9cb3-1474eae76e47">
+        <Attribute dwd:design-time-name="00240bd5-bda3-49d4-9321-f40d2d4652af">
           <AttributeID>Country</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="c6255382-99f2-4c3b-b390-58a1661deb7c">
+        <Attribute dwd:design-time-name="1b83f090-f856-4aac-a9a2-9097c4d68a72">
           <AttributeID>Airport Name</AttributeID>
         </Attribute>
       </Attributes>
       <Hierarchies>
-        <Hierarchy dwd:design-time-name="45f986c9-0737-4c1e-b6c2-a7dbb334f8b8">
+        <Hierarchy dwd:design-time-name="a7579535-a0e5-453e-a7cf-5aabd184ab97">
           <HierarchyID>Hierarchy</HierarchyID>
         </Hierarchy>
       </Hierarchies>
     </Dimension>
-    <Dimension dwd:design-time-name="a4625a1c-5e87-4b1c-8caa-09e0db19d3ac">
+    <Dimension dwd:design-time-name="0c746f5a-7d57-463a-b7f0-54f4e7814b54">
       <ID>Dim Date</ID>
       <Name>Dim Date</Name>
       <DimensionID>Dim Date</DimensionID>
       <Attributes>
-        <Attribute dwd:design-time-name="28971aee-35a6-4b14-b553-1a2d9fac1add">
+        <Attribute dwd:design-time-name="a5bf8755-af5a-4f4f-9626-388b5e86897e">
           <AttributeID>Date Key</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="897488f8-cc15-4c91-8001-0e9a7a07f296">
+        <Attribute dwd:design-time-name="a8ca1937-2661-4d33-95c1-c034005f0078">
           <AttributeID>Year</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="032ae879-584b-4904-b964-0aede3a76479">
+        <Attribute dwd:design-time-name="22dc7efb-0282-4de1-8d54-ba176c4dfe5f">
           <AttributeID>Quarter</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="26790a45-eab1-4fc3-86e8-9ef4a870d10a">
+        <Attribute dwd:design-time-name="794d6318-8a66-4cba-9aa9-3f6ec933fd31">
           <AttributeID>Month</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="d8b1c513-8fa5-4c21-b184-c78694b856bc">
+        <Attribute dwd:design-time-name="7f96c416-fc49-4bc8-9388-18a61ef491c2">
           <AttributeID>Day</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="30a77bce-ecc8-4ba0-9130-e46e2f7c4523">
+        <Attribute dwd:design-time-name="14c4f9dd-7597-4f15-a8a1-70f66a1f6afb">
           <AttributeID>Season</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="b88472f5-0e80-46a9-8d9c-038fadef1cee">
+          <AttributeID>Day Of Week</AttributeID>
         </Attribute>
       </Attributes>
       <Hierarchies>
-        <Hierarchy dwd:design-time-name="392a939e-8f6e-4ec0-b77a-173f59ac7cb9">
+        <Hierarchy dwd:design-time-name="fa063af0-e795-4190-b565-cc6037f1959b">
           <HierarchyID>Hierarchy</HierarchyID>
         </Hierarchy>
-        <Hierarchy dwd:design-time-name="780059b4-719d-4899-9f75-1afa204a21bc">
+        <Hierarchy dwd:design-time-name="f23177a0-7f6f-47cd-b77f-394838cde678">
           <HierarchyID>Hierarchy 1</HierarchyID>
         </Hierarchy>
       </Hierarchies>
     </Dimension>
-    <Dimension dwd:design-time-name="965af2d3-1c2f-4449-a948-fb420cd77d65">
+    <Dimension dwd:design-time-name="4266ded5-f76a-4078-9e1f-318eecf6c107">
       <ID>Dim Airlines</ID>
       <Name>Dim Airlines</Name>
       <DimensionID>Dim Airlines</DimensionID>
       <Attributes>
-        <Attribute dwd:design-time-name="df82a716-8e6f-4c42-a94c-41e0095d65f6">
+        <Attribute dwd:design-time-name="2b059ebe-c341-4be4-bde0-4c3b2df0d002">
           <AttributeID>Airline Key</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="e8b03d15-cb95-4459-b883-e25d996d9a6f">
+        <Attribute dwd:design-time-name="2dd2f3fb-0cb5-44ff-9b9d-c656a5e4c2b8">
           <AttributeID>Airline Code</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="3f30dac4-7ca0-4cbb-9d8f-99f11ae28a4d">
+        <Attribute dwd:design-time-name="1b7f64aa-8f8e-47fe-a7a4-778c05829b74">
           <AttributeID>Airline Name</AttributeID>
         </Attribute>
       </Attributes>
     </Dimension>
-    <Dimension dwd:design-time-name="cfe1e1c0-1e6c-4da5-91b8-a73323c65dad">
+    <Dimension dwd:design-time-name="5f790751-683c-4cfe-900f-0f634caa671b">
       <ID>Origin Airport</ID>
       <Name>Origin Airport</Name>
       <DimensionID>Dim Airports</DimensionID>
       <Attributes>
-        <Attribute dwd:design-time-name="8dfe9e8b-703f-4238-a179-79952d4773d5">
+        <Attribute dwd:design-time-name="b7d22462-e82b-4401-8a55-081803158219">
           <AttributeID>Airport Key</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="73456dea-2e52-44bf-bb8c-5cd7191dec08">
+        <Attribute dwd:design-time-name="caefa363-4d41-43cd-9166-899c292d8455">
           <AttributeID>City</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="f6a53071-ae43-46a0-919a-7dd6a8ea08d7">
+        <Attribute dwd:design-time-name="84416e15-dfd3-46e5-be4f-5b3a5f6b18bb">
           <AttributeID>State</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="dcb2b4a2-e766-4541-89a4-6fbaf3991a23">
+        <Attribute dwd:design-time-name="8366f102-3299-4833-9f42-c5609c1f4667">
           <AttributeID>Country</AttributeID>
         </Attribute>
-        <Attribute dwd:design-time-name="d0f465a3-367f-4fbe-9879-6457f50ad438">
+        <Attribute dwd:design-time-name="9e3299cc-5806-455c-a2f1-769b363d4277">
           <AttributeID>Airport Name</AttributeID>
         </Attribute>
       </Attributes>
       <Hierarchies>
-        <Hierarchy dwd:design-time-name="7b79626d-c09a-4412-a7de-91a2deecd7ab">
+        <Hierarchy dwd:design-time-name="63bd71ae-b915-429b-8522-c26553efb079">
           <HierarchyID>Hierarchy</HierarchyID>
         </Hierarchy>
       </Hierarchies>
     </Dimension>
   </Dimensions>
   <MeasureGroups>
-    <MeasureGroup dwd:design-time-name="13e6d6bf-e080-4843-ad01-7fd6e2c06462">
+    <MeasureGroup dwd:design-time-name="fba5eace-d0a3-4cce-b6fc-c5c741468daf">
       <ID>Fact Flights</ID>
       <Name>Fact Flights</Name>
       <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
@@ -395,168 +398,168 @@
       <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
       <State>Unprocessed</State>
       <Measures>
-        <Measure dwd:design-time-name="42c1b4d3-a4fd-4a47-84b2-a4ac1e059da2">
+        <Measure dwd:design-time-name="71cc02b9-8379-4a59-84fa-d9705aae4c2c">
           <ID>Distance</ID>
           <Name>Distance</Name>
-          <Source dwd:design-time-name="78ac326a-adb7-4106-a66e-e51dc724d016">
+          <Source dwd:design-time-name="5b466f90-1488-4a10-a71b-a20f1b858b51">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="60922b00-50f1-43c6-ad2c-953bf80d20dd">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="93188458-10f0-45ef-b6b1-5afbb8599537">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>Distance</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="fa3b76e9-2bb4-4674-8a7b-72008f3287b0">
+        <Measure dwd:design-time-name="bd681988-a982-414c-85c6-bc4bab7228cf">
           <ID>Scheduled Time</ID>
           <Name>Scheduled Time</Name>
-          <Source dwd:design-time-name="58e788d7-06f8-410c-9b86-541d8d9bd42e">
+          <Source dwd:design-time-name="83a52d47-af6a-48d0-82e6-890dfba18424">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="36c38871-df74-46c9-987e-2de4d4ff7f99">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="105109eb-907e-453d-a64f-3cb1b4e72a7a">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>ScheduledTime</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="308ff08e-8e7d-4fe3-92fa-846404b19eb2">
+        <Measure dwd:design-time-name="14ba61d1-5c0f-488b-b452-17fc131659c8">
           <ID>Elapsed Time</ID>
           <Name>Elapsed Time</Name>
-          <Source dwd:design-time-name="8b4999c3-8e25-492b-bccd-aab4873b9be1">
+          <Source dwd:design-time-name="20a57ae2-5687-4c45-8ff7-0e5039b79c76">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="1fad38c0-8b04-4a12-96bb-421283873521">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="71557539-4f66-4b9e-8df6-73968dc1f9de">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>ElapsedTime</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="e359c75c-6be3-490e-89a1-02a1b83dfed2">
+        <Measure dwd:design-time-name="51a29a99-0bc0-4505-bd9b-74a8291159e6">
           <ID>Taxi Out</ID>
           <Name>Taxi Out</Name>
-          <Source dwd:design-time-name="b9ce3485-6c38-4bd6-ba12-b0bce217461b">
+          <Source dwd:design-time-name="eca4f8f2-2725-4eb8-a2d7-54f3c5b2dc15">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="df498308-16a2-4b1d-8788-192e13bf4cd1">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="67ffe956-b07b-4f03-84af-cb063e3db507">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>TaxiOut</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="8c3f2898-f3ea-4003-b5e9-672fa3d51436">
+        <Measure dwd:design-time-name="1aa3cafe-967e-44d8-a08a-76a5fbc555d1">
           <ID>Taxi In</ID>
           <Name>Taxi In</Name>
-          <Source dwd:design-time-name="9816b93f-489d-4a48-9e66-8bcb316229d7">
+          <Source dwd:design-time-name="b5928f8e-f382-480e-8eff-a6802975fc5b">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="919f5914-a211-43e9-ac34-23717bafbecc">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="5b1dc556-7fce-44e0-907f-addc4ec004e5">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>TaxiIn</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="3ac1888a-a701-415a-ba62-11ff7da2796b">
+        <Measure dwd:design-time-name="c85b1745-ae67-43ee-9d31-df2ed5bf5dcb">
           <ID>Air Time</ID>
           <Name>Air Time</Name>
-          <Source dwd:design-time-name="fa304fcb-c868-4dfd-8e03-c764723fd748">
+          <Source dwd:design-time-name="6eeaf730-387f-45d4-931d-6c9fb863e6f0">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="7c948e95-d0e3-4be2-8662-e6898001c323">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="b13f4c08-f417-4a23-b6f8-149fae177c3a">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>AirTime</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="bcb87506-8dc5-41c3-b5e8-ed0bc825fad9">
+        <Measure dwd:design-time-name="35f2002a-da2a-457a-a861-7b3271101a1e">
           <ID>Departure Delay</ID>
           <Name>Departure Delay</Name>
-          <Source dwd:design-time-name="aaa74037-f6d9-4805-b3bc-35307c7319e4">
+          <Source dwd:design-time-name="d4053152-6fcd-4cff-844b-76661a674eda">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="7f752820-fc57-49ff-bcbe-dc1f73cb57c7">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="9b2926fa-b65c-4774-a669-4e6d0ed18591">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>DepartureDelay</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="abf59131-27ab-4e62-a143-b4a556ba2987">
+        <Measure dwd:design-time-name="7a85e1d1-550d-4d63-9ec4-affbac0ac8ea">
           <ID>Arrival Delay</ID>
           <Name>Arrival Delay</Name>
-          <Source dwd:design-time-name="187723aa-04b5-4ef8-b572-173aae613160">
+          <Source dwd:design-time-name="0815d7b2-99be-411c-9625-49bb212820e1">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="9a5acea0-6916-473c-ba5a-69922cea8f6b">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="71853190-6724-4205-895a-36d517fff760">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>ArrivalDelay</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="11c51bb6-0f1e-4e0e-87e0-1abe03462962">
+        <Measure dwd:design-time-name="d7b3dc9a-de49-4ca3-894c-56e01e0dd89c">
           <ID>Airline Delay</ID>
           <Name>Airline Delay</Name>
-          <Source dwd:design-time-name="6b0b9722-2777-4cf9-8ea6-04d6cd94071f">
+          <Source dwd:design-time-name="bf752789-1709-48ea-86a1-12cc403f9199">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="e5beba21-efda-4bae-88c4-246b9711024a">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="57256ab7-d472-4c01-a68d-1e7981e5a10e">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>AirlineDelay</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="59b8e573-c058-45b5-af08-3f6098e10171">
+        <Measure dwd:design-time-name="f674758a-50f8-4f15-91dc-debe03e8f9ed">
           <ID>Weather Delay</ID>
           <Name>Weather Delay</Name>
-          <Source dwd:design-time-name="c1594d07-78a2-4d50-80a9-5ba9f947daaa">
+          <Source dwd:design-time-name="91a04cb5-21d5-4595-9759-e2c71680276c">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="6c612405-4928-40b1-a711-564cb4f2ac9d">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="928018b6-c4ab-4866-a553-78de1ee74326">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>WeatherDelay</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="beb6f237-f79f-44fa-a69f-82b76a8dbb7e">
+        <Measure dwd:design-time-name="e91289e3-1146-4a22-8655-c46c55bac9c9">
           <ID>Air System Delay</ID>
           <Name>Air System Delay</Name>
-          <Source dwd:design-time-name="cb5e39a6-329f-46e6-9c51-c6d4b610f4d3">
+          <Source dwd:design-time-name="a5e2e5fa-bb5e-4a8d-aa5f-0af952772a73">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="ec1afa14-9c56-460d-9512-72a458660542">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="9fe4156c-e932-495b-a1c8-88cd4203ab03">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>AirSystemDelay</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="9d033eb7-7bc0-4f0b-8e7c-e9e70896270d">
+        <Measure dwd:design-time-name="de5cbf53-1d5a-4489-a3f4-94877a0b6a3a">
           <ID>Security Delay</ID>
           <Name>Security Delay</Name>
-          <Source dwd:design-time-name="93a57625-b638-4c73-b40e-c869c41d5af9">
+          <Source dwd:design-time-name="e14a1c49-b0c8-48c5-b903-99fe7aa99574">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="c8369b19-f96c-46eb-bf23-fbf133dc6375">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="4cd91ec4-196c-4c07-884f-59cb41d2c7f1">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>SecurityDelay</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="bc725ad1-67e0-44da-8daf-9e1210fd1dba">
+        <Measure dwd:design-time-name="61fe9906-8ea7-41d2-a01a-28c3804ff665">
           <ID>Late Aircraft Delay</ID>
           <Name>Late Aircraft Delay</Name>
-          <Source dwd:design-time-name="c1a313a3-25c4-4478-b906-8a13d2203e66">
+          <Source dwd:design-time-name="12fc1d92-2938-40fb-9f59-f0ed486d2d38">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="ea6dd316-ec91-43f6-b60a-ffec4991115b">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="9f40b908-7d3d-4fc6-b103-e34a27df523f">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>LateAircraftDelay</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="28f40437-9771-4b23-ba4c-41e9e855373b">
+        <Measure dwd:design-time-name="347b4c72-826d-4e88-a71b-258cecbc381d">
           <ID>Total Delay</ID>
           <Name>Total Delay</Name>
-          <Source dwd:design-time-name="8d5ee737-7f40-4280-82cd-b8e81d97434f">
+          <Source dwd:design-time-name="46416593-3b98-4e36-a8cf-6b189192b65d">
             <DataType>Integer</DataType>
-            <Source xsi:type="ColumnBinding" dwd:design-time-name="b7555631-9dc3-4b84-a44f-25423f9b7a16">
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="515c73ba-6912-4533-a6de-e9bd663034a4">
               <TableID>dbo_Fact_Flights</TableID>
               <ColumnID>TotalDelay</ColumnID>
             </Source>
           </Source>
         </Measure>
-        <Measure dwd:design-time-name="d13ef136-cc69-4f73-931d-c75848c3cafc">
+        <Measure dwd:design-time-name="8b14d113-878f-44e8-8fb8-e7dbc5d15344">
           <ID>Fact Flights Count</ID>
           <Name>Fact Flights Count</Name>
           <AggregateFunction>Count</AggregateFunction>
-          <Source dwd:design-time-name="6dd306b0-28cc-4b32-97d1-a07870abf1bb">
+          <Source dwd:design-time-name="b1ce9d22-6f6d-4021-b4f9-b354818d2375">
             <DataType>Integer</DataType>
             <DataSize>4</DataSize>
-            <Source xsi:type="RowBinding" dwd:design-time-name="648c40b5-260f-4752-bd7b-046a2adea4a4">
+            <Source xsi:type="RowBinding" dwd:design-time-name="2134a02b-58c7-40bb-8294-d5bf6af44c85">
               <TableID>dbo_Fact_Flights</TableID>
             </Source>
           </Source>
@@ -565,15 +568,15 @@
       <StorageMode>Molap</StorageMode>
       <ProcessingMode>Regular</ProcessingMode>
       <Dimensions>
-        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="37a818dd-c87c-464b-9565-5b523266c744">
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6b19089f-8e60-46a2-ad90-e6e319e63e9d">
           <CubeDimensionID>Dim Flight Status</CubeDimensionID>
           <Attributes>
-            <Attribute dwd:design-time-name="53e582e6-6b7a-41a4-a492-8a41e53fc354">
+            <Attribute dwd:design-time-name="f52fd8c2-002f-418f-83d4-9ba1a3653f50">
               <AttributeID>Flight Status Key</AttributeID>
               <KeyColumns>
-                <KeyColumn dwd:design-time-name="30af77dd-42c3-474a-b57c-4c3b7068d0be">
+                <KeyColumn dwd:design-time-name="80a3b257-0518-489b-9845-1ccf32639257">
                   <DataType>Integer</DataType>
-                  <Source xsi:type="ColumnBinding" dwd:design-time-name="03a25915-c834-46ec-a522-d7ed635e064e">
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="cce6ce6e-a708-45bd-8215-ff920ad6dac6">
                     <TableID>dbo_Fact_Flights</TableID>
                     <ColumnID>FlightStatusKey</ColumnID>
                   </Source>
@@ -583,15 +586,15 @@
             </Attribute>
           </Attributes>
         </Dimension>
-        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="48dfb79f-8dcb-4a61-8683-53c6d1104b0e">
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="a882f692-9b25-4546-8e39-a7db7c288c5a">
           <CubeDimensionID>Dim Time Buckets</CubeDimensionID>
           <Attributes>
-            <Attribute dwd:design-time-name="f62e1457-81f4-49f7-b762-c6da2be3a38a">
+            <Attribute dwd:design-time-name="74ebba33-9ae5-4e88-be53-8ebd9fe28c67">
               <AttributeID>Time Bucket Key</AttributeID>
               <KeyColumns>
-                <KeyColumn dwd:design-time-name="d4dfa3aa-3ff0-4a98-90c2-68178f70511e">
+                <KeyColumn dwd:design-time-name="5e7f88d7-3fab-49d4-914a-5b3724b4049a">
                   <DataType>Integer</DataType>
-                  <Source xsi:type="ColumnBinding" dwd:design-time-name="4155914a-bd71-47a2-acdf-201812247b64">
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="64f15283-81c5-4a5a-869a-fcb921d58d56">
                     <TableID>dbo_Fact_Flights</TableID>
                     <ColumnID>TimeBucketKey</ColumnID>
                   </Source>
@@ -601,15 +604,15 @@
             </Attribute>
           </Attributes>
         </Dimension>
-        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="08e4024f-b971-4fae-af59-1572d6d66548">
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="d2d945a7-8c87-45d2-80e9-a632cfbee59d">
           <CubeDimensionID>Destination Airport</CubeDimensionID>
           <Attributes>
-            <Attribute dwd:design-time-name="30ebf38c-532c-44e8-ae5c-bef3ca569014">
+            <Attribute dwd:design-time-name="3d0d42f1-1ddc-442f-813d-0558cfe4fdbd">
               <AttributeID>Airport Key</AttributeID>
               <KeyColumns>
-                <KeyColumn dwd:design-time-name="e97420b4-bfa5-4b4e-a0e0-c980c1627f0f">
+                <KeyColumn dwd:design-time-name="7073ea2a-178e-40d8-8d7e-2969b4432f4c">
                   <DataType>Integer</DataType>
-                  <Source xsi:type="ColumnBinding" dwd:design-time-name="4da6c950-4f6d-4a03-a55d-6328397e2a09">
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6301b05f-7ff4-4e26-bbb4-267d322e12e4">
                     <TableID>dbo_Fact_Flights</TableID>
                     <ColumnID>DestinationAirportKey</ColumnID>
                   </Source>
@@ -619,15 +622,15 @@
             </Attribute>
           </Attributes>
         </Dimension>
-        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="c2a5559a-97c8-4094-a88d-7df8187d104d">
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="ae1bac49-6866-48f3-9257-4f09dabf10e1">
           <CubeDimensionID>Dim Date</CubeDimensionID>
           <Attributes>
-            <Attribute dwd:design-time-name="b5f42a5d-fdb2-431e-9132-f873906dd88f">
+            <Attribute dwd:design-time-name="f975477b-2390-477b-b397-569942131d55">
               <AttributeID>Date Key</AttributeID>
               <KeyColumns>
-                <KeyColumn dwd:design-time-name="4f885e33-c057-4a67-a995-b66df4dadecb">
+                <KeyColumn dwd:design-time-name="897bcf40-7f8f-4ecf-ae78-87a853008960">
                   <DataType>Integer</DataType>
-                  <Source xsi:type="ColumnBinding" dwd:design-time-name="73874a14-23dc-464b-9193-919f9e3ba796">
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="432e3716-a1e6-43df-9065-70084f40fde7">
                     <TableID>dbo_Fact_Flights</TableID>
                     <ColumnID>DateKey</ColumnID>
                   </Source>
@@ -637,15 +640,15 @@
             </Attribute>
           </Attributes>
         </Dimension>
-        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="db7b44bb-8a27-40d4-81a2-2ca9c27e7f70">
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="284382c8-b72b-4422-910a-118b4e6d6b0b">
           <CubeDimensionID>Dim Airlines</CubeDimensionID>
           <Attributes>
-            <Attribute dwd:design-time-name="437486f9-d2c5-4a70-89aa-6f1474c4c10e">
+            <Attribute dwd:design-time-name="2efcce87-a170-4882-a5e4-a26774e25117">
               <AttributeID>Airline Key</AttributeID>
               <KeyColumns>
-                <KeyColumn dwd:design-time-name="c01182b2-4c99-4d9c-991c-68d9f14af697">
+                <KeyColumn dwd:design-time-name="81feb18c-54f6-42aa-a204-e0af39e0b581">
                   <DataType>Integer</DataType>
-                  <Source xsi:type="ColumnBinding" dwd:design-time-name="a4768e5f-5b9b-4668-8f61-4b5b55bad0d0">
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="a2b5f742-a419-4501-95c3-5fd4983947d5">
                     <TableID>dbo_Fact_Flights</TableID>
                     <ColumnID>AirlineKey</ColumnID>
                   </Source>
@@ -655,15 +658,15 @@
             </Attribute>
           </Attributes>
         </Dimension>
-        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="5833cf6d-66b9-423b-92de-1a0af12595a3">
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="2b569ee1-8463-43d9-8188-739ba0ba8076">
           <CubeDimensionID>Origin Airport</CubeDimensionID>
           <Attributes>
-            <Attribute dwd:design-time-name="d8734d0f-7ed5-4b6f-887f-49ef5caebd49">
+            <Attribute dwd:design-time-name="5be71e16-175b-4dfa-babd-59c34f58dfde">
               <AttributeID>Airport Key</AttributeID>
               <KeyColumns>
-                <KeyColumn dwd:design-time-name="83b88d78-0d67-4869-bd63-de0922d1af16">
+                <KeyColumn dwd:design-time-name="fc768914-b441-400d-afbd-22ad361c4d58">
                   <DataType>Integer</DataType>
-                  <Source xsi:type="ColumnBinding" dwd:design-time-name="70372029-3aeb-4953-bd29-8bbd322d8bd2">
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="f570ddf7-4863-44f4-bf3f-3651634bc1c7">
                     <TableID>dbo_Fact_Flights</TableID>
                     <ColumnID>OriginAirportKey</ColumnID>
                   </Source>
@@ -677,11 +680,11 @@
       <Partitions />
     </MeasureGroup>
   </MeasureGroups>
-  <Source dwd:design-time-name="5c419d2a-7d0f-4468-a0e1-61ac7e9d4461">
+  <Source dwd:design-time-name="1abebeba-49d4-45e9-a13a-f7d2b7475a9a">
     <DataSourceViewID>FLIGHT_DDS</DataSourceViewID>
   </Source>
   <MdxScripts>
-    <MdxScript dwd:design-time-name="bf12e2b8-2c4a-402e-9a16-470f04c31603">
+    <MdxScript dwd:design-time-name="d74ff03e-e8c8-4a4f-8403-e91646abc578">
       <ID>MdxScript</ID>
       <Name>MdxScript</Name>
       <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
@@ -693,22 +696,109 @@ The CALCULATE command controls the aggregation of leaf cells in the cube.
 If the CALCULATE command is deleted or modified, the data within the cube is affected.
 You should edit this command only if you manually specify how the cube is aggregated.
 */
-CALCULATE;  
+CALCULATE; 
+CREATE MEMBER CURRENTCUBE.[Measures].AvgDelayIfDelay
+ AS IIF([Measures].[DelayFlights] = 0, 0, [Measures].[Total Delay] / [Measures].[DelayFlights]), 
+VISIBLE = 1  ;  
+CREATE MEMBER CURRENTCUBE.[Measures].DivertRate
+ AS IIF(
+    [Measures].[Total_Flights] = 0, 
+    0, 
+    (CoalesceEmpty(
+        ([Measures].[Total_Flights], [Dim Flight Status].[Status].&amp;[Diverted]), 
+        0
+    )) / [Measures].[Total_Flights]
+), 
+VISIBLE = 1;    
+CREATE MEMBER CURRENTCUBE.[Measures].AvgAirSystemDelay
+ AS IIF([Measures].[DelayFlights] = 0, 0, [Measures].[Air System Delay] / [Measures].[DelayFlights]), 
+VISIBLE = 1;    
+CREATE MEMBER CURRENTCUBE.[Measures].AvgSecurityDelay
+ AS IIF([Measures].[DelayFlights] = 0, 0, [Measures].[Security Delay] / [Measures].[DelayFlights]), 
+VISIBLE = 1;    
+CREATE MEMBER CURRENTCUBE.[Measures].AvgWeatherDelay
+ AS IIF([Measures].[DelayFlights] = 0, 0, [Measures].[Weather Delay] / [Measures].[DelayFlights]), 
+VISIBLE = 1;    
+CREATE MEMBER CURRENTCUBE.[Measures].AvgLateAirCraftDelay
+ AS IIF([Measures].[DelayFlights] = 0, 0, [Measures].[Late AirCraft Delay] / [Measures].[DelayFlights]), 
+VISIBLE = 1;    
+CREATE MEMBER CURRENTCUBE.[Measures].AvgAirlineDelay
+ AS IIF([Measures].[DelayFlights] = 0, 0, [Measures].[Airline Delay] / [Measures].[DelayFlights]), 
+VISIBLE = 1;    
+CREATE MEMBER CURRENTCUBE.[Measures].AvgDepartureDelay
+ AS IIF([Measures].[DelayFlights] = 0, 0, [Measures].[Departure Delay] / [Measures].[DelayFlights]), 
+VISIBLE = 1;    
+CREATE MEMBER CURRENTCUBE.[Measures].AvgArrivalDelay
+ AS IIF([Measures].[DelayFlights] = 0, 0, [Measures].[Arrival Delay] / [Measures].[DelayFlights]), 
+VISIBLE = 1;      
+CREATE MEMBER CURRENTCUBE.[Measures].CancelFlights
+ AS ([Measures].[Fact Flights Count], [Dim Flight Status].[Status].&amp;[Cancelled]), 
+VISIBLE = 1;      
+CREATE MEMBER CURRENTCUBE.[Measures].DelayFlights
+ AS ([Measures].[Fact Flights Count], [Dim Flight Status].[Status].&amp;[Delayed]), 
+VISIBLE = 1;             
+CREATE MEMBER CURRENTCUBE.[Measures].NoAirline
+ AS DistinctCount(
+    NonEmpty(
+        [Dim Airlines].[Airline Key].[Airline Key].Members,
+        [Measures].[Fact Flights Count]
+    )
+), 
+VISIBLE = 1;             
+CREATE MEMBER CURRENTCUBE.[Measures].NoAirport
+ AS CoalesceEmpty(
+
+    /* 1. Đếm Origin Airports */
+    Count(
+        NonEmpty(
+            [Origin Airport].[Airport Key].[Airport Key].Members,
+            [Measures].[Fact Flights Count]
+        )
+    )
+
+    +
+
+    /* 2. Đếm Destination Airports chưa xuất hiện ở Origin */
+    Count(
+        Filter(
+            NonEmpty(
+                [Destination Airport].[Airport Key].[Airport Key].Members,
+                [Measures].[Fact Flights Count]
+            ),
+            IsEmpty(
+                Exists(
+                    {
+                        LinkMember(
+                            [Destination Airport].[Airport Key].CurrentMember,
+                            [Origin Airport].[Airport Key]
+                        )
+                    },
+                    NonEmpty(
+                        [Origin Airport].[Airport Key].[Airport Key].Members,
+                        [Measures].[Fact Flights Count]
+                    )
+                )
+            )
+        )
+    ),
+
+0), 
+VISIBLE = 1;         
 CREATE MEMBER CURRENTCUBE.[Measures].AvgLateAirCraftDelay_Global
  AS IIF([Measures].[Total_Flights] = 0, 0, [Measures].[Late Aircraft Delay] / [Measures].[Total_Flights]), 
-VISIBLE = 1;  
+VISIBLE = 1;               
 CREATE MEMBER CURRENTCUBE.[Measures].AvgSecurityDelay_Global
  AS IIF([Measures].[Total_Flights] = 0, 0, [Measures].[Security Delay] / [Measures].[Total_Flights]), 
-VISIBLE = 1;  
+VISIBLE = 1;               
 CREATE MEMBER CURRENTCUBE.[Measures].AvgWeatherDelay_Global
  AS IIF([Measures].[Total_Flights] = 0, 0, [Measures].[Weather Delay] / [Measures].[Total_Flights]), 
-VISIBLE = 1;  
+VISIBLE = 1;               
 CREATE MEMBER CURRENTCUBE.[Measures].AvgAirSystemDelay_Global
  AS IIF([Measures].[Total_Flights] = 0, 0, [Measures].[Air System Delay] / [Measures].[Total_Flights]), 
-VISIBLE = 1;  
+VISIBLE = 1;               
 CREATE MEMBER CURRENTCUBE.[Measures].AvgAirlineDelay_Global
  AS IIF([Measures].[Total_Flights] = 0, 0, [Measures].[Airline Delay] / [Measures].[Total_Flights]), 
-VISIBLE = 1;         
+VISIBLE = 1;                      
 CREATE MEMBER CURRENTCUBE.[Measures].ProbalyDelay
  AS IIF(
     [Measures].[Total_Flights] = 0, 
@@ -718,13 +808,13 @@ CREATE MEMBER CURRENTCUBE.[Measures].ProbalyDelay
         / ([Measures].[Total_Flights] * 1.0)
     )
 ), 
-VISIBLE = 1;              
+VISIBLE = 1;                           
 CREATE MEMBER CURRENTCUBE.[Measures].AvgTaxiOut
  AS IIF([Measures].[Total_Flights] = 0, 0, [Measures].[Taxi Out] / [Measures].[Total_Flights]), 
-VISIBLE = 1;              
+VISIBLE = 1;                           
 CREATE MEMBER CURRENTCUBE.[Measures].AvgDelay
  AS IIF([Measures].[Total_Flights] = 0, 0, [Measures].[Total Delay] / [Measures].[Total_Flights]), 
-VISIBLE = 1;              
+VISIBLE = 1;                           
 CREATE MEMBER CURRENTCUBE.[Measures].Cancellation_Rate
  AS IIF(
     [Measures].[Total_Flights] = 0, 
@@ -735,21 +825,21 @@ CREATE MEMBER CURRENTCUBE.[Measures].Cancellation_Rate
     )) / [Measures].[Total_Flights]
 ), 
 FORMAT_STRING = "Percent", 
-VISIBLE = 1;              
+VISIBLE = 1;                           
 CREATE MEMBER CURRENTCUBE.[Measures].DelayOver15mRate
  AS IIF(
-        [Measures].[Fact Flights Count] = 0, 
+        [Measures].[Total_Flights] = 0, 
         0, 
         Sum(
             Filter(
                 EXISTING [Dim Flight Status].[Flight Status Key].[Flight Status Key].Members,
                 [Measures].[Total Delay] &gt; 15
             ), 
-            [Measures].[Fact Flights Count]
-        ) / [Measures].[Fact Flights Count]
-    ),
+            [Measures].[Total_Flights]
+        ) / [Measures].[Total_Flights]
+    ), 
 FORMAT_STRING = "Percent", 
-VISIBLE = 1;              
+VISIBLE = 1;                           
 CREATE MEMBER CURRENTCUBE.[Measures].PercentageOfOTP
  AS IIF(
     [Measures].[Total_Flights] = 0, 
@@ -757,11 +847,11 @@ CREATE MEMBER CURRENTCUBE.[Measures].PercentageOfOTP
     [Measures].[OTP_Flights] / ([Measures].[Total_Flights] * 1.0)
 ), 
 FORMAT_STRING = "Percent", 
-VISIBLE = 1;              
+VISIBLE = 1;                           
 CREATE MEMBER CURRENTCUBE.[Measures].OTP_Flights
  AS ([Measures].[Fact Flights Count], [Dim Flight Status].[Status].&amp;[OTP]), 
 FORMAT_STRING = "0", 
-VISIBLE = 1;              
+VISIBLE = 1;                           
 CREATE MEMBER CURRENTCUBE.[Measures].Total_Flights
  AS [Measures].[Fact Flights Count], 
 FORMAT_STRING = "0", 
