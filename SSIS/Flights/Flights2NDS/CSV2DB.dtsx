@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="82"
-  DTS:VersionGUID="{8E542AF3-BEB4-44DA-898B-2987C6C0CD67}">
+  DTS:VersionBuild="83"
+  DTS:VersionGUID="{1D3871EF-BE85-4167-861E-7FE0F985B6C5}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\flights_batch_1.csv">
+          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-DW\SSIS\data\flights_batch_1.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="YEAR"
-              DTS:DTSID="{4DC5363D-D0A3-445D-8977-319ED8C106A6}"
+              DTS:DTSID="{264CD1A9-C0F4-4237-8F90-099245BC8C18}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="MONTH"
-              DTS:DTSID="{3BBC0956-4232-4C8B-AC11-3B79299337FD}"
+              DTS:DTSID="{FD90F651-5901-4C47-B2CD-E5DA7D9D695E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DAY"
-              DTS:DTSID="{48D715A3-F287-443D-96BF-14199C503ED1}"
+              DTS:DTSID="{779A29AB-C704-4483-8BE3-99C3C90402A0}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DAY_OF_WEEK"
-              DTS:DTSID="{A4C7C762-87FC-403F-B02B-5E3EF6CD7A5F}"
+              DTS:DTSID="{2625ACB1-D104-4551-9B57-D8DCB46B02FE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE"
-              DTS:DTSID="{F80D3C40-F764-4461-BB67-0FBBBEFB9E76}"
+              DTS:DTSID="{098C9A62-A3EB-4876-BDA8-EA15CC1F1B42}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -84,7 +84,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="FLIGHT_NUMBER"
-              DTS:DTSID="{FAB16F88-7B91-4E9E-ACB1-BE6FD7B2D79B}"
+              DTS:DTSID="{2CFF9223-232E-43E0-BADA-CD0053188764}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -93,7 +93,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="TAIL_NUMBER"
-              DTS:DTSID="{2E343D66-290E-4F60-BDCB-81A47B29F269}"
+              DTS:DTSID="{C7E1D4C2-1439-4309-A0C4-914AC0000088}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -102,7 +102,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="ORIGIN_AIRPORT"
-              DTS:DTSID="{301D5AA8-A08D-42B9-9628-C571F3321F54}"
+              DTS:DTSID="{1473B41D-70B6-41D9-B1B3-4C1EC63E731D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -111,7 +111,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="DESTINATION_AIRPORT"
-              DTS:DTSID="{496DBB23-0F37-41BE-9BE7-366208D72ADA}"
+              DTS:DTSID="{431579FC-16E0-4382-8A0B-24C1D3F8EC4C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -120,7 +120,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SCHEDULED_DEPARTURE"
-              DTS:DTSID="{CF9E711F-6E86-4DFD-81D6-334BB52F701B}"
+              DTS:DTSID="{A2996C96-91F5-4D0C-A3BA-27BF3875F938}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -129,7 +129,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DEPARTURE_TIME"
-              DTS:DTSID="{C6978316-DF5A-4A40-BE49-429C189E2A31}"
+              DTS:DTSID="{0509C2E5-5D0B-419C-9DC9-621EB600080B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -138,7 +138,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DEPARTURE_DELAY"
-              DTS:DTSID="{A3B1560D-CD30-4C9F-AD13-14576047545D}"
+              DTS:DTSID="{13346908-1E8F-4BE5-84B7-C7E597C1E3B7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -147,7 +147,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TAXI_OUT"
-              DTS:DTSID="{7B981496-ACDD-47B7-AAE9-3E213EEEB700}"
+              DTS:DTSID="{59638E67-F1CF-41D3-8954-277170B494EC}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -156,7 +156,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="WHEELS_OFF"
-              DTS:DTSID="{C8862BA9-917D-45C2-BA44-0B9382454969}"
+              DTS:DTSID="{12DE4300-0890-4A54-8826-1C160EB2DB0E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -165,7 +165,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SCHEDULED_TIME"
-              DTS:DTSID="{D3DA97C8-2824-4108-A3EC-90421B309B4B}"
+              DTS:DTSID="{C052624B-88F0-4026-AF8D-485CEABA8C05}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -174,7 +174,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ELAPSED_TIME"
-              DTS:DTSID="{ACB5FEC0-77C0-495D-B7F0-1B55418BFAD8}"
+              DTS:DTSID="{53225345-3C9C-41C4-8523-0477D46B2760}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -183,7 +183,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AIR_TIME"
-              DTS:DTSID="{5C86D09E-4751-4C01-B476-FB8179717A9A}"
+              DTS:DTSID="{F8DE6B99-E739-4E4E-B201-D7D227DE676F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -192,7 +192,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DISTANCE"
-              DTS:DTSID="{ADC67E66-4EC7-4617-A10F-AF4948D42B9E}"
+              DTS:DTSID="{5BEB1C01-B5F4-448B-A08E-9C05C38E9491}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -201,7 +201,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="WHEELS_ON"
-              DTS:DTSID="{A56E688F-976B-4DEC-9F86-6DD44689966F}"
+              DTS:DTSID="{FD40494A-02E6-4846-92DC-89895A323748}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -210,7 +210,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TAXI_IN"
-              DTS:DTSID="{4268D089-CA43-4325-A818-7FC8DCE5DD6A}"
+              DTS:DTSID="{64A5B3D3-40CF-47D5-96F6-CA8E604C84B0}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -219,7 +219,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SCHEDULED_ARRIVAL"
-              DTS:DTSID="{70986372-FA76-439C-9C14-8EFADFBC3111}"
+              DTS:DTSID="{9E841431-ED9D-4487-B25C-F0431FC8A98C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -228,7 +228,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ARRIVAL_TIME"
-              DTS:DTSID="{1E1D3B14-3829-4A1F-A67E-A7C8E9F600A2}"
+              DTS:DTSID="{D1A1280B-11B9-4EA9-A92A-9F0CEA6A6A78}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -237,7 +237,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ARRIVAL_DELAY"
-              DTS:DTSID="{42C0E697-0B25-4BEF-BEB1-2861C0E2046D}"
+              DTS:DTSID="{06FC5707-D38A-47B6-8023-E914BB6819F1}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -246,7 +246,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DIVERTED"
-              DTS:DTSID="{7F9723CE-C82B-49F3-84D1-A92D1342B9BD}"
+              DTS:DTSID="{28BE44CE-CFEA-4929-995D-A4F9D9F05A55}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -255,7 +255,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CANCELLED"
-              DTS:DTSID="{2222B3F1-C5EC-42B1-B423-27AE82E82E2A}"
+              DTS:DTSID="{A42EA8E4-F00D-476A-897C-D8B9702C632A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -264,7 +264,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CANCELLATION_REASON"
-              DTS:DTSID="{4537B69D-3D7E-4B52-9F59-BAC823F990F9}"
+              DTS:DTSID="{DBB5B591-202D-4314-BD57-9DE1BCC7AD55}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -273,7 +273,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AIR_SYSTEM_DELAY"
-              DTS:DTSID="{8CE645AF-516A-4CB5-839E-EF948AB3CFE4}"
+              DTS:DTSID="{13FF22E2-89C0-4308-9D42-9D96F62385DB}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -282,7 +282,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SECURITY_DELAY"
-              DTS:DTSID="{B4882529-B616-40D4-B0FA-A6BB38439A42}"
+              DTS:DTSID="{7C08D220-A525-4B74-A657-4AA1DC3D31D8}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -291,7 +291,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE_DELAY"
-              DTS:DTSID="{95B9FB4B-9519-4F9B-832A-CE223AA2819F}"
+              DTS:DTSID="{E74416D1-FBD7-4A60-B072-BC8C41691B08}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -300,7 +300,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="LATE_AIRCRAFT_DELAY"
-              DTS:DTSID="{39F5A976-ECD1-4493-ABF3-F68A4A9491C7}"
+              DTS:DTSID="{025A2904-6DF8-40A6-BD53-05FDFE4765E2}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -309,7 +309,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="WEATHER_DELAY"
-              DTS:DTSID="{C5942DA9-55F4-4671-8379-4D60628855B1}"
+              DTS:DTSID="{804F2D3E-DEC9-4BC9-9E29-3A031D4C981B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -318,7 +318,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="created_at"
-              DTS:DTSID="{C0B324F7-CA14-453A-9744-9655BB6A7B75}"
+              DTS:DTSID="{47BF7252-9355-4C0D-850E-253476CE583A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -327,7 +327,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="modified_at"
-              DTS:DTSID="{B3BC5B75-7424-45B8-AD50-9250EBFFA7C0}"
+              DTS:DTSID="{12570D8A-FBBF-4DB6-A5E3-B1A347637202}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -347,7 +347,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\flights_batch_2.csv">
+          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-DW\SSIS\data\flights_batch_2.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -356,7 +356,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="YEAR"
-              DTS:DTSID="{CAC91370-07B6-4D76-82DC-0F169DB3FCB5}"
+              DTS:DTSID="{8036B2AB-2CB4-4248-9FB4-039B6BE97BD1}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -365,7 +365,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="MONTH"
-              DTS:DTSID="{F395F574-C1E6-4E18-B5C9-D2F7C0310AD4}"
+              DTS:DTSID="{576FA31D-BA89-4F7E-9992-A2FEFC3367DB}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -374,7 +374,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DAY"
-              DTS:DTSID="{BCD1B2D5-D8E1-4E06-9DA7-D985BE034D45}"
+              DTS:DTSID="{94D51571-B807-492A-9AD1-623E89508F0C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -383,7 +383,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DAY_OF_WEEK"
-              DTS:DTSID="{02E068AC-D0C7-4EFB-BBA5-95D6C3D84F73}"
+              DTS:DTSID="{2ACA75D2-C000-42DA-9CBF-FEFD19179188}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -392,7 +392,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE"
-              DTS:DTSID="{405FFDFC-0CBB-4B3D-8919-E37845F873FE}"
+              DTS:DTSID="{11761369-23FE-4C1F-AA67-42312D490B4A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -401,7 +401,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="FLIGHT_NUMBER"
-              DTS:DTSID="{31BAB893-382D-4764-A434-1185C655A1AD}"
+              DTS:DTSID="{298ACE9D-3482-4623-B841-3B93D8142E50}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -410,7 +410,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="TAIL_NUMBER"
-              DTS:DTSID="{5A17AAE4-DB21-4923-B71D-0E3B117F7A35}"
+              DTS:DTSID="{2A15485A-0606-4155-A9AF-228D487EA409}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -419,7 +419,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="ORIGIN_AIRPORT"
-              DTS:DTSID="{3F514734-DA35-4CC0-B4D7-1EF2FAB1913B}"
+              DTS:DTSID="{34375BAC-4E51-441C-994B-1520407B0986}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -428,7 +428,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="DESTINATION_AIRPORT"
-              DTS:DTSID="{E3EAADFB-B79B-4253-A72D-8E4B8B1B5C0A}"
+              DTS:DTSID="{74C43BC2-6CA8-4E70-B6EC-77093B60976B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -437,7 +437,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SCHEDULED_DEPARTURE"
-              DTS:DTSID="{2655FF92-63E4-444A-8E28-A14FF7223330}"
+              DTS:DTSID="{5E546290-5203-4A71-99D6-B2C9344DE944}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -446,7 +446,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DEPARTURE_TIME"
-              DTS:DTSID="{58D79DFA-F674-4DB5-9FE9-B1DDDE60AA35}"
+              DTS:DTSID="{11F23B3D-7BB8-48E5-9C49-0E4BB1BD18F2}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -455,7 +455,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DEPARTURE_DELAY"
-              DTS:DTSID="{A9B4E76B-53FC-46A6-9306-960BCF27C9BD}"
+              DTS:DTSID="{00EDAD24-301F-4BC3-9E97-A2541C9329F9}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -464,7 +464,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TAXI_OUT"
-              DTS:DTSID="{0EE6F3CB-E49D-4417-9793-6E7612B71FA5}"
+              DTS:DTSID="{F6B5DD79-23B3-4815-8144-9825A1C7BC2D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -473,7 +473,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="WHEELS_OFF"
-              DTS:DTSID="{FAC9A3E6-78D6-43DA-A806-D7437FEFBF2D}"
+              DTS:DTSID="{B5DA7F49-A2E2-4E19-8527-593206D799D6}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -482,7 +482,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SCHEDULED_TIME"
-              DTS:DTSID="{DCD21D0D-4A05-4929-A645-92D85CDB518E}"
+              DTS:DTSID="{BECB8CBD-32D1-4B53-8272-9FFC6D80D024}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -491,7 +491,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ELAPSED_TIME"
-              DTS:DTSID="{5E6B3D74-D1E7-476A-BAF2-08D01060E877}"
+              DTS:DTSID="{C4C92CC8-A050-478F-92AA-F40A9866CC6A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -500,7 +500,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AIR_TIME"
-              DTS:DTSID="{248F5603-8A2B-4B84-A612-D56F2C25F288}"
+              DTS:DTSID="{1CD5D589-8D9C-402A-AF92-A76E31537B8B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -509,7 +509,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DISTANCE"
-              DTS:DTSID="{206350A4-E970-43B4-B275-140F434EEC98}"
+              DTS:DTSID="{6E74E86B-B767-47E1-8607-BC0BEA11C803}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -518,7 +518,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="WHEELS_ON"
-              DTS:DTSID="{4CF8C58A-F40C-4513-A366-3075B39E29E8}"
+              DTS:DTSID="{2D929881-2377-4462-9974-85D27C9FD19D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -527,7 +527,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TAXI_IN"
-              DTS:DTSID="{5ACFC873-1D1B-4D4E-A739-FF6960791806}"
+              DTS:DTSID="{3E8DFBCC-5D2C-4786-B700-5AA8AA08568F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -536,7 +536,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SCHEDULED_ARRIVAL"
-              DTS:DTSID="{DEED038F-D452-453C-9579-2E9390659C2E}"
+              DTS:DTSID="{1CDBDD82-4F3C-47FC-9D08-1694E61A843D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -545,7 +545,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ARRIVAL_TIME"
-              DTS:DTSID="{F906F1AA-154D-46D1-8B88-7CB22917104F}"
+              DTS:DTSID="{B3AFD95E-9235-4AFD-8A39-BCF03BFBE851}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -554,7 +554,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ARRIVAL_DELAY"
-              DTS:DTSID="{84B29010-AA99-48CC-9FDA-FFB23C67FBF8}"
+              DTS:DTSID="{1068B700-8C8B-4459-ADFA-1A0AE054BFE9}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -563,7 +563,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DIVERTED"
-              DTS:DTSID="{65913C00-7ABC-44BA-824E-0A63E8724B7D}"
+              DTS:DTSID="{CE20F7AF-B47D-45CE-9460-ADD787F71BDD}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -572,7 +572,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CANCELLED"
-              DTS:DTSID="{43BB440B-30DA-4CAF-8BBD-C063110988D4}"
+              DTS:DTSID="{CDF50747-5A00-413A-9E9A-291D1F4BAE88}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -581,7 +581,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CANCELLATION_REASON"
-              DTS:DTSID="{50739AD3-1EAB-459A-AD67-3A6C687638DF}"
+              DTS:DTSID="{65F31EC0-B26C-4D02-83B3-F03D3DB5349F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -590,7 +590,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AIR_SYSTEM_DELAY"
-              DTS:DTSID="{AC24666E-D268-4840-B554-286F079CE33E}"
+              DTS:DTSID="{B3F1E3D4-D79E-4AB0-B820-9442B4AD74B7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -599,7 +599,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SECURITY_DELAY"
-              DTS:DTSID="{19420EE6-1CD8-4AC0-BEB9-2D1E8E5015D7}"
+              DTS:DTSID="{97EF532B-F33D-4C13-BF5D-68BDBFCEB06D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -608,7 +608,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE_DELAY"
-              DTS:DTSID="{8B283581-177D-412C-ACEC-CDAEF63DB039}"
+              DTS:DTSID="{E8D8463F-11C8-438C-92A6-BFCB81568DB8}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -617,7 +617,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="LATE_AIRCRAFT_DELAY"
-              DTS:DTSID="{F37E6A88-1A8B-4B30-911B-1B294EBA0A59}"
+              DTS:DTSID="{4A399C3C-87C6-404A-8E03-DD34533D909D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -626,7 +626,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="WEATHER_DELAY"
-              DTS:DTSID="{022D995B-C736-4FDF-94AA-7D597973D7BC}"
+              DTS:DTSID="{8227D077-F3B6-4F4F-8340-E6FCB8003E55}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -635,7 +635,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="created_at"
-              DTS:DTSID="{47C5BA65-2A79-476B-B653-FC82AC26AE67}"
+              DTS:DTSID="{E6433923-CC41-4800-A53E-76FDFB594373}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -644,7 +644,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="modified_at"
-              DTS:DTSID="{D2F91DB5-4C8B-49BC-BEAC-06BF54A5FDF4}"
+              DTS:DTSID="{92F87586-5FA5-4A79-AAFD-125F790409EE}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -664,7 +664,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\flights_batch_3.csv">
+          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-DW\SSIS\data\flights_batch_3.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -673,7 +673,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="YEAR"
-              DTS:DTSID="{A6AE37E7-A624-4939-8489-9DFD2C1F9D82}"
+              DTS:DTSID="{826B4C8C-2A97-4FD6-9E62-1D2CCFA66397}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -682,7 +682,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="MONTH"
-              DTS:DTSID="{EB93A47D-E197-4A90-B58E-12BA8F23E0D1}"
+              DTS:DTSID="{6FD21C23-632A-4CC9-ABEC-0E0A288A3196}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -691,7 +691,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DAY"
-              DTS:DTSID="{3F9BC6C9-29D4-4B51-833D-DC5B40304F45}"
+              DTS:DTSID="{9567FF7C-C73B-4B27-B8D7-873A9D1CCB7F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -700,7 +700,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DAY_OF_WEEK"
-              DTS:DTSID="{AEBA6D9C-61C7-4438-91B3-15C6713881C9}"
+              DTS:DTSID="{348C0007-7689-4F3B-9D8F-88A5C681114B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -709,7 +709,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE"
-              DTS:DTSID="{E93196AC-A326-4014-81E2-8CD4777B9029}"
+              DTS:DTSID="{75B67936-868F-41EB-B7E4-2D2CE71296CF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -718,7 +718,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="FLIGHT_NUMBER"
-              DTS:DTSID="{41D9626F-4FBB-42DB-8C15-476CA2D61224}"
+              DTS:DTSID="{EAB63DF9-E82C-4DD6-9028-59DB65DD0C7B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -727,7 +727,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="TAIL_NUMBER"
-              DTS:DTSID="{5E6C6124-AFC2-45DE-99B5-BAD239AAAA13}"
+              DTS:DTSID="{BA17523C-4D85-44C6-A23B-DFBC68BFC88D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -736,7 +736,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="ORIGIN_AIRPORT"
-              DTS:DTSID="{5710977A-579E-4026-AA4C-DAB266A1D9F1}"
+              DTS:DTSID="{745886CF-55CC-4FB9-99ED-7F4D60B3ABCF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -745,7 +745,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="DESTINATION_AIRPORT"
-              DTS:DTSID="{390E3C08-EEC0-4F50-82BA-75928B3BFC42}"
+              DTS:DTSID="{72F57B98-FA21-471F-B39B-7BDBA885340C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -754,7 +754,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SCHEDULED_DEPARTURE"
-              DTS:DTSID="{B826E99F-D8B5-445C-BB56-2820B5A6EF83}"
+              DTS:DTSID="{388B13EC-E302-433B-8230-29D898EC8C5F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -763,7 +763,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DEPARTURE_TIME"
-              DTS:DTSID="{B37E7453-9735-400F-A885-27F6B1C39CA7}"
+              DTS:DTSID="{01BB573D-5D48-44D9-946B-573FEC75219F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -772,7 +772,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DEPARTURE_DELAY"
-              DTS:DTSID="{6E4E2FF3-3083-4D37-904C-669A351D207B}"
+              DTS:DTSID="{0EDF8087-A68A-4575-93C9-56F26B2AA58C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -781,7 +781,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TAXI_OUT"
-              DTS:DTSID="{02F936DE-FD65-44B5-9A43-F7446326CF8E}"
+              DTS:DTSID="{8846FFE4-82C9-459D-BD70-88691C898CA1}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -790,7 +790,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="WHEELS_OFF"
-              DTS:DTSID="{C05F6FB8-76C5-475A-BFC8-860C1B1CCD85}"
+              DTS:DTSID="{1E529DED-D7D8-4754-872D-BDEDA26F5173}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -799,7 +799,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SCHEDULED_TIME"
-              DTS:DTSID="{4BABA291-4CD8-4E13-9099-F1242CF94C54}"
+              DTS:DTSID="{59790181-56E3-4273-807E-7B1BE18E3DE2}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -808,7 +808,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ELAPSED_TIME"
-              DTS:DTSID="{1C28F18B-F26D-438C-BEFE-FF09967AEA03}"
+              DTS:DTSID="{21B637EE-0B1C-4BF6-8D1A-8E69268EE2EC}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -817,7 +817,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AIR_TIME"
-              DTS:DTSID="{7CDB7D74-B5E9-4C08-BF40-828B53CCEF1F}"
+              DTS:DTSID="{BAF5D320-D6B4-49D2-9C0F-8AAD52942EB6}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -826,7 +826,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DISTANCE"
-              DTS:DTSID="{35903C13-9902-4461-AC04-531FE8E5F0C7}"
+              DTS:DTSID="{7AF3D81F-0AAA-4FB5-9C1D-FD777FF3C0B9}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -835,7 +835,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="WHEELS_ON"
-              DTS:DTSID="{EA4865BC-933C-4681-92B8-90ED081BED96}"
+              DTS:DTSID="{CBF5E429-A0EC-4587-A670-B19A549F8D6D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -844,7 +844,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TAXI_IN"
-              DTS:DTSID="{AE22609B-7774-48B4-AE3F-218CC9AC9367}"
+              DTS:DTSID="{702680B5-F7BE-425E-BFBD-28AC1D348D3D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -853,7 +853,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SCHEDULED_ARRIVAL"
-              DTS:DTSID="{43720CE2-3C05-40C7-B8D1-5DB869E76D78}"
+              DTS:DTSID="{D85F43F6-E90C-4402-B116-966ECB2A9BAE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -862,7 +862,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ARRIVAL_TIME"
-              DTS:DTSID="{71BA3E7C-2B23-45E3-B4AB-3FF4205120B2}"
+              DTS:DTSID="{2EFC1645-CFDA-48AE-B86D-A933829609E6}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -871,7 +871,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ARRIVAL_DELAY"
-              DTS:DTSID="{C652CA9D-B2BE-44DE-B6D9-7787E4062802}"
+              DTS:DTSID="{C4344196-E967-4183-A0D9-5FB634FFF05C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -880,7 +880,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DIVERTED"
-              DTS:DTSID="{C8D97883-32C1-41E6-9F93-FD0678085CF7}"
+              DTS:DTSID="{2533C41A-1C53-45B2-99F9-88DE5A8C6C8B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -889,7 +889,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CANCELLED"
-              DTS:DTSID="{B1827A00-D78A-42DE-8CB3-8F8214B40E8F}"
+              DTS:DTSID="{DE82CDFF-424E-40C7-9ABE-80F74CCBABC7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -898,7 +898,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CANCELLATION_REASON"
-              DTS:DTSID="{28216327-7AC2-4E85-AA0C-C30B68D63A19}"
+              DTS:DTSID="{97661DB6-3E3D-49A1-9C88-4328CA472ACF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -907,7 +907,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AIR_SYSTEM_DELAY"
-              DTS:DTSID="{186C6E08-E221-4246-A76B-AD3CD0B9133D}"
+              DTS:DTSID="{19FA538B-6548-44CD-BDB8-C3AF3FE1C9F8}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -916,7 +916,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SECURITY_DELAY"
-              DTS:DTSID="{C4783662-1D82-4E62-B209-357BA8EF2B81}"
+              DTS:DTSID="{7DD5D2C2-9789-4690-B933-60B9202A30A8}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -925,7 +925,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRLINE_DELAY"
-              DTS:DTSID="{4A6AF8E5-D118-44D5-AA21-0FC284C81230}"
+              DTS:DTSID="{A74F7F87-4711-4ED3-88E3-15CA92F90CEE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -934,7 +934,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="LATE_AIRCRAFT_DELAY"
-              DTS:DTSID="{EF89E7F4-3E9A-427B-BC18-8E03FC877873}"
+              DTS:DTSID="{AFF8AC5F-5262-4C65-B358-45ECB4E768D3}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -943,7 +943,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="WEATHER_DELAY"
-              DTS:DTSID="{1A3C5909-7962-4E0D-961F-3683EFE95024}"
+              DTS:DTSID="{0E1E3BD6-6E14-4C22-9486-B5FD833C5F47}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -952,7 +952,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="created_at"
-              DTS:DTSID="{478302D4-DB85-40B7-A5D4-91394BA117E8}"
+              DTS:DTSID="{14F3DD7F-4612-4DDE-98BC-39778DCC5C2C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -961,7 +961,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="modified_at"
-              DTS:DTSID="{13D8A252-7BDA-414B-9875-A4A25FAF0222}"
+              DTS:DTSID="{39F08E3F-2FEE-4342-BD1B-4E8994AEBC10}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>

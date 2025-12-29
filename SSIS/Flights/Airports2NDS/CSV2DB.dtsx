@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="80"
-  DTS:VersionGUID="{05A84DFD-C622-45E1-90E5-E85BDA9EBEE4}">
+  DTS:VersionBuild="82"
+  DTS:VersionGUID="{E76684C3-FF03-49D2-88DB-6ABB3B795012}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-ETL\data\airports.csv">
+          DTS:ConnectionString="F:\UniversityDocument\Nam 4\HK1\BI\DA\Flights-DW\SSIS\data\airports.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IATA_CODE"
-              DTS:DTSID="{E787F005-73EF-4F2B-A804-641889577C99}"
+              DTS:DTSID="{54D01978-8115-4DF7-9A92-D496DA41EA7A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="AIRPORT"
-              DTS:DTSID="{96BDD412-C287-4C31-B47A-3CA9EAC4F8B2}"
+              DTS:DTSID="{A886ECD4-4AB9-4EA4-B57C-09615518A64E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="CITY"
-              DTS:DTSID="{D4D7EC95-FE98-409C-BC43-21660970C82B}"
+              DTS:DTSID="{32569CD7-28DB-47B3-8C0E-945C8A868A7B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="STATE"
-              DTS:DTSID="{41461334-4061-4107-B68B-7123F67CCA93}"
+              DTS:DTSID="{9DA9CE3D-9724-43DA-B8AE-76E89D66CD21}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="COUNTRY"
-              DTS:DTSID="{5DF22E4F-56FF-4CB7-8936-02CDF2B04EBB}"
+              DTS:DTSID="{41DF7104-2F3A-49F4-B2FA-43EB7684407D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -83,7 +83,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LATITUDE"
-              DTS:DTSID="{AE454D9D-6E3C-4C72-AADA-59DF444D380C}"
+              DTS:DTSID="{556733C3-97EB-49E4-A85F-44EA10D29AAA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -91,7 +91,7 @@
               DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="LONGITUDE"
-              DTS:DTSID="{51FD5A8E-3725-4B70-8EC0-413DEBF415E0}"
+              DTS:DTSID="{347A7C9F-0F8B-499C-8643-D8B6CD2057C0}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
